@@ -582,3 +582,8 @@
   width: 0;
   display: none;
 }
+
+.Theme{
+  background-color: transparent;
+  border-color: transparent;
+}
