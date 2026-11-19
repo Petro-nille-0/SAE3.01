@@ -1,0 +1,73 @@
+:root {
+  --collection-1-bleu-principale: rgba(117, 158, 185, 1);
+  --collection-1-bleu-secondaire: rgba(40, 47, 99, 1);
+  --collection-1-bleu-tertiaire: rgba(185, 222, 226, 1);
+  --collection-1-orange-principal: rgba(217, 119, 85, 1);
+  --collection-1-orange-secondaire: rgba(212, 69, 27, 1);
+  --collection-1-orange-tertiaire: rgba(238, 189, 166, 1);
+  --collection-1-couleur-texte: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-bleuprincipale: rgba(255, 255, 255, 1);
+  --collection-1-couleur-icone-bleusecondaire: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-bleutertiaire: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-orangeprincipale: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-orangesecondaire: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-orangetertiaire: rgba(0, 0, 0, 1);
+  --collection-1-check-sombre: 0px;
+  --collection-1-fond: rgba(255, 255, 255, 1);
+  --collection-1-couleur-box: rgba(240, 240, 240, 1);
+  --collection-1-couleur-box-secondaire: rgba(217, 217, 217, 1);
+  --collection-1-color-textbox: rgba(255, 255, 255, 1);
+  --collection-1-color-checkbox: rgba(150, 150, 150, 1);
+}
+
+/*
+
+To enable a theme in your HTML, simply add one of the following data attributes to an HTML element, like so:
+
+<body data-collection-1-mode="mode-clair">
+    <!-- the rest of your content -->
+</body>
+
+You can apply the theme on any DOM node, not just the `body`
+
+*/
+
+[data-collection-1-mode="mode-clair"] {
+  --collection-1-bleu-principale: rgba(117, 158, 185, 1);
+  --collection-1-bleu-secondaire: rgba(40, 47, 99, 1);
+  --collection-1-orange-principal: rgba(217, 119, 85, 1);
+  --collection-1-orange-secondaire: rgba(212, 69, 27, 1);
+  --collection-1-couleur-texte: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-bleuprincipale: rgba(255, 255, 255, 1);
+  --collection-1-couleur-icone-bleusecondaire: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-bleutertiaire: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-orangeprincipale: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-orangesecondaire: rgba(0, 0, 0, 1);
+  --collection-1-couleur-icone-orangetertiaire: rgba(0, 0, 0, 1);
+  --collection-1-check-sombre: 0px;
+  --collection-1-fond: rgba(255, 255, 255, 1);
+  --collection-1-couleur-box: rgba(240, 240, 240, 1);
+  --collection-1-couleur-box-secondaire: rgba(217, 217, 217, 1);
+  --collection-1-color-textbox: rgba(255, 255, 255, 1);
+  --collection-1-color-checkbox: rgba(150, 150, 150, 1);
+}
+
+[data-collection-1-mode="mode-sombre"] {
+  --collection-1-bleu-principale: rgba(40, 47, 99, 1);
+  --collection-1-bleu-secondaire: rgba(124, 124, 123, 1);
+  --collection-1-orange-principal: rgba(212, 69, 27, 1);
+  --collection-1-orange-secondaire: rgba(217, 119, 85, 1);
+  --collection-1-couleur-texte: rgba(255, 255, 255, 1);
+  --collection-1-couleur-icone-bleuprincipale: rgba(185, 222, 226, 1);
+  --collection-1-couleur-icone-bleusecondaire: rgba(255, 255, 255, 1);
+  --collection-1-couleur-icone-bleutertiaire: rgba(40, 47, 99, 1);
+  --collection-1-couleur-icone-orangeprincipale: rgba(255, 255, 255, 1);
+  --collection-1-couleur-icone-orangesecondaire: rgba(255, 255, 255, 1);
+  --collection-1-couleur-icone-orangetertiaire: rgba(40, 47, 99, 1);
+  --collection-1-check-sombre: 1px;
+  --collection-1-fond: rgba(29, 29, 29, 1);
+  --collection-1-couleur-box: rgba(64, 64, 64, 1);
+  --collection-1-couleur-box-secondaire: rgba(173, 172, 172, 1);
+  --collection-1-color-textbox: rgba(235, 235, 235, 1);
+  --collection-1-color-checkbox: rgba(185, 222, 226, 1);
+}
