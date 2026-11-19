@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rôles et permissions – Administrateur · UMLAB</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="roles.css">
+</head>
+<body>
+  <div class="page">
+
+    <aside class="sidebar">
+      <div class="logo">
+            <img src="logo_LEMANS_UNIVERSITE_Noir.png"  alt="Logo UMLAB"></src>
+        <span>UMLAB</span>
+      </div>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a class="menu-item" href="index.html">
+          <span class="ico">
+            <svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="9" width="13" height="10" rx="1"/><rect x="22" y="9" width="14" height="7" rx="1"/><rect x="5" y="23" width="13" height="8" rx="1"/><rect x="22" y="20" width="14" height="11" rx="1"/></svg>
+          </span>
+          <span class="txt">Tableau de bord</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="ico">
+            <svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20.5" cy="13" r="6.5"/><path d="M7 36c0-8 6-13 13.500-13S34 28 34 36z"/></svg>
+          </span>
+          <span class="txt">Mon profil</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="ico">
+            <svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4h16l8 8v25H9z"/><path d="M25 4v8h8"/></svg>
+          </span>
+          <span class="txt">Notifications</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="contenu roles">
+
+      <nav class="fil" aria-label="Fil d’Ariane">
+        <a href="index.html">Tableau de bord</a>
+        <span aria-hidden="true">›</span>
+        <strong aria-current="page">Rôles et permissions</strong>
+      </nav>
+
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+              <path d="M9.173 14.83a4 4 0 1 1 5.657-5.657" />
+              <path d="m11.294 12.707l.174.247a7.5 7.5 0 0 0 8.845 2.492A9 9 0 0 1 5.642 18.36M3 12h1m8-9v1M5.6 5.6l.7.7M3 21L21 3" />
+            </g>
+          </svg>
+      </button>
+
+      <a class="retour" href="index.html">Retour</a>
+
+      <div class="titre">
+        <h1>Rôles et permissions</h1>
+        <p class="sous-titre">Définir ce que chaque rôle peut consulter et modifier</p>
+      </div>
+
+      <div class="barre">
+        <div class="groupe">
+          <input class="champ champ-recherche" type="search" placeholder="Rechercher une permission…" aria-label="Rechercher une permission">
+          <label class="champ champ-select">
+            <select aria-label="Catégorie">
+              <option>Catégorie : Toutes</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="btn-contour btn-creer" type="button">Créer un rôle</button>
+
+        <div class="groupe">
+          <button class="btn-contour btn-annuler" type="button">Annuler</button>
+          <button class="btn-plein" type="button">Enregistrer</button>
+        </div>
+      </div>
+
+      <div class="tableau">
+        <table>
+          <colgroup>
+            <col class="c-perm"><col><col><col><col><col><col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Permission</th>
+              <th scope="col">Participant</th>
+              <th scope="col">Enseignant-chercheur</th>
+              <th scope="col">Gestionnaire / Ingénieur</th>
+              <th scope="col">Responsable d’équipe</th>
+              <th scope="col">Directeur de laboratoire</th>
+              <th scope="col">Administrateur</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Consulter et s’inscrire aux expérimentations</th>
+              <td class="oui"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td>
+            </tr>
+            <tr>
+              <th scope="row">Créer et gérer ses expérimentations</th>
+              <td class="non"></td><td class="oui"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td>
+            </tr>
+            <tr>
+              <th scope="row">Valider les inscriptions et les créneaux</th>
+              <td class="non"></td><td class="oui"></td><td class="oui"></td><td class="non"></td><td class="non"></td><td class="non"></td>
+            </tr>
+            <tr>
+              <th scope="row">Gérer les ressources du laboratoire</th>
+              <td class="non"></td><td class="non"></td><td class="oui"></td><td class="non"></td><td class="non"></td><td class="non"></td>
+            </tr>
+            <tr>
+              <th scope="row">Gérer les rétributions des participants</th>
+              <td class="non"></td><td class="oui"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td>
+            </tr>
+            <tr>
+              <th scope="row">Consulter les expérimentations de l’équipe</th>
+              <td class="non"></td><td class="non"></td><td class="non"></td><td class="oui"></td><td class="oui"></td><td class="non"></td>
+            </tr>
+            <tr>
+              <th scope="row">Consulter les expérimentations du laboratoire</th>
+              <td class="non"></td><td class="non"></td><td class="oui"></td><td class="non"></td><td class="oui"></td><td class="non"></td>
+            </tr>
+            <tr>
+              <th scope="row">Accéder aux statistiques</th>
+              <td class="non"></td><td class="oui"></td><td class="non"></td><td class="oui"></td><td class="oui"></td><td class="oui"></td>
+            </tr>
+            <tr>
+              <th scope="row">Accéder aux rapports d’activité</th>
+              <td class="non"></td><td class="non"></td><td class="non"></td><td class="oui"></td><td class="oui"></td><td class="oui"></td>
+            </tr>
+            <tr>
+              <th scope="row">Gérer les comptes, rôles et permissions</th>
+              <td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="oui"></td>
+            </tr>
+            <tr>
+              <th scope="row">Accéder aux journaux d’activité</th>
+              <td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="oui"></td>
+            </tr>
+            <tr>
+              <th scope="row">Paramétrer l’application et les modèles globaux</th>
+              <td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="non"></td><td class="oui"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="legende">✓ = autorisé &nbsp;·&nbsp; — = non autorisé</p>
+
+    </main>
+  </div>
+</body>
+</html>

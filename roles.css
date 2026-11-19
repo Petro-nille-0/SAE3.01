@@ -1,0 +1,179 @@
+/* Page « Rôles et permissions » – à charger APRÈS style.css */
+
+:root {
+    --orange-secondaire: #d4451b;
+    --couleur-champ: #969696;
+  }
+  
+  .contenu.roles { padding-top: 15px; }
+  
+  /* ===== Fil d’Ariane ===== */
+  .fil {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .fil a { color: inherit; text-decoration: none; }
+  .fil a:hover { text-decoration: underline; }
+  .fil strong { font-weight: 700; }
+  
+  /* ===== Boutons en haut à droite ===== */
+  .contenu.roles > .theme { right: 0; }
+  
+  .retour {
+    position: absolute;
+    top: 26px;
+    right: 115px;
+    width: 218px;
+    height: 67px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--orange-secondaire);
+    color: #fff;
+    font-family: "Luciole", "Inter", sans-serif;
+    font-size: 24px;
+    text-decoration: none;
+  }
+  .retour:hover { filter: brightness(1.08); }
+  .retour:focus-visible { outline: 3px solid var(--couleur-texte); outline-offset: 2px; }
+  
+  /* ===== Titre ===== */
+  .titre {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 7px;
+    padding-right: 360px;
+  }
+  .titre h1 { margin-top: 0; }
+  .titre .sous-titre { margin-top: 0; font-size: 14px; }
+  
+  /* ===== Barre d’outils ===== */
+  .barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 70px;
+  }
+  .groupe { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  
+  .champ {
+    height: 52px;
+    border: 2px solid var(--couleur-champ);
+    border-radius: 8px;
+    background: var(--fond);
+    color: var(--couleur-texte);
+    font: 400 16px "Inter", system-ui, sans-serif;
+    padding: 0 16px;
+  }
+  .champ-recherche { width: 360px; max-width: 100%; }
+  .champ-recherche::placeholder { color: var(--couleur-texte); opacity: 1; }
+  
+  .champ-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 250px;
+  }
+  .champ-select select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding-right: 24px;
+    cursor: pointer;
+  }
+  .champ-select select:focus { outline: none; }
+  .champ-select::after {
+    content: "▾";
+    position: absolute;
+    right: 16px;
+    font-size: 18px;
+    pointer-events: none;
+  }
+  .champ:focus-within { outline: 3px solid var(--orange-principal); outline-offset: 2px; }
+  
+  .btn-contour,
+  .btn-plein {
+    height: 56px;
+    border-radius: 8px;
+    padding: 0 12px;
+    font: 600 18px "Inter", system-ui, sans-serif;
+    color: var(--couleur-texte);
+    cursor: pointer;
+  }
+  .btn-contour { background: var(--fond); border: 2px solid var(--couleur-texte); }
+  .btn-plein { background: var(--orange-principal); border: 0; width: 220px; }
+  .btn-creer { height: 52px; width: 202px; }
+  .btn-annuler { width: 140px; }
+  .btn-contour:hover,
+  .btn-plein:hover { filter: brightness(0.95); }
+  .btn-contour:focus-visible,
+  .btn-plein:focus-visible { outline: 3px solid var(--couleur-texte); outline-offset: 2px; }
+  
+  /* ===== Tableau ===== */
+  .tableau {
+    margin-top: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  col.c-perm { width: 24.3%; }
+  
+  th, td {
+    height: 52px;
+    padding: 0 12px 0 16px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  thead th {
+    background: var(--couleur-box-secondaire);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.48px;
+    text-transform: uppercase;
+  }
+  tbody th {
+    font-size: 15px;
+    font-weight: 400;
+  }
+  tbody tr { background: var(--fond); }
+  tbody tr:nth-child(even) { background: var(--couleur-box); }
+  
+  td { font-size: 22px; }
+  td.oui::before { content: "✓"; content: "✓" / "Autorisé"; font-weight: 700; }
+  td.non::before { content: "—"; content: "—" / "Non autorisé"; font-weight: 400; }
+  
+  /* ===== Légende ===== */
+  .legende {
+    margin-top: 24px;
+    font-size: 15px;
+    font-style: italic;
+  }
+  
+  /* ===== Adaptation ===== */
+  @media (max-width: 1400px) {
+    .titre { padding-right: 0; flex-wrap: wrap; }
+    .retour { position: static; align-self: flex-start; margin-top: 16px; width: 160px; height: 52px; font-size: 20px; }
+  }
+  
+  @media (max-width: 720px) {
+    .contenu.roles > .theme { right: 8px; }
+    .champ-recherche, .champ-select { width: 100%; }
+    .groupe { width: 100%; }
+    .btn-creer, .btn-plein, .btn-annuler { flex: 1; width: auto; }
+  }
+  
