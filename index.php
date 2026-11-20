@@ -74,7 +74,7 @@ include "controller.php";
         <div class="group-9">
             <div class="texte">Toutes les expériences</div>
         </div>
-        <button class = "Theme">
+    <button class = "Theme">
         <svg xmlns="http://www.w3.org/2000/svg" width="5em" height="5em" viewBox="0 0 24 24">
             <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
                 <path d="M9.173 14.83a4 4 0 1 1 5.657-5.657" />

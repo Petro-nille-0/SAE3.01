@@ -292,6 +292,7 @@
   align-items: flex-end;
   justify-content: center;
   background-color: var(--collection-1-orange-principal);
+  text-align: center;
 }
 
 .tableau-de-bord .texte-2 {
@@ -307,6 +308,7 @@
   text-align: center;
   letter-spacing: 0;
   line-height: normal;
+  bottom: 0px;
 }
 
 .tableau-de-bord .group-8 {
