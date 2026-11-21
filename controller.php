@@ -1,6 +1,6 @@
 <?php
 
- $Theme = "mode-sombre";
+ /*$Theme = "mode-sombre";
 
  function changeTheme(){
     global $Theme;
@@ -9,7 +9,7 @@
     }else if($Theme == "mode-sombre"){
         $Theme = "mode-clair";
     }
- }
-
+ }*/
+?>
  
 

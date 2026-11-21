@@ -10,89 +10,76 @@
 </head>
 
 <body>
-    <div class="profil">
-        <div class="rectangle"></div>
-        <div class="text-wrapper">Profil :</div>
-        <div class="group">
-            <div class="div"></div>
-            <div class="text-wrapper-2">Information de Profil :</div>
-        </div>
-        <img class="tabler-sun-moon" src="img/tabler-sun-moon.svg" />
-        <div class="icon-park-twotone"><img class="mask-group" src="img/mask-group.png" /></div>
-        <p class="nom-d-utilisateur"><span class="span">Nom d’utilisateur : [USER]<br /><br />Adresse Mail Universitaire : USER@mail.com<br /><br />Profession : Enseignant-Chercheur<br /><br />Adresse Mail de contact : </span>
-            <span class="text-wrapper-3">Vide<br /></span>
-            <span class="span"></span>
-        </p>
-        <div class="rectangle-2"></div>
-        <div class="titre">Paramètres du profil</div>
-        <div class="group-2">
-            <div class="group-3">
-                <div class="texte"></div>
-                <img class="line" src="img/image.svg" />
-            </div>
-            <div class="text-wrapper-4">Changer l’Avatar de Profil</div>
-            <img class="icon-park-outline" src="img/icon-park-outline-avatar-2.svg" />
-        </div>
-        <div class="group-4">
-            <div class="group-3">
-                <div class="texte"></div>
-                <img class="line" src="img/line-2-5.svg" />
-            </div>
-            <p class="p">Renseigner/modifier l’adresse mail de contact</p>
-        </div>
-        <div class="group-5">
-            <div class="group-3">
-                <div class="texte"></div>
-                <img class="line" src="img/line-2-3.svg" />
-            </div>
-            <p class="p">Modifier le mot de passe</p>
-        </div>
-        <img class="ant-design-mail" src="img/ant-design-mail-outlined.svg" />
-        <div class="actions-du">
-            <div class="boutons-de">
-                <div class="bouton-de-formulaire">
-                    <div class="fond-du-bouton"></div>
-                    <div class="libell">Annuler</div>
-                </div>
-            </div>
-            <div class="texte-wrapper">
-                <div class="texte-2">Enregistrer les modifications</div>
-            </div>
-        </div>
-        <p class="indication">Les changements ne seront appliqués qu’après enregistrement.</p>
-        <img class="akar-icons-key" src="img/akar-icons-key.svg" />
-        <div class="fil-dariane">
-            <div class="section">Tableau de bord</div>
-            <div class="chevron-right"><img class="vector" src="img/vector.svg" /></div>
-            <div class="projet">Profil</div>
-        </div>
-        <div class="group-variant">
-            <div class="text-wrapper-5">UMLAB</div>
-            <img class="justelelogonoir" src="img/justelelogonoir-1.png" />
-        </div>
-        <div class="group-6">
-            <div class="group-7">
-                <div class="group-8">
-                    <div class="texte-3">Tableau de bord</div>
-                    <img class="line" src="img/line-2-2.svg" />
-                </div>
-                <img class="img" src="img/heroicons-rectangle-group.svg" />
-            </div>
-            <div class="group-7">
-                <div class="group-8">
-                    <div class="texte-4">Mon profil</div>
-                    <img class="line" src="img/line-2-4.svg" />
-                </div>
-                <img class="img" src="img/icon-park-outline-avatar.svg" />
-            </div>
-            <div class="group-7">
-                <div class="group-8">
-                    <div class="texte-4">Notifications</div>
-                    <img class="line" src="img/line-2.svg" />
-                </div>
-                <img class="img" src="img/f7-doc.svg" />
-            </div>
-        </div>
-    </div>
+  <div class="profil">
+
+    <aside class="sidebar">
+      <div class="logo">
+        <img class="justelelogonoir" src="../image/justelelogonoir.png" alt="">
+        <div class="text-wrapper-5">UMLAB</div>
+      </div>
+      <nav class="menu">
+        <a class="menu-item" href="../index.php">
+          <img src="img/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
+        </a>
+        <a class="menu-item" href="profil.php">
+          <img src="img/icon-park-outline-avatar.svg" alt=""><span>Mon profil</span>
+        </a>
+        <a class="menu-item" href="../notification/notification.php">
+          <img src="img/f7-doc.svg" alt=""><span>Notifications</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="contenu">
+      <div class="fil-dariane">
+        <a href="../index.php">
+         <span class="section">Tableau de bord</span>
+        </a>
+        <img class="vector" src="img/vector.svg" alt="">
+        <span class="projet">Profil</span>
+      </div>
+
+      <header class="entete">
+        <h1 class="text-wrapper">Profil :</h1>
+        <img class="tabler-sun-moon" src="img/tabler-sun-moon.svg" alt="">
+      </header>
+
+      <div class="colonnes">
+        <section class="carte">
+          <h2>Information de Profil :</h2>
+          <img class="avatar" src="img/mask-group.png" alt="Avatar">
+          <p class="infos">
+            Nom d’utilisateur : [USER]<br><br>
+            Adresse Mail Universitaire : USER@mail.com<br><br>
+            Adresse Mail de contact : <em>Vide</em>
+          </p>
+        </section>
+
+        <section class="carte carte-parametres">
+          <h2 class="titre">Paramètres du profil</h2>
+
+          <a class="param" href="#">
+            <img src="img/icon-park-outline-avatar-2.svg" alt="">
+            <span>Changer l’Avatar de Profil</span>
+          </a>
+          <a class="param" href="#">
+            <img src="img/ant-design-mail-outlined.svg" alt="">
+            <span>Renseigner/modifier l’adresse mail de contact</span>
+          </a>
+          <a class="param" href="#">
+            <img src="img/akar-icons-key.svg" alt="">
+            <span>Modifier le mot de passe</span>
+          </a>
+
+          <div class="actions-du">
+            <button class="bouton annuler">Annuler</button>
+            <button class="bouton enregistrer">Enregistrer les modifications</button>
+          </div>
+          <p class="indication">Les changements ne seront appliqués qu’après enregistrement.</p>
+        </section>
+      </div>
+    </main>
+
+  </div>
 </body>
 </html>
