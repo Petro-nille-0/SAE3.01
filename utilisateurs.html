@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utilisateurs – Administrateur · UMLAB</title>
+  <link rel="stylesheet" href="utilisateurs.css">
+</head>
+<body>
+  <div class="page">
+
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="logo_LEMANS_UNIVERSITE_Noir.png" alt="Logo UMLAB">
+        <span>UMLAB</span>
+      </div>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a class="menu-item" href="#">
+          <span class="ico">
+            <svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="9" width="13" height="10" rx="1"/><rect x="22" y="9" width="14" height="7" rx="1"/><rect x="5" y="23" width="13" height="8" rx="1"/><rect x="22" y="20" width="14" height="11" rx="1"/></svg>
+          </span>
+          <span class="txt">Tableau de bord</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="ico">
+            <svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20.5" cy="13" r="6.5"/><path d="M7 36c0-8 6-13 13.500-13S34 28 34 36z"/></svg>
+          </span>
+          <span class="txt">Mon profil</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="ico">
+            <svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4h16l8 8v25H9z"/><path d="M25 4v8h8"/></svg>
+          </span>
+          <span class="txt">Notifications</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="contenu">
+      <nav class="fil" aria-label="Fil d’Ariane">
+        <a href="#">Tableau de bord</a><span aria-hidden="true">›</span><strong aria-current="page">Utilisateurs</strong>
+      </nav>
+
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M0 0h24v24H0z" fill="none" />
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            <path d="M9.173 14.83a4 4 0 1 1 5.657-5.657" />
+            <path d="m11.294 12.707l.174.247a7.5 7.5 0 0 0 8.845 2.492A9 9 0 0 1 5.642 18.36M3 12h1m8-9v1M5.6 5.6l.7.7M3 21L21 3" />
+          </g>
+        </svg>
+      </button>
+
+      <a class="retour" href="#">Retour</a>
+
+      <div class="titre">
+        <h1>Utilisateurs</h1>
+        <p class="sous-titre">Gérer les comptes, les rôles et les permissions</p>
+      </div>
+
+      <section class="liste-utilisateurs">
+        <div class="filtres">
+          <input class="champ recherche" type="search" placeholder="Rechercher un nom, un courriel…" aria-label="Rechercher un utilisateur">
+          <select class="champ filtre-role" aria-label="Filtrer par rôle">
+            <option>Rôle : Tous</option>
+            <option>Participant</option>
+            <option>Enseignant-chercheur</option>
+            <option>Gestionnaire / Ingénieur</option>
+            <option>Responsable d’équipe</option>
+            <option>Directeur de laboratoire</option>
+            <option>Administrateur</option>
+          </select>
+          <select class="champ filtre-statut" aria-label="Filtrer par statut">
+            <option>Statut : Tous</option>
+            <option>Actif</option>
+            <option>Suspendu</option>
+            <option>Inactif</option>
+          </select>
+          <button class="bouton bouton-plein" type="button">Créer un compte</button>
+        </div>
+
+        <div class="tableau-wrap">
+          <table class="tableau" id="tableau">
+            <thead>
+              <tr>
+                <th scope="col">Utilisateur</th>
+                <th scope="col">Rôle</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Dernière connexion</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="selectionnee" data-nom="[User 1]" data-mail="user1@univ-lemans.fr" data-role="Enseignant-chercheur">
+                <th scope="row"><span class="nom">[User 1]</span><span class="mail">user1@univ-lemans.fr</span></th>
+                <td>Enseignant-chercheur</td>
+                <td><span class="statut"><span class="pastille"></span>Actif</span></td>
+                <td>01/10/2026 09:42</td>
+                <td><div class="actions"><button class="bouton-mini" type="button">Modifier</button><button class="bouton-mini" type="button">Supprimer</button></div></td>
+              </tr>
+              <tr data-nom="[User 2]" data-mail="user2@univ-lemans.fr" data-role="Gestionnaire / Ingénieur">
+                <th scope="row"><span class="nom">[User 2]</span><span class="mail">user2@univ-lemans.fr</span></th>
+                <td>Gestionnaire / Ingénieur</td>
+                <td><span class="statut"><span class="pastille"></span>Actif</span></td>
+                <td>01/10/2026 08:55</td>
+                <td><div class="actions"><button class="bouton-mini" type="button">Modifier</button><button class="bouton-mini" type="button">Supprimer</button></div></td>
+              </tr>
+              <tr data-nom="[User 3]" data-mail="user3@univ-lemans.fr" data-role="Participant">
+                <th scope="row"><span class="nom">[User 3]</span><span class="mail">user3@univ-lemans.fr</span></th>
+                <td>Participant</td>
+                <td><span class="statut"><span class="pastille"></span>Actif</span></td>
+                <td>30/09/2026 17:12</td>
+                <td><div class="actions"><button class="bouton-mini" type="button">Modifier</button><button class="bouton-mini" type="button">Supprimer</button></div></td>
+              </tr>
+              <tr data-nom="[User 4]" data-mail="user4@univ-lemans.fr" data-role="Responsable d’équipe">
+                <th scope="row"><span class="nom">[User 4]</span><span class="mail">user4@univ-lemans.fr</span></th>
+                <td>Responsable d’équipe</td>
+                <td><span class="statut"><span class="pastille suspendu"></span>Suspendu</span></td>
+                <td>28/09/2026 10:03</td>
+                <td><div class="actions"><button class="bouton-mini" type="button">Modifier</button><button class="bouton-mini" type="button">Supprimer</button></div></td>
+              </tr>
+              <tr data-nom="[User 5]" data-mail="user5@univ-lemans.fr" data-role="Directeur de laboratoire">
+                <th scope="row"><span class="nom">[User 5]</span><span class="mail">user5@univ-lemans.fr</span></th>
+                <td>Directeur de laboratoire</td>
+                <td><span class="statut"><span class="pastille"></span>Actif</span></td>
+                <td>30/09/2026 14:20</td>
+                <td><div class="actions"><button class="bouton-mini" type="button">Modifier</button><button class="bouton-mini" type="button">Supprimer</button></div></td>
+              </tr>
+              <tr data-nom="[User 6]" data-mail="user6@univ-lemans.fr" data-role="Administrateur">
+                <th scope="row"><span class="nom">[User 6]</span><span class="mail">user6@univ-lemans.fr</span></th>
+                <td>Administrateur</td>
+                <td><span class="statut"><span class="pastille"></span>Actif</span></td>
+                <td>01/10/2026 08:41</td>
+                <td><div class="actions"><button class="bouton-mini" type="button">Modifier</button><button class="bouton-mini" type="button">Supprimer</button></div></td>
+              </tr>
+              <tr data-nom="[User 7]" data-mail="user7@univ-lemans.fr" data-role="Participant">
+                <th scope="row"><span class="nom">[User 7]</span><span class="mail">user7@univ-lemans.fr</span></th>
+                <td>Participant</td>
+                <td><span class="statut"><span class="pastille inactif"></span>Inactif</span></td>
+                <td>12/03/2025 16:40</td>
+                <td><div class="actions"><button class="bouton-mini" type="button">Modifier</button><button class="bouton-mini" type="button">Supprimer</button></div></td>
+              </tr>
+              <tr data-nom="[User 8]" data-mail="user8@univ-lemans.fr" data-role="Participant">
+                <th scope="row"><span class="nom">[User 8]</span><span class="mail">user8@univ-lemans.fr</span></th>
+                <td>Participant</td>
+                <td><span class="statut"><span class="pastille"></span>Actif</span></td>
+                <td>30/09/2026 10:15</td>
+                <td><div class="actions"><button class="bouton-mini" type="button">Modifier</button><button class="bouton-mini" type="button">Supprimer</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <p>Affichage 1–8 sur 1 248 comptes</p>
+          <div class="pages">
+            <button class="bouton-page" type="button">Précédent</button>
+            <button class="bouton-page actif" type="button" aria-current="page">1</button>
+            <button class="bouton-page" type="button">2</button>
+            <button class="bouton-page" type="button">3</button>
+            <button class="bouton-page" type="button">Suivant</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="detail" aria-label="Détail de l’utilisateur">
+        <h2 id="d-nom">[User 1]</h2>
+        <p class="detail-mail" id="d-mail">user1@univ-lemans.fr</p>
+
+        <div class="detail-contenu">
+          <div class="champ-groupe">
+            <label for="d-role">Rôle</label>
+            <select class="champ" id="d-role">
+              <option>Participant</option>
+              <option>Enseignant-chercheur</option>
+              <option>Gestionnaire / Ingénieur</option>
+              <option>Responsable d’équipe</option>
+              <option>Directeur de laboratoire</option>
+              <option>Administrateur</option>
+            </select>
+          </div>
+
+          <div class="champ-groupe">
+            <label for="d-labo">Laboratoire</label>
+            <select class="champ" id="d-labo">
+              <option>Laboratoire d’informatique (LIUM)</option>
+            </select>
+          </div>
+
+          <fieldset class="permissions">
+            <legend>Permissions</legend>
+            <label class="permission"><input type="checkbox" checked>Créer et modifier ses expérimentations</label>
+            <label class="permission"><input type="checkbox" checked>Valider les inscriptions</label>
+            <label class="permission"><input type="checkbox">Gérer les ressources du laboratoire</label>
+            <label class="permission"><input type="checkbox" checked>Accéder aux statistiques</label>
+          </fieldset>
+
+          <button class="bouton bouton-plein bouton-large" type="button">Enregistrer les modifications</button>
+          <button class="bouton bouton-contour bouton-moyen" type="button">Réinitialiser le mot de passe</button>
+          <button class="bouton bouton-danger bouton-moyen" type="button">Supprimer le compte</button>
+        </div>
+      </aside>
+    </main>
+
+  </div>
+
+  <script>
+    // Cliquer sur une ligne l'affiche dans le panneau de détail.
+    const select = document.getElementById('d-role');
+    select.value = 'Enseignant-chercheur';
+
+    document.querySelector('#tableau tbody').addEventListener('click', e => {
+      const tr = e.target.closest('tr');
+      if (!tr) return;
+      document.querySelectorAll('#tableau tr.selectionnee').forEach(r => r.classList.remove('selectionnee'));
+      tr.classList.add('selectionnee');
+      document.getElementById('d-nom').textContent = tr.dataset.nom;
+      document.getElementById('d-mail').textContent = tr.dataset.mail;
+      select.value = tr.dataset.role;
+    });
+  </script>
+</body>
+</html>
