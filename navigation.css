@@ -1,0 +1,25 @@
+/* Liens de navigation communs aux deux pages */
+a.nav-lien {
+    color: inherit;
+    text-decoration: none;
+}
+
+a.nav-lien:hover {
+    text-decoration: underline;
+}
+
+a.nav-lien:focus-visible {
+    outline: 2px solid #4a90e2;
+    outline-offset: 2px;
+}
+
+/* Boîtes cliquables de la page projets (repli : seulement si le CSS exporté ne définit pas display) */
+:where(.page-projets-membre) a.texte-wrapper,
+:where(.page-projets-membre) a.div-wrapper,
+:where(.page-projets-membre) a.group-8 {
+    display: block;
+}
+
+a.nav-lien:has(> img) {
+    display: contents;
+}
