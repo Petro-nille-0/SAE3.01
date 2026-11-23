@@ -19,13 +19,13 @@
       </div>
       <nav class="menu">
         <a class="menu-item" href="../index.php">
-          <img src="img/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
+          <img src="../image/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
         </a>
         <a class="menu-item" href="profil.php">
-          <img src="img/icon-park-outline-avatar.svg" alt=""><span>Mon profil</span>
+          <img src="../image/icon-park-outline--avatar.svg" alt=""><span>Mon profil</span>
         </a>
         <a class="menu-item" href="../notification/notification.php">
-          <img src="img/f7-doc.svg" alt=""><span>Notifications</span>
+          <img src="../image/f7-doc.svg" alt=""><span>Notifications</span>
         </a>
       </nav>
     </aside>
@@ -35,13 +35,13 @@
         <a href="../index.php">
          <span class="section">Tableau de bord</span>
         </a>
-        <img class="vector" src="img/vector.svg" alt="">
+        <img class="vector" src="../image/vector.svg" alt="">
         <span class="projet">Profil</span>
       </div>
 
       <header class="entete">
         <h1 class="text-wrapper">Profil :</h1>
-        <img class="tabler-sun-moon" src="img/tabler-sun-moon.svg" alt="">
+        <img class="tabler-sun-moon" src="../image/tabler--sun-moon.svg" alt="">
       </header>
 
       <div class="colonnes">

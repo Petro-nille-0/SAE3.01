@@ -26,13 +26,13 @@ include "controller.php";
       </div>
       <nav class="menu">
         <a class="menu-item" href="index.php">
-          <img src="img/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
+          <img src="image/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
         </a>
         <a class="menu-item" href="profil/profil.php">
-          <img src="img/icon-park-outline-avatar.svg" alt=""><span>Mon profil</span>
+          <img src="image/icon-park-outline--avatar.svg" alt=""><span>Mon profil</span>
         </a>
-        <a class="menu-item" href="notifications/notification.php">
-          <img src="img/f7-doc.svg" alt=""><span>Notifications</span>
+        <a class="menu-item" href="notification/notification.php">
+          <img src="image/f7-doc.svg" alt=""><span>Notifications</span>
         </a>
       </nav>
     </aside>
