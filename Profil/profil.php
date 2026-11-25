@@ -18,7 +18,7 @@
         <div class="text-wrapper-5">UMLAB</div>
       </div>
       <nav class="menu">
-        <a class="menu-item" href="../index.php">
+        <a class="menu-item" href="../accueil/accueil.php">
           <img src="../image/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
         </a>
         <a class="menu-item" href="profil.php">
@@ -32,7 +32,7 @@
 
     <main class="contenu">
       <div class="fil-dariane">
-        <a href="../index.php">
+        <a href="../accueil/accueil.php">
          <span class="section">Tableau de bord</span>
         </a>
         <img class="vector" src="../image/vector.svg" alt="">

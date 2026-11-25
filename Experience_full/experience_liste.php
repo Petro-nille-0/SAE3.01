@@ -50,7 +50,7 @@ function coche($actif) { return $actif ? 'checked' : ''; }
         <div class="nom-logo">UMLAB</div>
       </div>
       <nav class="menu">
-        <a class="menu-item" href="../index.php">
+        <a class="menu-item" href="../accueil/accueil.php">
           <img src="../image/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
         </a>
         <a class="menu-item" href="../profil/profil.php">
@@ -65,7 +65,7 @@ function coche($actif) { return $actif ? 'checked' : ''; }
     <main class="contenu">
       <div class="entete-haut">
         <div class="fil-dariane">
-          <a class="section" href="index.php">Tableau de bord</a>
+          <a class="section" href="accueil/accueil.php">Tableau de bord</a>
           <img class="chevron" src="../image/vector.svg" alt="">
           <span class="projet-courant">Listes des projets</span>
         </div>
@@ -85,7 +85,7 @@ function coche($actif) { return $actif ? 'checked' : ''; }
             <?php endif; ?>
 
             <?php foreach ($projets as $p): ?>
-              <a class="projet" href="projet.php?id=<?= (int) $p['id'] ?>">
+              <a class="projet" href="../Projet/projet_participant.php?id=<?= (int) $p['id'] ?>">
                 <h2><?= htmlspecialchars($p['nom']) ?></h2>
                 <p>Porteur de Projet : <?= htmlspecialchars($p['porteur']) ?>
                    Date de création : <?= htmlspecialchars($p['date']) ?>,
