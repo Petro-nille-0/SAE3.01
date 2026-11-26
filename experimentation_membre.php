@@ -2,8 +2,10 @@
 declare(strict_types=1);
 
 require __DIR__ . '/commun.php';
+require __DIR__ . '/commun.php';
 
 $exp = [
+    'titre' => $projet['titre'],
     'titre' => $projet['titre'],
     'statut' => 'En cours',
     'role' => 'Membre de l’équipe',
@@ -31,6 +33,29 @@ $restrictions = [
     ['Langue' => 'Français', 'Port de lunettes' => 'Non requis'],
     ['Consentement' => 'Obligatoire avant inscription', 'Autres critères' => '[Aucun]'],
 ];
+
+// Réception du formulaire : les valeurs saisies remplacent celles affichées.
+// TODO : enregistrer en base de données (PDO) avant d'afficher.
+$enregistre = false;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['champs']) && is_array($_POST['champs'])) {
+    $recu = $_POST['champs'];
+    $maj = function (array $tableau, string $section) use ($recu): array {
+        foreach ($tableau as $label => $valeur) {
+            if (isset($recu[$section][$label]) && is_string($recu[$section][$label])) {
+                $tableau[$label] = trim($recu[$section][$label]);
+            }
+        }
+        return $tableau;
+    };
+    $parametres['pleine'] = $maj($parametres['pleine'], 'pleine');
+    foreach ($parametres['lignes'] as $k => $ligne) {
+        $parametres['lignes'][$k] = $maj($ligne, 'lignes');
+    }
+    foreach ($restrictions as $k => $ligne) {
+        $restrictions[$k] = $maj($ligne, 'restrictions');
+    }
+    $enregistre = true;
+}
 
 // Réception du formulaire : les valeurs saisies remplacent celles affichées.
 // TODO : enregistrer en base de données (PDO) avant d'afficher.
@@ -86,9 +111,29 @@ $retributions = ['attribuees' => 12, 'en_attente' => 5, 'type' => 'bon d’achat
 
 $menu = [
     ['label' => 'Tableau de bord', 'img' => $img['dashboard'],     'url' => 'projets_membre.php', 'classe' => 'texte-2', 'groupe' => 'group-3'],
+    ['label' => 'Tableau de bord', 'img' => $img['dashboard'],     'url' => 'projets_membre.php', 'classe' => 'texte-2', 'groupe' => 'group-3'],
     ['label' => 'Mon profil',      'img' => $img['profil'],        'url' => '#', 'classe' => 'texte-3', 'groupe' => 'group-3'],
     ['label' => 'Notifications',   'img' => $img['notifications'], 'url' => '#', 'classe' => 'texte-3', 'groupe' => 'group-5'],
 ];
+
+//Affiche un champ modifiable (input ou textarea) dans la boîte .valeur
+function champ(string $section, string $label, string $valeur, bool $multiligne = false): void
+{
+    static $n = 0;
+    $n++;
+    $id = 'champ-' . $n;
+    $name = 'champs[' . $section . '][' . $label . ']';
+
+    echo '<div class="div-5">',
+         '<label class="text-wrapper-5" for="', e($id), '">', e($label), '</label>',
+         '<div class="valeur">';
+    if ($multiligne) {
+        echo '<textarea class="text-wrapper-6" id="', e($id), '" name="', e($name), '" rows="3">', e($valeur), '</textarea>';
+    } else {
+        echo '<input class="text-wrapper-6" type="text" id="', e($id), '" name="', e($name), '" value="', e($valeur), '">';
+    }
+    echo '</div></div>';
+}
 
 //Affiche un champ modifiable (input ou textarea) dans la boîte .valeur
 function champ(string $section, string $label, string $valeur, bool $multiligne = false): void
@@ -115,6 +160,7 @@ function ligne_champs(array $champs, string $section): void
     echo '<div class="ligne-de-champs">';
     foreach ($champs as $label => $valeur) {
         champ($section, (string) $label, (string) $valeur);
+        champ($section, (string) $label, (string) $valeur);
     }
     echo '</div>';
 }
@@ -122,6 +168,8 @@ function ligne_champs(array $champs, string $section): void
 //Affiche un bouton (classe : div-wrapper-2 = bleu, div-wrapper-3 = orange)
 function bouton(string $texte, string $classe = 'div-wrapper-2', string $url = '#', bool $nouvelOnglet = false): void
 {
+    echo '<a href="', e($url), '" class="', e($classe), '"',
+         $nouvelOnglet ? ' target="_blank" rel="noopener"' : '', '>',
     echo '<a href="', e($url), '" class="', e($classe), '"',
          $nouvelOnglet ? ' target="_blank" rel="noopener"' : '', '>',
          '<div class="text-wrapper-2">', e($texte), '</div></a>';
@@ -213,11 +261,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="styleguide.css?v=<?= (int) @filemtime(__DIR__ . '/styleguide.css') ?>">
     <link rel="stylesheet" href="style_experimentation.css?v=<?= (int) @filemtime(__DIR__ . '/style_experimentation.css') ?>">
     <link rel="stylesheet" href="navigation.css?v=<?= (int) @filemtime(__DIR__ . '/navigation.css') ?>">
+    <link rel="stylesheet" href="globals.css?v=<?= (int) @filemtime(__DIR__ . '/globals.css') ?>">
+    <link rel="stylesheet" href="styleguide.css?v=<?= (int) @filemtime(__DIR__ . '/styleguide.css') ?>">
+    <link rel="stylesheet" href="style_experimentation.css?v=<?= (int) @filemtime(__DIR__ . '/style_experimentation.css') ?>">
+    <link rel="stylesheet" href="navigation.css?v=<?= (int) @filemtime(__DIR__ . '/navigation.css') ?>">
 </head>
 
 <body data-collection-1-mode="<?= e($theme) ?>">
     <div class="page-exprimentation">
         <div class="rectangle"></div>
+        <a class="nav-lien" href="?theme=<?= e($themeAutre) ?>" title="Changer de thème"><img class="clair-sombre" src="<?= e($img['theme']) ?>" alt="mode clair/sombre"/></a>
+        <div class="arborescence"><a class="nav-lien" href="projets_membre.php">Expérimentations</a>  ›  <?= e($exp['titre']) ?></div>
         <a class="nav-lien" href="?theme=<?= e($themeAutre) ?>" title="Changer de thème"><img class="clair-sombre" src="<?= e($img['theme']) ?>" alt="mode clair/sombre"/></a>
         <div class="arborescence"><a class="nav-lien" href="projets_membre.php">Expérimentations</a>  ›  <?= e($exp['titre']) ?></div>
 
@@ -248,14 +302,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <p class="text-wrapper-4">Modifiez les champs ci-dessous puis cliquez sur « Enregistrer ».</p>
                         <?php foreach ($parametres['pleine'] as $label => $valeur) { champ('pleine', (string) $label, (string) $valeur, $label === 'Description'); } ?>
                         <?php foreach ($parametres['lignes'] as $ligne) { ligne_champs($ligne, 'lignes'); } ?>
+                        <p class="text-wrapper-4">Modifiez les champs ci-dessous puis cliquez sur « Enregistrer ».</p>
+                        <?php foreach ($parametres['pleine'] as $label => $valeur) { champ('pleine', (string) $label, (string) $valeur, $label === 'Description'); } ?>
+                        <?php foreach ($parametres['lignes'] as $ligne) { ligne_champs($ligne, 'lignes'); } ?>
                     </div>
 
                     <div class="div-3">
                         <div class="text-wrapper-3">Restrictions de participation</div>
                         <p class="text-wrapper-4">Modifiez les champs ci-dessous puis cliquez sur « Enregistrer ».</p>
                         <?php foreach ($restrictions as $ligne) { ligne_champs($ligne, 'restrictions'); } ?>
+                        <p class="text-wrapper-4">Modifiez les champs ci-dessous puis cliquez sur « Enregistrer ».</p>
+                        <?php foreach ($restrictions as $ligne) { ligne_champs($ligne, 'restrictions'); } ?>
                     </div>
 
+                    <div class="div-3" id="ressources">
                     <div class="div-3" id="ressources">
                         <div class="text-wrapper-3">Ressources associées</div>
                         <div id="liste-ressources">
@@ -274,7 +334,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     </button>
                                     <?php endif; ?>
                                 </div>
+                        <div id="liste-ressources">
+                            <?php foreach ($ressources as $r): ?>
+                            <div class="div-6">
+                                <div class="texte">
+                                    <div class="text-wrapper-7"><?= e($r['nom']) ?></div>
+                                    <p class="text-wrapper-4"><?= e($r['desc']) ?></p>
+                                </div>
+                                <div class="actions">
+                                    <?php bouton('Ouvrir', 'div-wrapper-2', $r['url'], $r['url'] !== '#'); ?>
+                                    <?php if (!empty($r['id'])): ?>
+                                    <button type="button" class="div-wrapper-3 bouton-submit btn-suppr-ressource"
+                                            data-id="<?= e($r['id']) ?>">
+                                        <span class="text-wrapper-2">Supprimer</span>
+                                    </button>
+                                    <?php endif; ?>
+                                </div>
                             </div>
+                            <?php endforeach; ?>
                             <?php endforeach; ?>
                         </div>
                         <p id="erreur-ressource" class="text-wrapper-4 message-erreur" role="alert" hidden></p>
@@ -283,7 +360,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </button>
                         <input type="file" id="fichier-ressource" hidden
                                accept="<?= e('.' . implode(',.', RESSOURCES_EXT)) ?>">
+                        <p id="erreur-ressource" class="text-wrapper-4 message-erreur" role="alert" hidden></p>
+                        <button type="button" id="btn-ajout-ressource" class="div-wrapper-3 bouton-submit">
+                            <span class="text-wrapper-2">Ajouter une ressource</span>
+                        </button>
+                        <input type="file" id="fichier-ressource" hidden
+                               accept="<?= e('.' . implode(',.', RESSOURCES_EXT)) ?>">
                     </div>
+
+                    <?php if ($enregistre): ?>
+                    <p class="message-ok" role="status">Modifications reçues.</p>
+                    <?php endif; ?>
+                    <button type="submit" class="div-wrapper-3 bouton-submit">
+                        <span class="text-wrapper-2">Enregistrer</span>
+                    </button>
+                </form>
 
                     <?php if ($enregistre): ?>
                     <p class="message-ok" role="status">Modifications reçues.</p>
@@ -333,6 +424,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?php endforeach; ?>
                         <div class="div">
                             <?php bouton('Ouvrir le calendrier', 'div-wrapper-2', 'projets_membre.php'); ?>
+                            <?php bouton('Ouvrir le calendrier', 'div-wrapper-2', 'projets_membre.php'); ?>
                         </div>
                     </div>
 
@@ -372,9 +464,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php if ($item['groupe'] === 'group-5'): ?>
                 <div class="line-wrapper">
                     <div class="<?= e($item['classe']) ?>"><a class="nav-lien" href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a></div>
+                    <div class="<?= e($item['classe']) ?>"><a class="nav-lien" href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a></div>
                 </div>
                 <?php else: ?>
                 <div class="group-4">
+                    <div class="<?= e($item['classe']) ?>"><a class="nav-lien" href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a></div>
                     <div class="<?= e($item['classe']) ?>"><a class="nav-lien" href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a></div>
                 </div>
                 <?php endif; ?>
