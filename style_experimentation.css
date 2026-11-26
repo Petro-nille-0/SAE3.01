@@ -523,3 +523,64 @@
     letter-spacing: 0;
     line-height: normal;
 }
+
+/* ---- Champs modifiables ---- */
+.page-exprimentation .valeur input.text-wrapper-6,
+.page-exprimentation .valeur textarea.text-wrapper-6 {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    color: var(--collection-1-couleur-icone-bleutertiaire);
+}
+
+.page-exprimentation .valeur textarea.text-wrapper-6 {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.page-exprimentation .valeur:focus-within {
+    outline: 2px solid #4a90e2;
+    outline-offset: 1px;
+}
+
+.page-exprimentation .bouton-submit {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.page-exprimentation .message-ok {
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    color: var(--collection-1-couleur-texte);
+}
+
+/* Champ pleine largeur (Titre, Description) */
+.page-exprimentation .div-3 > .div-5 {
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+}
+
+
+/* Liste des ressources (les lignes gardent l'espacement de la carte) */
+.page-exprimentation #liste-ressources {
+    display: contents;
+}
+
+.page-exprimentation .message-erreur {
+    color: var(--collection-1-orange-secondaire);
+    font-style: normal;
+    font-weight: 700;
+}
+
+.page-exprimentation .bouton-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}

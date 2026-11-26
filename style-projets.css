@@ -1,0 +1,414 @@
+/* =====================================================================
+   Page « Projet » (projets_membre.php) – feuille de style
+   Utilise les variables de styleguide.css (mode clair / sombre).
+   Mise en page : colonne de gauche = calendrier, colonne de droite = cartes.
+   ===================================================================== */
+
+body[data-collection-1-mode] {
+    background-color: var(--collection-1-fond);
+}
+
+.page-projets-membre {
+    background-color: var(--collection-1-fond);
+    width: 100%;
+    min-width: 1833px;
+    min-height: 900px;
+    position: relative;
+    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
+    color: var(--collection-1-couleur-texte);
+}
+
+/* ---------- Barre latérale ---------- */
+.page-projets-membre .rectangle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100%;
+    background-color: var(--collection-1-bleu-principale);
+}
+
+.page-projets-membre .group-variant {
+    position: fixed;
+    top: 24px;
+    left: 5px;
+    width: 185px;
+    height: 159px;
+}
+
+.page-projets-membre .text-wrapper-13 {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    font-family: "Luciole-Regular", Helvetica;
+    font-weight: 400;
+    font-size: 24px;
+    text-align: center;
+    line-height: normal;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-projets-membre .justelelogonoir {
+    position: absolute;
+    top: 0;
+    left: 27.91%;
+    width: 72.09%;
+    height: 102px;
+    object-fit: cover;
+}
+
+.page-projets-membre .group-9 {
+    position: fixed;
+    top: 194px;
+    left: 0;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-projets-membre .group-10 {
+    position: relative;
+    height: 67px;
+}
+
+.page-projets-membre .group-11 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 67px;
+    background-color: var(--collection-1-bleu-principale);
+    border: 1px solid #000000;
+    box-shadow: 0px 4px 4px #00000040;
+}
+
+.page-projets-membre .line {
+    position: absolute;
+    top: 1px;
+    left: 51px;
+    width: 1px;
+    height: 66px;
+    object-fit: cover;
+}
+
+.page-projets-membre .texte-4,
+.page-projets-membre .texte-5 {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    left: 52px;
+    width: 146px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: "Luciole-Regular", Helvetica;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.25;
+    -webkit-text-stroke: 1px #000000;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-projets-membre .texte-5 {
+    font-size: 22px;
+}
+
+.page-projets-membre .group-10 > .img {
+    position: absolute;
+    top: 13px;
+    left: 5px;
+    width: 41px;
+    height: 41px;
+    z-index: 2;
+}
+
+/* ---------- Haut de page ---------- */
+.page-projets-membre .clair-sombre {
+    position: absolute;
+    top: 0;
+    left: 1756px;
+    width: 77px;
+    height: 83px;
+}
+
+.page-projets-membre .fil-dariane {
+    position: absolute;
+    top: 15px;
+    left: 232px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    line-height: normal;
+}
+
+.page-projets-membre .text-wrapper-11,
+.page-projets-membre .projet {
+    font-size: 15px;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-projets-membre .projet {
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    font-weight: 700;
+}
+
+.page-projets-membre .chevron-right {
+    display: flex;
+    align-items: center;
+}
+
+.page-projets-membre .vector {
+    width: 14px;
+    height: 14px;
+}
+
+.page-projets-membre .text-wrapper {
+    position: absolute;
+    top: 52px;
+    left: 232px;
+    font-size: 50px;
+    line-height: normal;
+}
+
+/* Trait de séparation sous le titre */
+.page-projets-membre .div {
+    position: absolute;
+    top: 128px;
+    left: 232px;
+    width: 1480px;
+    height: 2px;
+    background-color: var(--collection-1-color-checkbox);
+}
+
+/* ---------- Boutons-liens ---------- */
+.page-projets-membre .texte-wrapper,
+.page-projets-membre .div-wrapper,
+.page-projets-membre .group-8 {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    background-color: var(--collection-1-bleu-principale);
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-projets-membre .texte-wrapper:hover,
+.page-projets-membre .div-wrapper:hover,
+.page-projets-membre .group-8:hover {
+    filter: brightness(0.93);
+}
+
+.page-projets-membre .texte,
+.page-projets-membre .texte-2,
+.page-projets-membre .texte-3 {
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    font-weight: 700;
+    font-size: 19px;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.page-projets-membre .group-8 {
+    position: absolute;
+    top: 62px;
+    left: 1040px;
+}
+
+/* ---------- Colonne de gauche : calendrier ---------- */
+.page-projets-membre .text-wrapper-2 {
+    position: absolute;
+    top: 150px;
+    left: 232px;
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: normal;
+}
+
+.page-projets-membre .akar-icons-info {
+    position: absolute;
+    top: 156px;
+    left: 540px;
+    width: 24px;
+    height: 24px;
+}
+
+.page-projets-membre .element {
+    position: absolute;
+    top: 200px;
+    left: 232px;
+    width: 780px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    padding: 20px;
+    background-color: var(--collection-1-couleur-box);
+    box-shadow: 0px 4px 4px #00000040;
+}
+
+.page-projets-membre .element .cell,
+.page-projets-membre .element .cell-2 {
+    display: none;
+}
+
+.page-projets-membre .element .title {
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: normal;
+}
+
+.page-projets-membre .element .title::first-letter {
+    text-transform: uppercase;
+}
+
+.page-projets-membre .element .lundi,
+.page-projets-membre .element .mardi,
+.page-projets-membre .element .mercredi,
+.page-projets-membre .element .jeudi,
+.page-projets-membre .element .vendredi,
+.page-projets-membre .element .samedi,
+.page-projets-membre .element .dimanche {
+    padding: 6px 0;
+    text-align: center;
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* Cases des jours : jour, jour-2 … jour-42 */
+.page-projets-membre .element [class^="jour"] {
+    min-height: 78px;
+    padding: 8px 10px;
+    background-color: var(--collection-1-couleur-box-secondaire);
+    border-radius: 4px;
+    font-size: 18px;
+    line-height: normal;
+}
+
+.page-projets-membre .element .jour-hors-mois {
+    opacity: 0.45;
+}
+
+/* ---------- Colonne de droite : cartes ---------- */
+.page-projets-membre .group {
+    position: absolute;
+    top: 150px;
+    left: 1040px;
+    width: 672px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    background-color: var(--collection-1-couleur-box);
+    box-shadow: 0px 4px 4px #00000040;
+}
+
+.page-projets-membre .group-2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.page-projets-membre .text-wrapper-3,
+.page-projets-membre .text-wrapper-7 {
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: normal;
+}
+
+.page-projets-membre .group-3,
+.page-projets-membre .group-4,
+.page-projets-membre .group-7 {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 20px;
+    background-color: var(--collection-1-couleur-box-secondaire);
+}
+
+.page-projets-membre .group-4 {
+    border-left: 6px solid var(--collection-1-orange-principal);
+}
+
+.page-projets-membre .text-wrapper-4,
+.page-projets-membre .text-wrapper-6 {
+    font-size: 20px;
+    line-height: normal;
+}
+
+.page-projets-membre .text-wrapper-5,
+.page-projets-membre .p {
+    font-family: "Atkinson Hyperlegible-Italic", Helvetica;
+    font-style: italic;
+    font-size: 15px;
+    line-height: normal;
+}
+
+/* Formes décoratives de l'export : plus utilisées */
+.page-projets-membre .rectangle-2,
+.page-projets-membre .rectangle-3,
+.page-projets-membre .rectangle-4,
+.page-projets-membre .ellipse {
+    display: none;
+}
+
+/* Liste des tâches */
+.page-projets-membre .group-wrapper {
+    position: absolute;
+    top: 470px;
+    left: 1040px;
+    width: 672px;
+    height: 140px;
+    background-color: var(--collection-1-couleur-box);
+    box-shadow: 0px 4px 4px #00000040;
+}
+
+.page-projets-membre .group-5 {
+    padding: 28px;
+}
+
+.page-projets-membre .div-wrapper {
+    position: absolute;
+    top: 550px;
+    left: 1068px;
+}
+
+/* Détail de la tâche */
+.page-projets-membre .group-6 {
+    position: absolute;
+    top: 640px;
+    left: 1040px;
+    width: 672px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    background-color: var(--collection-1-couleur-box);
+    box-shadow: 0px 4px 4px #00000040;
+}
+
+.page-projets-membre .text-wrapper-8 {
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: normal;
+}
+
+.page-projets-membre .text-wrapper-9 {
+    font-size: 18px;
+    line-height: normal;
+}
+
+.page-projets-membre .text-wrapper-10 {
+    font-family: "Atkinson Hyperlegible-Italic", Helvetica;
+    font-style: italic;
+    font-size: 16px;
+    line-height: normal;
+}
