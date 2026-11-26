@@ -2,8 +2,7 @@
 $erreur = '';
 $identifiant = '';
 
-include 'controller.php';
-
+ include 'controller.php';
 connect();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -15,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         // À faire : chercher l'utilisateur en base, vérifier avec password_verify(),
         // puis session_start() et header('Location: ../index.php'); exit;
+        header('Accueil/accueil.php');
     }
 }
 ?>
