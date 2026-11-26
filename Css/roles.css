@@ -169,11 +169,10 @@
     .titre { padding-right: 0; flex-wrap: wrap; }
     .retour { position: static; align-self: flex-start; margin-top: 16px; width: 160px; height: 52px; font-size: 20px; }
   }
-  
-  @media (max-width: 720px) {
-    .contenu.roles > .theme { right: 8px; }
+ @media (max-width: 720px) {
     .champ-recherche, .champ-select { width: 100%; }
     .groupe { width: 100%; }
     .btn-creer, .btn-plein, .btn-annuler { flex: 1; width: auto; }
-  }
+  } 
+  
   

@@ -1,0 +1,25 @@
+/* Compléments communs aux pages admin dynamiques (à charger APRÈS style.css / utilisateurs.css) */
+
+/* le formulaire du bouton de thème ne doit pas occuper une case de grille */
+.contenu > form { display: contents; }
+
+/* liens qui ressemblent à des boutons */
+a.bouton { display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--couleur-texte, var(--texte, #000)); }
+a.bouton-mini, a.bouton-page { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+.bouton-mini:disabled, .bouton:disabled { opacity: .45; cursor: not-allowed; }
+
+/* messages */
+.message { grid-column: 1 / -1; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; border: 2px solid; font-size: 15px; }
+.message.ok { border-color: #2e7d32; }
+.message.erreur { border-color: #d4451b; }
+
+/* fenêtres modales */
+dialog { margin: auto; padding: 24px; border: 2px solid var(--checkbox, #969696); border-radius: 8px; width: min(560px, 92vw);
+  background: var(--fond, #fff); color: var(--couleur-texte, var(--texte, #000)); }
+dialog::backdrop { background: rgba(0, 0, 0, .5); }
+dialog h2 { font-size: 26px; margin-bottom: 16px; }
+.dlg-form { display: flex; flex-direction: column; gap: 14px; }
+.dlg-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+.dlg-form .champ { width: 100%; }
+.dlg-boutons { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+.dlg-boutons .bouton { width: auto; padding: 0 20px; }

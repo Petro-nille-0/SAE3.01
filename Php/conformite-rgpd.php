@@ -1,55 +1,20 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conformité RGPD – Administrateur · UMLAB</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="pages.css">
-</head>
-<body>
-  <div class="page">
-
-    <aside class="sidebar">
-      <div class="logo">
-        <img src="logo_LEMANS_UNIVERSITE_Noir.png" alt="Logo UMLAB">
-        <span>UMLAB</span>
-      </div>
-      <nav class="menu" aria-label="Menu principal">
-        <a class="menu-item" href="index.html">
-          <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="9" width="13" height="10" rx="1"/><rect x="22" y="9" width="14" height="7" rx="1"/><rect x="5" y="23" width="13" height="8" rx="1"/><rect x="22" y="20" width="14" height="11" rx="1"/></svg></span>
-          <span class="txt">Tableau de bord</span>
-        </a>
-        <a class="menu-item" href="#">
-          <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20.5" cy="13" r="6.5"/><path d="M7 36c0-8 6-13 13.500-13S34 28 34 36z"/></svg></span>
-          <span class="txt">Mon profil</span>
-        </a>
-        <a class="menu-item" href="#">
-          <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4h16l8 8v25H9z"/><path d="M25 4v8h8"/></svg></span>
-          <span class="txt">Notifications</span>
-        </a>
-      </nav>
-    </aside>
-
-    <main class="contenu">
+<?php
+$titre = 'Conformité RGPD';
+$css = ['/SAE3.01-1/Css/style.css', '/SAE3.01-1/Css/pages.css'];
+$mainClass = 'contenu';
+$actif = '';
+require __DIR__ . '/Header.php';
+?>
       <p class="fil">Tableau de bord / <strong>Conformité RGPD</strong></p>
 
-      <button class="theme" type="button" aria-label="Changer de thème">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-          <path d="M0 0h24v24H0z" fill="none" />
-          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-            <path d="M9.173 14.83a4 4 0 1 1 5.657-5.657" />
-            <path d="m11.294 12.707l.174.247a7.5 7.5 0 0 0 8.845 2.492A9 9 0 0 1 5.642 18.36M3 12h1m8-9v1M5.6 5.6l.7.7M3 21L21 3" />
-          </g>
-        </svg>
-      </button>
+      <?php include __DIR__ . '/theme.php'; ?>
 
       <div class="entete">
         <div>
           <h1>Conformité RGPD</h1>
           <p class="sous-titre">Consentements, anonymisation et archivage des données</p>
         </div>
-        <a class="bouton-retour" href="index.html">Retour</a>
+        <a class="bouton-retour" href="TableauDeBord.php">Retour</a>
       </div>
 
       <section class="kpis" aria-label="Indicateurs de conformité">
@@ -133,8 +98,5 @@
           </div>
         </article>
       </section>
-    </main>
-
-  </div>
-</body>
-</html>
+    
+<?php require __DIR__ . '/footer.php'; ?>

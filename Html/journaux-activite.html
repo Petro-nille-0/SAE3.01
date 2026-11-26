@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journaux d’activité – Administrateur · UMLAB</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <div class="page">
+
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="logo_LEMANS_UNIVERSITE_Noir.png" alt="Logo UMLAB">
+        <span>UMLAB</span>
+      </div>
+      <nav class="menu" aria-label="Menu principal">
+        <a class="menu-item" href="index.html">
+          <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="9" width="13" height="10" rx="1"/><rect x="22" y="9" width="14" height="7" rx="1"/><rect x="5" y="23" width="13" height="8" rx="1"/><rect x="22" y="20" width="14" height="11" rx="1"/></svg></span>
+          <span class="txt">Tableau de bord</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20.5" cy="13" r="6.5"/><path d="M7 36c0-8 6-13 13.500-13S34 28 34 36z"/></svg></span>
+          <span class="txt">Mon profil</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4h16l8 8v25H9z"/><path d="M25 4v8h8"/></svg></span>
+          <span class="txt">Notifications</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="contenu">
+      <p class="fil">Tableau de bord / <strong>Journaux d’activité</strong></p>
+
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M0 0h24v24H0z" fill="none" />
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            <path d="M9.173 14.83a4 4 0 1 1 5.657-5.657" />
+            <path d="m11.294 12.707l.174.247a7.5 7.5 0 0 0 8.845 2.492A9 9 0 0 1 5.642 18.36M3 12h1m8-9v1M5.6 5.6l.7.7M3 21L21 3" />
+          </g>
+        </svg>
+      </button>
+
+      <div class="entete">
+        <div>
+          <h1>Journaux d’activité</h1>
+          <p class="sous-titre">Traçabilité des connexions et des actions des utilisateurs</p>
+        </div>
+        <div class="entete-actions"><a class="bouton-retour" href="index.html">Retour</a></div>
+      </div>
+
+      <section class="bloc pleine">
+        <div class="barre">
+          <input type="search" placeholder="Rechercher un acteur, une IP…" aria-label="Rechercher un acteur ou une IP">
+          <select aria-label="Acteur"><option>Acteur : Tous</option></select>
+          <select aria-label="Événement"><option>Événement : Tous</option><option>Connexion</option><option>Rôle</option><option>Expérimentation</option></select>
+          <select aria-label="Période"><option>Période : 7 jours</option><option>24 heures</option><option>30 jours</option></select>
+          <button class="bouton bouton-auto" type="button">Exporter (CSV)</button>
+        </div>
+        <div class="tableau-wrap">
+          <table class="tableau">
+            <thead><tr><th>Date</th><th>Acteur</th><th>Adresse IP</th><th>Début</th><th>Fin</th><th>Action</th><th>Résultat</th></tr></thead>
+            <tbody>
+              <tr><td>01/10/2026</td><td>[User 1]</td><td>192.168.1.24</td><td>09:42</td><td>—</td><td>Tentative de connexion (3ᵉ échec)</td>
+              <td><span class="statut"><span class="pastille echec"></span>Échec</span></td></tr>
+              <tr><td>01/10/2026</td><td>[User 2]</td><td>10.0.0.12</td><td>08:55</td><td>09:20</td><td>Session ouverte puis fermée</td>
+              <td><span class="statut"><span class="pastille succes"></span>Succès</span></td></tr>
+              <tr><td>01/10/2026</td><td>[Admin]</td><td>10.0.0.3</td><td>08:41</td><td>—</td><td>Rôle modifié : [User 3] → Enseignant-chercheur</td>
+              <td><span class="statut"><span class="pastille succes"></span>Succès</span></td></tr>
+              <tr><td>01/10/2026</td><td>[User 4]</td><td>10.0.0.27</td><td>08:30</td><td>08:52</td><td>Expérimentation « Expérience 1 » archivée</td>
+              <td><span class="statut"><span class="pastille succes"></span>Succès</span></td></tr>
+              <tr><td>30/09/2026</td><td>[User 5]</td><td>172.16.4.8</td><td>17:12</td><td>17:48</td><td>Inscription validée</td>
+              <td><span class="statut"><span class="pastille succes"></span>Succès</span></td></tr>
+              <tr><td>30/09/2026</td><td>[User 6]</td><td>203.0.113.45</td><td>16:03</td><td>—</td><td>Accès refusé à /admin (droits insuffisants)</td>
+              <td><span class="statut"><span class="pastille echec"></span>Échec</span></td></tr>
+              <tr><td>30/09/2026</td><td>[User 1]</td><td>192.168.1.24</td><td>15:58</td><td>—</td><td>Tentative de connexion (2ᵉ échec)</td>
+              <td><span class="statut"><span class="pastille echec"></span>Échec</span></td></tr>
+              <tr><td>30/09/2026</td><td>[Admin]</td><td>10.0.0.3</td><td>14:20</td><td>15:02</td><td>Interface LimeSurvey synchronisée</td>
+              <td><span class="statut"><span class="pastille succes"></span>Succès</span></td></tr>
+              <tr><td>30/09/2026</td><td>[User 7]</td><td>10.0.0.55</td><td>11:07</td><td>11:31</td><td>Questionnaire rempli</td>
+              <td><span class="statut"><span class="pastille succes"></span>Succès</span></td></tr>
+              <tr><td>30/09/2026</td><td>[User 8]</td><td>10.0.0.61</td><td>10:15</td><td>10:40</td><td>Profil participant mis à jour</td>
+              <td><span class="statut"><span class="pastille succes"></span>Succès</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="entree-note">Affichage 1–10 sur 4 862 événements</span>
+          <nav aria-label="Pagination">
+            <button class="bouton bouton-auto" type="button">Précédent</button>
+            <button class="bouton bouton-auto" type="button" aria-current="page">1</button>
+            <button class="bouton bouton-auto" type="button">2</button>
+            <button class="bouton bouton-auto" type="button">3</button>
+            <button class="bouton bouton-auto" type="button">Suivant</button>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>

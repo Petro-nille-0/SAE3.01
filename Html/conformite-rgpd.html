@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conformité RGPD – Administrateur · UMLAB</title>
+  <link rel="stylesheet" href="Css/style.css">
+  <link rel="stylesheet" href="Css/pages.css">
+</head>
+<body>
+  <div class="page">
+
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="logo_LEMANS_UNIVERSITE_Noir.png" alt="Logo UMLAB">
+        <span>UMLAB</span>
+      </div>
+      <nav class="menu" aria-label="Menu principal">
+        <a class="menu-item" href="index.html">
+          <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="9" width="13" height="10" rx="1"/><rect x="22" y="9" width="14" height="7" rx="1"/><rect x="5" y="23" width="13" height="8" rx="1"/><rect x="22" y="20" width="14" height="11" rx="1"/></svg></span>
+          <span class="txt">Tableau de bord</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20.5" cy="13" r="6.5"/><path d="M7 36c0-8 6-13 13.500-13S34 28 34 36z"/></svg></span>
+          <span class="txt">Mon profil</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4h16l8 8v25H9z"/><path d="M25 4v8h8"/></svg></span>
+          <span class="txt">Notifications</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="contenu">
+      <p class="fil">Tableau de bord / <strong>Conformité RGPD</strong></p>
+
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M0 0h24v24H0z" fill="none" />
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            <path d="M9.173 14.83a4 4 0 1 1 5.657-5.657" />
+            <path d="m11.294 12.707l.174.247a7.5 7.5 0 0 0 8.845 2.492A9 9 0 0 1 5.642 18.36M3 12h1m8-9v1M5.6 5.6l.7.7M3 21L21 3" />
+          </g>
+        </svg>
+      </button>
+
+      <div class="entete">
+        <div>
+          <h1>Conformité RGPD</h1>
+          <p class="sous-titre">Consentements, anonymisation et archivage des données</p>
+        </div>
+        <a class="bouton-retour" href="index.html">Retour</a>
+      </div>
+
+      <section class="kpis" aria-label="Indicateurs de conformité">
+        <div class="kpi">
+          <p class="kpi-label">Consentements valides</p>
+          <p class="kpi-valeur">98 %</p>
+          <p class="kpi-note">des participants suivis</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">Comptes à anonymiser</p>
+          <p class="kpi-valeur">12</p>
+          <p class="kpi-note">inactifs depuis plus de 24 mois</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">Expériences à archiver</p>
+          <p class="kpi-valeur">3</p>
+          <p class="kpi-note">terminées depuis plus de 12 mois</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-label">Demandes en attente</p>
+          <p class="kpi-valeur">1</p>
+          <p class="kpi-note">accès ou suppression de données</p>
+        </div>
+      </section>
+
+      <section class="duo">
+        <article class="bloc">
+          <h2>Règles de conservation</h2>
+          <form class="formulaire" onsubmit="return false">
+            <label>Conservation des données des participants
+              <select><option>Six mois après la fin de l’expérience</option><option>12 mois</option><option>24 mois</option></select>
+            </label>
+            <label>Inactivité avant anonymisation d’un compte
+              <select><option>24 mois</option><option>12 mois</option><option>36 mois</option></select>
+            </label>
+            <fieldset>
+              <legend>Automatismes</legend>
+              <label class="case"><input type="checkbox" checked> Anonymiser automatiquement les comptes inactifs</label>
+              <label class="case"><input type="checkbox" checked> Archiver automatiquement les expériences terminées</label>
+              <label class="case"><input type="checkbox"> Rappeler le consentement chaque année</label>
+            </fieldset>
+            <button class="bouton primaire" type="submit">Enregistrer les règles</button>
+          </form>
+        </article>
+
+        <article class="bloc">
+          <h2>À traiter</h2>
+          <div class="liste">
+            <div class="entree service">
+              <div>
+                <p class="entree-titre">12 comptes inactifs</p>
+                <p class="entree-note">Inactifs depuis plus de 24 mois</p>
+                <p class="statut"><span class="pastille a-traiter"></span>À traiter</p>
+              </div>
+              <div class="groupe"><button class="bouton bouton-auto" type="button">Voir la liste</button><button class="bouton bouton-auto" type="button">Anonymiser</button></div>
+            </div>
+            <div class="entree service">
+              <div>
+                <p class="entree-titre">3 expériences terminées</p>
+                <p class="entree-note">Prêtes à être archivées</p>
+                <p class="statut"><span class="pastille a-traiter"></span>À traiter</p>
+              </div>
+              <div class="groupe"><button class="bouton bouton-auto" type="button">Voir la liste</button><button class="bouton bouton-auto" type="button">Archiver</button></div>
+            </div>
+            <div class="entree service">
+              <div>
+                <p class="entree-titre">Demande de suppression – [User 8]</p>
+                <p class="entree-note">Reçue le 29/09/2026</p>
+                <p class="statut"><span class="pastille a-traiter"></span>En attente</p>
+              </div>
+              <div class="groupe"><button class="bouton bouton-auto" type="button">Traiter</button></div>
+            </div>
+            <div class="entree service">
+              <div>
+                <p class="entree-titre">Registre des traitements</p>
+                <p class="entree-note">Dernier export : 15/09/2026</p>
+                <p class="statut"><span class="pastille "></span>À jour</p>
+              </div>
+              <div class="groupe"><button class="bouton bouton-auto" type="button">Exporter</button></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>
