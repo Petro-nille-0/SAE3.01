@@ -22,7 +22,32 @@
             die('Erreur de connexion : ' . $e->getMessage());
         }
     }
-   
+   function checkUser($identifiant, $mdp){
+        $stmtcheck = 'SELECT email_utilisateur FROM utilisateur';
+        foreach($conn -> query($stmtcheck) as $row){
+            if($row[email_utilisateur] == $identifiant){
+                if(checkPassword($identifiant, $mdp) == true){
+                    return true;
+                }
+                else{
+                    return false;
+                }
+            }
+        }
+
+        return false;
+   }
+   function checkPassword ($identifiant, $mdp){
+        $stmtPass = 'SELECT mot_de_pase_hash FROM utilisateur WHERE email_utilisateur = '.$identifiant;
+        $resultat = query($stmtPass);
+        if($resultat == null){
+            return false;
+        }else if(password_verify($mdp, $resultat)){
+            return true;
+        } else{
+            return false;
+        }
+   }
 
 ?>
  

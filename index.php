@@ -3,7 +3,7 @@ $erreur = '';
 $identifiant = '';
 
  include 'controller.php';
-connect();
+  connect();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifiant = trim($_POST['identifiant'] ?? '');
@@ -14,8 +14,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         // À faire : chercher l'utilisateur en base, vérifier avec password_verify(),
         // puis session_start() et header('Location: accueil/Accueil.php'); exit;
-        header('Location: accueil/accueil.php');
-        exit;
+        if(checkUser($identifiant, $motDePasse) == true){
+          header('Location: accueil/accueil.php');
+          exit;
+        }else{
+          echo('Erreur de connexion, veuillez vérifier vos identifiants et mot de passe.');
+        }
+        
     }
 }
 ?>
