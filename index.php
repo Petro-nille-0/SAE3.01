@@ -2,6 +2,10 @@
 $erreur = '';
 $identifiant = '';
 
+include 'controller.php';
+
+connect();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifiant = trim($_POST['identifiant'] ?? '');
     $motDePasse  = $_POST['mot_de_passe'] ?? '';
