@@ -13,8 +13,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur = 'Veuillez renseigner votre identifiant et votre mot de passe.';
     } else {
         // À faire : chercher l'utilisateur en base, vérifier avec password_verify(),
-        // puis session_start() et header('Location: ../index.php'); exit;
-        header('Accueil/accueil.php');
+        // puis session_start() et header('Location: accueil/Accueil.php'); exit;
+        header('Location: accueil/accueil.php');
+        exit;
     }
 }
 ?>

@@ -1,7 +1,7 @@
 <?php
 
     function connect(){
-        $host = 'localhost:8080';
+        $host = 'localhost';
         $dbname = 'sae';
         $username = 'root';
         $password = '';
