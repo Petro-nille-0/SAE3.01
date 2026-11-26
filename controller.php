@@ -16,13 +16,13 @@
         ];
 
         try {
-            $pdo = new PDO($dsn, $username, $password, $options);
+            return new PDO($dsn, $username, $password, $options);
         }   
         catch (PDOException $e) {
             die('Erreur de connexion : ' . $e->getMessage());
         }
     }
-   function checkUser($identifiant, $mdp){
+   /*function checkUser($identifiant, $mdp){
         $stmtcheck = 'SELECT email_utilisateur FROM utilisateur';
         foreach($conn -> query($stmtcheck) as $row){
             if($row[email_utilisateur] == $identifiant){
@@ -42,12 +42,22 @@
         $resultat = query($stmtPass);
         if($resultat == null){
             return false;
-        }else if(password_verify($mdp, $resultat)){
+        }else if(password_verify($resultat, $mdp)){
             return true;
         } else{
             return false;
         }
-   }
+   }*/
+  function checkUser(PDO $conn, string $identifiant, string $mdp): bool {
+    $stmt = $conn->prepare('SELECT mot_de_passe_hash FROM utilisateur WHERE email_utilisateur = ?');
+    $stmt->execute([$identifiant]);
+    $hash = $stmt->fetchColumn(); // false si l'utilisateur n'existe pas
+
+    if ($hash === false) {
+        return false;
+    }
+    return password_verify($mdp, $hash);
+}
 
 ?>
  

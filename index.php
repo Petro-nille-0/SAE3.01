@@ -3,7 +3,7 @@ $erreur = '';
 $identifiant = '';
 
  include 'controller.php';
-  connect();
+  $conn = connect();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifiant = trim($_POST['identifiant'] ?? '');
@@ -14,12 +14,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         // À faire : chercher l'utilisateur en base, vérifier avec password_verify(),
         // puis session_start() et header('Location: accueil/Accueil.php'); exit;
-        if(checkUser($identifiant, $motDePasse) == true){
+        if (checkUser($conn, $identifiant, $motDePasse)) {
           header('Location: accueil/accueil.php');
           exit;
-        }else{
-          echo('Erreur de connexion, veuillez vérifier vos identifiants et mot de passe.');
-        }
+        }else {
+        $erreur = 'Identifiant ou mot de passe incorrect.';
+    }
         
     }
 }
@@ -37,13 +37,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-  <script src="../theme.js"></script>
-
   <div class="connexion">
 
     <main class="panneau">
       <div class="logo">
-        <img src="../image/justelelogonoir-1.png" alt="">
+        <img src="image/justelelogonoir.png" alt="">
         <h1>UMLAB</h1>
       </div>
 
