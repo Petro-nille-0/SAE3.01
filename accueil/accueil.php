@@ -58,7 +58,7 @@ try {
       <div class="fil-dariane"><a href="accueil.php"><span class="section">Tableau de bord</span></a></div>
 
       <header class="entete">
-        <h1 class="text-wrapper">Bienvenue [User] !</h1>
+        <h1 class="text-wrapper">Bienvenue <?php echo(session_name())?></h1>
         <button class="Theme">
           <!-- ton svg actuel, avec width="3em" height="3em" -->
         </button>

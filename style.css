@@ -86,7 +86,7 @@ body {
 /* Photo de droite */
 .photo {
   background-color: var(--collection-1-bleu-principale);
-  background-image: url("../image/batiment-umlab.jpg");
+  background-image: url("image/batiment-umlab.jpg");
   background-size: cover;
   background-position: center;
 }

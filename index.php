@@ -15,6 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // À faire : chercher l'utilisateur en base, vérifier avec password_verify(),
         // puis session_start() et header('Location: accueil/Accueil.php'); exit;
         if (checkUser($conn, $identifiant, $motDePasse)) {
+          session_name(checkName($conn, $identifiant));
+          session_start();
+          $_SESSION['email'] = $identifiant;
           header('Location: accueil/accueil.php');
           exit;
         }else {
