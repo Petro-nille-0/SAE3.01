@@ -167,10 +167,10 @@ function e(?string $v): string
 // --- Images communes (chemins relatifs au dossier du projet) ---
 $img = [
     'theme'         => 'ACHANGER',
-    'logo'          => 'img/justelelogonoir-1.png',
-    'dashboard'     => 'img/heroicons-rectangle-group.svg',
-    'profil'        => 'img/icon-park-outline-avatar.svg',
-    'notifications' => 'img/f7-doc.svg',
+    'logo'          => 'ACHANGER',
+    'dashboard'     => 'ACHANGER',
+    'profil'        => 'ACHANGER',
+    'notifications' => 'ACHANGER',
 ];
 
 // --- Thème clair / sombre, mémorisé dans un cookie ---
