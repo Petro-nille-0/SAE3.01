@@ -164,6 +164,32 @@ function e(?string $v): string
     return htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/** Affiche la barre latérale (logo + menu), commune à toutes les pages. */
+function barre_laterale(array $img): void
+{
+    $menu = [
+        ['label' => 'Tableau de bord', 'img' => $img['dashboard'],     'url' => 'projets_membre.php'],
+        ['label' => 'Mon profil',      'img' => $img['profil'],        'url' => '#'],
+        ['label' => 'Notifications',   'img' => $img['notifications'], 'url' => '#'],
+    ];
+    ?>
+    <aside class="barre-laterale">
+        <div class="marque">
+            <img class="marque-logo" src="<?= e($img['logo']) ?>" alt="Logo">
+            <div class="marque-nom">UMLAB</div>
+        </div>
+        <nav class="menu-nav" aria-label="Navigation principale">
+            <?php foreach ($menu as $item): ?>
+            <a class="menu-item" href="<?= e($item['url']) ?>">
+                <img class="menu-icone" src="<?= e($item['img']) ?>" alt="">
+                <span class="menu-libelle"><?= e($item['label']) ?></span>
+            </a>
+            <?php endforeach; ?>
+        </nav>
+    </aside>
+    <?php
+}
+
 // --- Images communes (chemins relatifs au dossier du projet) ---
 $img = [
     'theme'         => 'ACHANGER',

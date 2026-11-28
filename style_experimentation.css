@@ -1,165 +1,133 @@
+/* =====================================================================
+   Page « Expérimentation » (experimentation_membre.php)
+   La barre latérale et la bascule de thème sont dans navigation.css.
+   Points de rupture : 1200px (colonnes empilées), 900px (barre en haut),
+   600px (champs et boutons en pleine largeur).
+   ===================================================================== */
+
 .page-exprimentation {
-    background-color: var(--collection-1-fond);
-    width: 100%;
-    min-width: 1833px;
-    min-height: 1875px;
     position: relative;
-}
-
-.page-exprimentation .rectangle {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 200px;
-    height: 1875px;
-    background-color: var(--collection-1-bleu-principale);
-}
-
-.page-exprimentation .clair-sombre {
-    position: absolute;
-    top: 0;
-    left: 1756px;
-    width: 77px;
-    height: 83px;
-    aspect-ratio: 1;
+    min-height: 100vh;
+    padding-left: 200px; /* largeur de la barre latérale fixe */
+    background-color: var(--collection-1-fond);
+    color: var(--collection-1-couleur-texte);
 }
 
 .page-exprimentation .arborescence {
-    position: absolute;
-    top: 15px;
-    left: 232px;
+    padding: 15px 93px 0 32px; /* marge droite : place de la bascule de thème */
     font-family: "Atkinson Hyperlegible-Regular", Helvetica;
     font-weight: 400;
-    color: var(--collection-1-couleur-texte);
     font-size: 15px;
-    letter-spacing: 0;
     line-height: normal;
+    overflow-wrap: anywhere;
+    color: var(--collection-1-couleur-texte);
 }
 
 .page-exprimentation .contenu {
     display: flex;
     flex-direction: column;
-    width: 1480px;
-    align-items: flex-start;
     gap: 28px;
-    position: absolute;
-    top: 60px;
-    left: 232px;
+    max-width: 1544px;
+    padding: 26px 32px 48px;
 }
 
+/* ---------- En-tête ---------- */
 .page-exprimentation .en-tete {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    position: relative;
-    align-self: stretch;
-    width: 100%;
-    flex: 0 0 auto;
 }
 
 .page-exprimentation .titre-et-statut {
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
-    position: relative;
-    flex: 0 0 auto;
+    gap: 10px 24px;
 }
 
 .page-exprimentation .titre {
-    position: relative;
-    width: fit-content;
-    margin-top: -1px;
     font-family: "Atkinson Hyperlegible-Regular", Helvetica;
     font-weight: 400;
-    color: var(--collection-1-couleur-texte);
-    font-size: 50px;
-    letter-spacing: 0;
+    font-size: clamp(30px, 4vw, 50px);
     line-height: normal;
+    overflow-wrap: anywhere;
+    color: var(--collection-1-couleur-texte);
 }
 
 .page-exprimentation .div-wrapper {
     display: inline-flex;
     align-items: center;
     padding: 8px 16px;
-    position: relative;
-    flex: 0 0 auto;
     background-color: var(--collection-1-bleu-tertiaire);
     border-radius: 20px;
-    overflow: hidden;
 }
 
 .page-exprimentation .text-wrapper {
-    position: relative;
-    width: fit-content;
-    margin-top: -1px;
     font-family: "Atkinson Hyperlegible-Bold", Helvetica;
     font-weight: 700;
-    color: var(--collection-1-couleur-icone-bleutertiaire);
     font-size: 18px;
-    letter-spacing: 0;
     line-height: normal;
+    color: var(--collection-1-couleur-icone-bleutertiaire);
 }
 
 .page-exprimentation .informations {
-    position: relative;
-    width: fit-content;
     font-family: "Atkinson Hyperlegible-Italic", Helvetica;
     font-weight: 400;
     font-style: italic;
-    color: var(--collection-1-couleur-texte);
     font-size: 16px;
-    letter-spacing: 0;
-    line-height: normal;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    color: var(--collection-1-couleur-texte);
 }
 
+/* Groupe de boutons */
 .page-exprimentation .div {
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 14px;
-    position: relative;
-    flex: 0 0 auto;
+}
+
+.page-exprimentation .div-wrapper-2,
+.page-exprimentation .div-wrapper-3 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    text-align: center;
 }
 
 .page-exprimentation .div-wrapper-2 {
-    display: inline-flex;
-    align-items: center;
-    padding: 12px 22px;
-    position: relative;
-    flex: 0 0 auto;
     background-color: var(--collection-1-bleu-principale);
 }
 
-.page-exprimentation .text-wrapper-2 {
-    position: relative;
-    width: fit-content;
-    margin-top: -1px;
-    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
-    font-weight: 700;
-    color: var(--collection-1-couleur-texte);
-    font-size: 19px;
-    letter-spacing: 0;
-    line-height: normal;
+.page-exprimentation .div-wrapper-3 {
+    background-color: var(--collection-1-orange-principal);
 }
 
+.page-exprimentation .text-wrapper-2 {
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    font-weight: 700;
+    font-size: 19px;
+    line-height: normal;
+    color: var(--collection-1-couleur-texte);
+}
+
+/* ---------- Colonnes et cartes ---------- */
 .page-exprimentation .colonnes {
     display: flex;
     align-items: flex-start;
     gap: 28px;
-    position: relative;
-    align-self: stretch;
-    width: 100%;
-    flex: 0 0 auto;
 }
 
 .page-exprimentation .div-2 {
     display: flex;
+    flex: 1 1 0;
     flex-direction: column;
     align-items: flex-start;
     gap: 28px;
-    position: relative;
-    flex: 1;
-    flex-grow: 1;
+    min-width: 0;
 }
 
 .page-exprimentation .div-3 {
@@ -167,373 +135,93 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    padding: 28px;
-    position: relative;
     align-self: stretch;
     width: 100%;
-    flex: 0 0 auto;
+    padding: clamp(16px, 3vw, 28px);
     background-color: var(--collection-1-couleur-box);
     box-shadow: 0px 4px 4px #00000040;
 }
 
 .page-exprimentation .text-wrapper-3 {
-    position: relative;
-    width: fit-content;
-    margin-top: -1px;
     font-family: "Atkinson Hyperlegible-Bold", Helvetica;
     font-weight: 700;
-    color: var(--collection-1-couleur-texte);
-    font-size: 28px;
-    letter-spacing: 0;
+    font-size: clamp(21px, 2.4vw, 28px);
     line-height: normal;
+    color: var(--collection-1-couleur-texte);
 }
 
 .page-exprimentation .text-wrapper-4 {
-    position: relative;
-    width: fit-content;
     font-family: "Atkinson Hyperlegible-Italic", Helvetica;
     font-weight: 400;
     font-style: italic;
-    color: var(--collection-1-couleur-texte);
     font-size: 15px;
-    letter-spacing: 0;
     line-height: normal;
+    overflow-wrap: anywhere;
+    color: var(--collection-1-couleur-texte);
 }
 
-.page-exprimentation .div-4 {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    position: relative;
+/* ---------- Champs modifiables ---------- */
+.page-exprimentation .div-3 > .div-5 {
     align-self: stretch;
     width: 100%;
-    flex: 0 0 auto;
-}
-
-.page-exprimentation .text-wrapper-5 {
-    position: relative;
-    width: fit-content;
-    margin-top: -1px;
-    font-family: "Atkinson Hyperlegible-Italic", Helvetica;
-    font-weight: 400;
-    font-style: italic;
-    color: var(--collection-1-couleur-texte);
-    font-size: 15px;
-    letter-spacing: 0;
-    line-height: normal;
-}
-
-.page-exprimentation .valeur {
-    display: flex;
-    align-items: center;
-    padding: 12px 16px;
-    position: relative;
-    align-self: stretch;
-    width: 100%;
-    flex: 0 0 auto;
-    background-color: var(--collection-1-color-textbox);
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1.5px solid;
-    border-color: var(--collection-1-color-checkbox);
-}
-
-.page-exprimentation .text-wrapper-6 {
-    position: relative;
-    width: fit-content;
-    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
-    font-weight: 400;
-    color: var(--collection-1-couleur-icone-bleutertiaire);
-    font-size: 18px;
-    letter-spacing: 0;
-    line-height: normal;
 }
 
 .page-exprimentation .ligne-de-champs {
     display: flex;
     align-items: flex-start;
     gap: 20px;
-    position: relative;
     align-self: stretch;
     width: 100%;
-    flex: 0 0 auto;
 }
 
 .page-exprimentation .div-5 {
     display: flex;
+    flex: 1 1 0;
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
-    position: relative;
-    flex: 1;
-    flex-grow: 1;
+    min-width: 0;
 }
 
-.page-exprimentation .div-6 {
+.page-exprimentation .text-wrapper-5 {
+    font-family: "Atkinson Hyperlegible-Italic", Helvetica;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 15px;
+    line-height: normal;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-exprimentation .valeur {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 14px 20px;
-    position: relative;
     align-self: stretch;
     width: 100%;
-    flex: 0 0 auto;
-    background-color: var(--collection-1-couleur-box-secondaire);
-}
-
-.page-exprimentation .texte {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    position: relative;
-    flex: 1;
-    flex-grow: 1;
-}
-
-.page-exprimentation .text-wrapper-7 {
-    position: relative;
-    width: fit-content;
-    margin-top: -1px;
-    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
-    font-weight: 400;
-    color: var(--collection-1-couleur-texte);
-    font-size: 20px;
-    letter-spacing: 0;
-    line-height: normal;
-}
-
-.page-exprimentation .actions {
-    display: inline-flex;
-    align-items: flex-start;
-    gap: 12px;
-    position: relative;
-    flex: 0 0 auto;
-}
-
-.page-exprimentation .div-wrapper-3 {
-    display: inline-flex;
-    align-items: center;
-    padding: 12px 22px;
-    position: relative;
-    flex: 0 0 auto;
-    background-color: var(--collection-1-orange-principal);
-}
-
-.page-exprimentation .indicateurs {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    position: relative;
-    align-self: stretch;
-    width: 100%;
-    flex: 0 0 auto;
-}
-
-.page-exprimentation .div-7 {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    padding: 14px 20px;
-    position: relative;
-    flex: 1;
-    flex-grow: 1;
-    background-color: var(--collection-1-couleur-box-secondaire);
-}
-
-.page-exprimentation .text-wrapper-8 {
-    position: relative;
-    width: fit-content;
-    margin-top: -1px;
-    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
-    font-weight: 400;
-    color: var(--collection-1-couleur-texte);
-    font-size: 36px;
-    letter-spacing: 0;
-    line-height: normal;
-}
-
-.page-exprimentation .sessions-r-alis-es {
-    position: relative;
-    width: fit-content;
-    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
-    font-weight: 400;
-    color: var(--collection-1-couleur-texte);
-    font-size: 18px;
-    letter-spacing: 0;
-    line-height: normal;
-}
-
-.page-exprimentation .barre-de-progression {
-    display: flex;
-    align-items: flex-start;
-    position: relative;
-    align-self: stretch;
-    width: 100%;
-    flex: 0 0 auto;
-    background-color: var(--collection-1-couleur-box-secondaire);
-    border-radius: 10px;
+    padding: 12px 16px;
+    background-color: var(--collection-1-color-textbox);
+    border: 1.5px solid var(--collection-1-color-checkbox);
+    border-radius: 6px;
     overflow: hidden;
-    border: 1.5px solid;
-    border-color: var(--collection-1-color-checkbox);
 }
 
-.page-exprimentation .progression {
-    position: relative;
-    width: 335px;
-    height: 20px;
-    background-color: var(--collection-1-couleur-icone-bleutertiaire);
-    border-radius: 10px;
-}
-
-.page-exprimentation .group {
-    position: fixed;
-    top: 24px;
-    left: 5px;
-    width: 185px;
-    height: 159px;
-}
-
-.page-exprimentation .text-wrapper-9 {
-    position: absolute;
-    width: 100%;
-    height: 22.55%;
-    top: 77.45%;
-    left: 0;
-    font-family: "Luciole-Regular", Helvetica;
+.page-exprimentation .text-wrapper-6 {
+    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
     font-weight: 400;
-    color: var(--collection-1-couleur-texte);
-    font-size: 24px;
-    text-align: center;
-    letter-spacing: 0;
+    font-size: 18px;
     line-height: normal;
+    color: var(--collection-1-couleur-icone-bleutertiaire);
 }
 
-.page-exprimentation .logoLeMans {
-    position: absolute;
-    width: 72.09%;
-    top: 0;
-    left: 27.91%;
-    height: 102px;
-    aspect-ratio: 0.82;
-    object-fit: cover;
-}
-
-.page-exprimentation .group-2 {
-    position: fixed;
-    width: 200px;
-    height: 202px;
-    top: 194px;
-    left: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.page-exprimentation .group-3 {
-    height: 67px;
-    position: relative;
-}
-
-.page-exprimentation .group-4 {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 200px;
-    height: 67px;
-    background-color: var(--collection-1-bleu-principale);
-    border: 1px solid;
-    border-color: #000000;
-    box-shadow: 0px 4px 4px #00000040;
-}
-
-.page-exprimentation .texte-2 {
-    left: calc(50.00% - 50px);
-    font-size: 24px;
-    position: absolute;
-    top: 1px;
-    bottom: 1px;
-    width: 149px;
-    -webkit-text-stroke: 1px #000000;
-    font-family: "Luciole-Regular", Helvetica;
-    font-weight: 400;
-    color: var(--collection-1-couleur-texte);
-    text-align: center;
-    letter-spacing: 0;
-    line-height: 1.25;
-}
-
-.page-exprimentation .logoBarre {
-    position: absolute;
-    top: 1px;
-    left: 51px;
-    width: 1px;
-    height: 66px;
-    object-fit: cover;
-}
-
-.page-exprimentation .img {
-    position: absolute;
-    top: 13px;
-    left: 5px;
-    width: 41px;
-    height: 41px;
-    aspect-ratio: 1;
-}
-
-.page-exprimentation .group-5 {
-    width: 202px;
-    height: 68px;
-    position: relative;
-}
-
-.page-exprimentation .line-wrapper {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 200px;
-    height: 67px;
-    display: flex;
-    background-color: var(--collection-1-bleu-principale);
-    border: 1px solid;
-    border-color: #000000;
-    box-shadow: 0px 4px 4px #00000040;
-}
-
-.page-exprimentation .line-2 {
-    margin-top: 1px;
-    width: 1px;
-    height: 66px;
-    margin-left: 51px;
-    object-fit: cover;
-}
-
-.page-exprimentation .texte-3 {
-    left: calc(50.00% - 51px);
-    font-size: 23px;
-    position: absolute;
-    bottom: 15px;
-    width: 149px;
-    -webkit-text-stroke: 1px #000000;
-    font-family: "Luciole-Regular", Helvetica;
-    font-weight: 400;
-    color: var(--collection-1-couleur-texte);
-    text-align: center;
-    letter-spacing: 0;
-    line-height: normal;
-}
-
-/* ---- Champs modifiables ---- */
 .page-exprimentation .valeur input.text-wrapper-6,
 .page-exprimentation .valeur textarea.text-wrapper-6 {
     width: 100%;
+    min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
+    border-radius: 0;
     outline: none;
     box-shadow: none;
-    border-radius: 0;
     -webkit-appearance: none;
     appearance: none;
     background: transparent;
@@ -550,28 +238,119 @@
     outline-offset: 1px;
 }
 
+/* ---------- Lignes (ressources, créneaux, messages) ---------- */
+.page-exprimentation .div-6 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    align-self: stretch;
+    width: 100%;
+    padding: 14px 20px;
+    background-color: var(--collection-1-couleur-box-secondaire);
+}
+
+.page-exprimentation .texte {
+    display: flex;
+    flex: 1 1 220px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.page-exprimentation .text-wrapper-7 {
+    max-width: 100%;
+    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: normal;
+    overflow-wrap: anywhere;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-exprimentation .actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+/* La liste n'ajoute pas de boîte : les lignes gardent l'espacement de la carte */
+.page-exprimentation #liste-ressources {
+    display: contents;
+}
+
+/* ---------- Statistiques ---------- */
+.page-exprimentation .indicateurs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 16px;
+    align-self: stretch;
+    width: 100%;
+}
+
+.page-exprimentation .div-7 {
+    display: flex;
+    flex: 1 1 140px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+    padding: 14px 20px;
+    background-color: var(--collection-1-couleur-box-secondaire);
+}
+
+.page-exprimentation .text-wrapper-8 {
+    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: normal;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-exprimentation .sessions-r-alis-es {
+    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: normal;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-exprimentation .barre-de-progression {
+    display: flex;
+    align-items: flex-start;
+    align-self: stretch;
+    width: 100%;
+    background-color: var(--collection-1-couleur-box-secondaire);
+    border: 1.5px solid var(--collection-1-color-checkbox);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.page-exprimentation .progression {
+    height: 20px; /* la largeur est fixée en ligne par le PHP (en %) */
+    background-color: var(--collection-1-couleur-icone-bleutertiaire);
+    border-radius: 10px;
+}
+
+/* ---------- Formulaire ---------- */
 .page-exprimentation .bouton-submit {
     border: 0;
     cursor: pointer;
     font: inherit;
 }
 
+.page-exprimentation .bouton-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 .page-exprimentation .message-ok {
     font-family: "Atkinson Hyperlegible-Bold", Helvetica;
     color: var(--collection-1-couleur-texte);
-}
-
-/* Champ pleine largeur (Titre, Description) */
-.page-exprimentation .div-3 > .div-5 {
-    align-self: stretch;
-    width: 100%;
-    flex: 0 0 auto;
-}
-
-
-/* Liste des ressources (les lignes gardent l'espacement de la carte) */
-.page-exprimentation #liste-ressources {
-    display: contents;
 }
 
 .page-exprimentation .message-erreur {
@@ -580,7 +359,88 @@
     font-weight: 700;
 }
 
-.page-exprimentation .bouton-submit:disabled {
-    opacity: 0.6;
-    cursor: wait;
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+
+/* Écrans moyens : les deux colonnes s'empilent */
+@media (max-width: 1200px) {
+    .page-exprimentation .colonnes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .page-exprimentation .colonnes > .div-2 {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
+
+/* Tablettes et mobiles : la barre latérale passe en haut de page */
+@media (max-width: 900px) {
+    .page-exprimentation {
+        padding-left: 0;
+    }
+
+    .page-exprimentation .arborescence {
+        padding: 12px 16px 0;
+    }
+
+    .page-exprimentation .contenu {
+        gap: 20px;
+        padding: 16px 16px 40px;
+    }
+
+    .page-exprimentation .colonnes,
+    .page-exprimentation .div-2 {
+        gap: 20px;
+    }
+}
+
+/* Mobiles : champs et boutons en pleine largeur */
+@media (max-width: 600px) {
+    .page-exprimentation .ligne-de-champs {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .page-exprimentation .div-6 {
+        padding: 12px 14px;
+    }
+
+    .page-exprimentation .text-wrapper-7 {
+        font-size: 18px;
+    }
+
+    .page-exprimentation .div > a,
+    .page-exprimentation .actions,
+    .page-exprimentation .actions > a,
+    .page-exprimentation .actions > button {
+        flex: 1 1 auto;
+    }
+
+    .page-exprimentation .actions {
+        width: 100%;
+    }
+
+    .page-exprimentation .div-wrapper-2,
+    .page-exprimentation .div-wrapper-3 {
+        padding: 10px 16px;
+    }
+
+    .page-exprimentation .text-wrapper-2 {
+        font-size: 17px;
+    }
+
+    .page-exprimentation .text-wrapper-6 {
+        font-size: 16px;
+    }
+
+    .page-exprimentation .div-7 {
+        padding: 12px 14px;
+    }
+
+    .page-exprimentation .sessions-r-alis-es {
+        font-size: 16px;
+    }
 }

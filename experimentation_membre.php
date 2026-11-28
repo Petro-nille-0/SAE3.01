@@ -84,12 +84,6 @@ $creneaux = [
 
 $retributions = ['attribuees' => 12, 'en_attente' => 5, 'type' => 'bon d’achat'];
 
-$menu = [
-    ['label' => 'Tableau de bord', 'img' => $img['dashboard'],     'url' => 'projets_membre.php', 'classe' => 'texte-2', 'groupe' => 'group-3'],
-    ['label' => 'Mon profil',      'img' => $img['profil'],        'url' => '#', 'classe' => 'texte-3', 'groupe' => 'group-3'],
-    ['label' => 'Notifications',   'img' => $img['notifications'], 'url' => '#', 'classe' => 'texte-3', 'groupe' => 'group-5'],
-];
-
 //Affiche un champ modifiable (input ou textarea) dans la boîte .valeur
 function champ(string $section, string $label, string $valeur, bool $multiligne = false): void
 {
@@ -217,8 +211,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body data-collection-1-mode="<?= e($theme) ?>">
     <div class="page-exprimentation">
-        <div class="rectangle"></div>
-        <a class="nav-lien" href="?theme=<?= e($themeAutre) ?>" title="Changer de thème"><img class="clair-sombre" src="<?= e($img['theme']) ?>" alt="mode clair/sombre"/></a>
+        <?php barre_laterale($img); ?>
+        <a class="bascule-theme" href="?theme=<?= e($themeAutre) ?>" title="Changer de thème"><img class="clair-sombre" src="<?= e($img['theme']) ?>" alt="mode clair/sombre"/></a>
         <div class="arborescence"><a class="nav-lien" href="projets_membre.php">Expérimentations</a>  ›  <?= e($exp['titre']) ?></div>
 
         <div class="contenu">
@@ -360,27 +354,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </div>
 
-        <!--Barre latérale-->
-        <div class="group">
-            <div class="text-wrapper-9">UMLAB</div>
-            <img class="logoLeMans" src="<?= e($img['logo']) ?>" alt="Logo" />
-        </div>
-        <div class="group-2">
-            <?php foreach ($menu as $item): ?>
-            <div class="<?= e($item['groupe']) ?>">
-                <?php if ($item['groupe'] === 'group-5'): ?>
-                <div class="line-wrapper">
-                    <div class="<?= e($item['classe']) ?>"><a class="nav-lien" href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a></div>
-                </div>
-                <?php else: ?>
-                <div class="group-4">
-                    <div class="<?= e($item['classe']) ?>"><a class="nav-lien" href="<?= e($item['url']) ?>"><?= e($item['label']) ?></a></div>
-                </div>
-                <?php endif; ?>
-                <img class="img" src="<?= e($item['img']) ?>" alt="" />
-            </div>
-            <?php endforeach; ?>
-        </div>
     </div>
     <script>
     (function () {
