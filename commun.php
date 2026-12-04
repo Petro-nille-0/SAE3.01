@@ -149,6 +149,112 @@ function supprimer_document(string $id, string $idExp): bool
     return true;
 }
 
+// Expérimentations (table EXPERIMENTATION)
+const EXP_COLONNES = 'id_exp, titre_exp, description_exp, statut_exp, date_debut_exp, date_fin_exp, date_creation_exp,
+    age_min, age_max, genre_requis, consentement_requis, duree_session_min, nb_sessions,
+    inscription_avec_validation, montant_retribution_prevu, type_retribution';
+const EXP_TITRE_MAX     = 50;   // longueur max du titre (à ajuster selon la colonne titre_exp)
+const EXP_STATUT_DEFAUT = 'En préparation';
+const EXP_MODELE_DEFAUT = 'M01'; // id_modele (obligatoire) utilisé si aucune expérimentation n'existe encore
+
+/** Convertit une date SQL (Y-m-d) en jj/mm/aaaa ; chaîne vide si absente. */
+function date_fr(?string $date): string
+{
+    if ($date === null || $date === '') {
+        return '';
+    }
+    $d = DateTimeImmutable::createFromFormat('!Y-m-d', substr($date, 0, 10));
+    return $d ? $d->format('d/m/Y') : $date;
+}
+
+/** Liste des expérimentations, de la plus récente à la plus ancienne. */
+function experimentations_chargees(): array
+{
+    return db()->query(
+        'SELECT ' . EXP_COLONNES . '
+         FROM EXPERIMENTATION
+         ORDER BY CAST(SUBSTRING(id_exp, 4) AS UNSIGNED) DESC, id_exp DESC'
+    )->fetchAll();
+}
+
+/** Une expérimentation par son identifiant (null si elle n'existe pas). */
+function experimentation_par_id(string $id): ?array
+{
+    $st = db()->prepare('SELECT ' . EXP_COLONNES . ' FROM EXPERIMENTATION WHERE id_exp = ?');
+    $st->execute([$id]);
+    $ligne = $st->fetch();
+    return $ligne === false ? null : $ligne;
+}
+
+/** Durée d'une session en minutes (la colonne duree_session_min est un TIME, ex. 00:45:00) → « 45 min ». */
+function duree_minutes(?string $time): string
+{
+    if ($time === null || !preg_match('/^(\d+):(\d{2})/', $time, $m)) {
+        return '';
+    }
+    return ((int) $m[1] * 60 + (int) $m[2]) . ' min';
+}
+
+/** id_modele à donner à une nouvelle expérimentation : celui de la plus récente, sinon la valeur par défaut. */
+function modele_par_defaut(): string
+{
+    $m = db()->query(
+        'SELECT id_modele FROM EXPERIMENTATION
+         ORDER BY CAST(SUBSTRING(id_exp, 4) AS UNSIGNED) DESC, id_exp DESC LIMIT 1'
+    )->fetchColumn();
+    return $m !== false && $m !== null && $m !== '' ? (string) $m : EXP_MODELE_DEFAUT;
+}
+
+/**
+ * Crée une expérimentation et renvoie la ligne insérée.
+ * L'identifiant est du type EXP01, EXP02… ; en cas de collision on recalcule et on réessaie.
+ */
+function ajouter_experimentation(string $titre, string $description, ?string $debut, ?string $fin): array
+{
+    $pdo = db();
+    $modele = modele_par_defaut();
+    $sqlId = 'SELECT COALESCE(MAX(CAST(SUBSTRING(id_exp, 4) AS UNSIGNED)), 0) + 1 FROM EXPERIMENTATION';
+    $ins = $pdo->prepare(
+        'INSERT INTO EXPERIMENTATION (id_exp, titre_exp, description_exp, statut_exp, date_debut_exp, date_fin_exp, date_creation_exp, id_modele)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    );
+
+    for ($essai = 0; $essai < 5; $essai++) {
+        $id = 'EXP' . str_pad((string) (int) $pdo->query($sqlId)->fetchColumn(), 2, '0', STR_PAD_LEFT);
+        $ligne = [
+            'id_exp'            => $id,
+            'titre_exp'         => $titre,
+            'description_exp'   => $description,
+            'statut_exp'        => EXP_STATUT_DEFAUT,
+            'date_debut_exp'    => $debut,
+            'date_fin_exp'      => $fin,
+            'date_creation_exp' => date('Y-m-d'),
+            'id_modele'         => $modele,
+        ];
+        try {
+            $ins->execute(array_values($ligne));
+            return $ligne;
+        } catch (PDOException $e) {
+            if (($e->errorInfo[1] ?? 0) !== 1062) { // 1062 = clé primaire déjà prise
+                throw $e;
+            }
+        }
+    }
+    throw new RuntimeException('Impossible de générer un identifiant d’expérimentation.');
+}
+
+/** Adresse d'une page liée à une expérimentation (ex. : experimentation_membre.php?id=EXP02). */
+function lien_projet(string $page, string $idExp): string
+{
+    return $page . '?id=' . rawurlencode($idExp);
+}
+
+/** Adresse de la page courante avec le thème demandé (garde les autres paramètres, dont id). */
+function url_theme(string $theme): string
+{
+    return '?' . http_build_query(['theme' => $theme] + $_GET);
+}
+
 //Répond en JSON et arrête le script.
 function repondre_json(array $data, int $code = 200): void
 {
@@ -167,8 +273,11 @@ function e(?string $v): string
 /** Affiche la barre latérale (logo + menu), commune à toutes les pages. */
 function barre_laterale(array $img): void
 {
+    // Sur une page d'expérimentation, « Tableau de bord » reste sur l'expérimentation courante
+    $suffixe = isset($_GET['id']) && is_string($_GET['id']) ? '?id=' . rawurlencode($_GET['id']) : '';
     $menu = [
-        ['label' => 'Tableau de bord', 'img' => $img['dashboard'],     'url' => 'projets_membre.php'],
+        ['label' => 'Tableau de bord', 'img' => $img['dashboard'],     'url' => 'projets_membre.php' . $suffixe],
+        ['label' => 'Projets',         'img' => $img['projets'],       'url' => 'experimentations.php'],
         ['label' => 'Mon profil',      'img' => $img['profil'],        'url' => '#'],
         ['label' => 'Notifications',   'img' => $img['notifications'], 'url' => '#'],
     ];
@@ -195,6 +304,7 @@ $img = [
     'theme'         => 'ACHANGER',
     'logo'          => 'ACHANGER',
     'dashboard'     => 'ACHANGER',
+    'projets'       => 'ACHANGER',
     'profil'        => 'ACHANGER',
     'notifications' => 'ACHANGER',
 ];
@@ -217,7 +327,27 @@ if (!in_array($theme, $themesValides, true)) {
 $themeAutre = $theme === 'mode-sombre' ? 'mode-clair' : 'mode-sombre';
 
 // --- Projet courant (partagé entre les pages) ---
+// ?id=EXPxx choisit l'expérimentation ; sans paramètre, on garde l'exemple EXP01.
 $projet = [
-    'id'    => 'EXP01', // id_exp dans la table EXPERIMENTATION
-    'titre' => 'Expérience 1',
+    'id'      => 'EXP01', // id_exp dans la table EXPERIMENTATION
+    'titre'   => 'Expérience 1',
+    'donnees' => null,    // ligne de la table si l'expérimentation vient de la base
 ];
+if (isset($_GET['id']) && is_string($_GET['id'])) {
+    $trouvee = null;
+    try {
+        $trouvee = experimentation_par_id($_GET['id']);
+    } catch (Throwable $ex) {
+        if (DEBUG) {
+            throw $ex;
+        }
+        $trouvee = false; // base indisponible : on garde l'exemple
+    }
+    if ($trouvee === null) { // identifiant inconnu : retour à la liste
+        header('Location: experimentations.php');
+        exit;
+    }
+    if (is_array($trouvee)) {
+        $projet = ['id' => (string) $trouvee['id_exp'], 'titre' => (string) $trouvee['titre_exp'], 'donnees' => $trouvee];
+    }
+}

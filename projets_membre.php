@@ -62,25 +62,22 @@ $semaine = ['lundi' => 'lun.', 'mardi' => 'mar.', 'mercredi' => 'mer.', 'jeudi' 
 <body data-collection-1-mode="<?= e($theme) ?>">
     <div class="page-projets-membre">
         <?php barre_laterale($img); ?>
-        <a class="bascule-theme" href="?theme=<?= e($themeAutre) ?>" title="Changer de thème"><img class="clair-sombre" src="<?= e($img['theme']) ?>" alt="mode clair/sombre"/></a>
+        <a class="bascule-theme" href="<?= e(url_theme($themeAutre)) ?>" title="Changer de thème"><img class="clair-sombre" src="<?= e($img['theme']) ?>" alt="mode clair/sombre"/></a>
 
         <div class="fil-dariane">
-            <div class="text-wrapper-11"><a class="nav-lien" href="projets_membre.php">Tableau de bord</a></div>
+            <div class="text-wrapper-11"><a class="nav-lien" href="<?= e(lien_projet('projets_membre.php', $projet['id'])) ?>">Tableau de bord</a></div>
             <div class="chevron-right"><img class="vector" src="img/image.svg" alt="" /></div>
-            <div class="text-wrapper-11"><a class="nav-lien" href="projets_membre.php">Listes des projets</a></div>
+            <div class="text-wrapper-11"><a class="nav-lien" href="experimentations.php">Listes des projets</a></div>
             <div class="chevron-right"><img class="vector" src="img/vector.svg" alt="" /></div>
-            <a href="experimentation_membre.php">
-                <p class="projet"><span class="span">Expérience</span>
-                    <span class="text-wrapper-12">&nbsp;</span>
-                    <span class="span">1</span>
-                </p>
+            <a href="<?= e(lien_projet('experimentation_membre.php', $projet['id'])) ?>">
+                <p class="projet"><span class="span"><?= e($projet['titre']) ?></span></p>
             </a>
         </div>
 
         <main class="contenu-projet">
             <div class="entete-projet">
                 <div class="text-wrapper"><?= e($projet['titre']) ?></div>
-                <a class="group-8 nav-lien" href="experimentation_membre.php">
+                <a class="group-8 nav-lien" href="<?= e(lien_projet('experimentation_membre.php', $projet['id'])) ?>">
                     <p class="texte-3">Accéder aux informations du projet</p>
                 </a>
             </div>
@@ -108,7 +105,7 @@ $semaine = ['lundi' => 'lun.', 'mardi' => 'mar.', 'mercredi' => 'mer.', 'jeudi' 
                     <div class="group">
                         <div class="group-2">
                             <div class="text-wrapper-3">Livrables du projet récents</div>
-                            <a class="texte-wrapper nav-lien" href="experimentation_membre.php#ressources">
+                            <a class="texte-wrapper nav-lien" href="<?= e(lien_projet('experimentation_membre.php', $projet['id'])) ?>#ressources">
                                 <p class="texte">Accéder à tous les livrables</p>
                             </a>
                         </div>

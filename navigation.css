@@ -170,11 +170,12 @@ a.nav-lien:focus-visible {
     .menu-nav {
         flex: 1 1 100%;
         flex-direction: row;
+        flex-wrap: wrap;
         gap: 6px;
     }
 
     .menu-item {
-        flex: 1 1 0;
+        flex: 1 1 120px;
         min-width: 0;
         height: 52px;
     }

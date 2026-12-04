@@ -32,6 +32,36 @@ $restrictions = [
     ['Consentement' => 'Obligatoire avant inscription', 'Autres critères' => '[Aucun]'],
 ];
 
+// Expérimentation lue en base : ses valeurs remplacent celles de l'exemple.
+if ($projet['donnees']) {
+    $d = $projet['donnees'];
+    $txt = static fn(string $col): string => trim((string) ($d[$col] ?? ''));
+
+    if ($txt('statut_exp') !== '') {
+        $exp['statut'] = $txt('statut_exp');
+    }
+    $exp['cree_le'] = date_fr($d['date_creation_exp'] ?? null) ?: $exp['cree_le'];
+
+    $parametres['pleine']['Titre'] = $txt('titre_exp');
+    $parametres['pleine']['Description'] = $txt('description_exp');
+    $parametres['lignes'] = [
+        ['Date de début' => date_fr($d['date_debut_exp'] ?? null), 'Date de fin' => date_fr($d['date_fin_exp'] ?? null)],
+        ['Durée d’une session' => duree_minutes($d['duree_session_min'] ?? null), 'Nombre de sessions' => $txt('nb_sessions')],
+        ['Rétribution' => $txt('montant_retribution_prevu') !== '' ? 'Oui' : 'Non', 'Type de rétribution' => $txt('type_retribution')],
+        ['Inscription' => $txt('inscription_avec_validation'), 'Participants maximum' => ''],
+    ];
+
+    $ageMin = $txt('age_min');
+    $ageMax = $txt('age_max');
+    $age = $ageMin !== '' && $ageMax !== '' ? $ageMin . ' – ' . $ageMax . ' ans'
+         : ($ageMin !== '' ? 'À partir de ' . $ageMin . ' ans' : ($ageMax !== '' ? 'Jusqu’à ' . $ageMax . ' ans' : ''));
+    $restrictions = [
+        ['Âge' => $age, 'Genre' => $txt('genre_requis')],
+        ['Langue' => '', 'Port de lunettes' => ''],
+        ['Consentement' => $txt('consentement_requis'), 'Autres critères' => ''],
+    ];
+}
+
 // Réception du formulaire : les valeurs saisies remplacent celles affichées.
 // TODO : enregistrer en base de données (PDO) avant d'afficher.
 $enregistre = false;
@@ -212,8 +242,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body data-collection-1-mode="<?= e($theme) ?>">
     <div class="page-exprimentation">
         <?php barre_laterale($img); ?>
-        <a class="bascule-theme" href="?theme=<?= e($themeAutre) ?>" title="Changer de thème"><img class="clair-sombre" src="<?= e($img['theme']) ?>" alt="mode clair/sombre"/></a>
-        <div class="arborescence"><a class="nav-lien" href="projets_membre.php">Expérimentations</a>  ›  <?= e($exp['titre']) ?></div>
+        <a class="bascule-theme" href="<?= e(url_theme($themeAutre)) ?>" title="Changer de thème"><img class="clair-sombre" src="<?= e($img['theme']) ?>" alt="mode clair/sombre"/></a>
+        <div class="arborescence"><a class="nav-lien" href="experimentations.php">Expérimentations</a>  ›  <?= e($exp['titre']) ?></div>
 
         <div class="contenu">
             <div class="en-tete">
@@ -325,7 +355,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
                         <?php endforeach; ?>
                         <div class="div">
-                            <?php bouton('Ouvrir le calendrier', 'div-wrapper-2', 'projets_membre.php'); ?>
+                            <?php bouton('Ouvrir le calendrier', 'div-wrapper-2', lien_projet('projets_membre.php', $projet['id'])); ?>
                         </div>
                     </div>
 
