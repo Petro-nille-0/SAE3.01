@@ -107,8 +107,17 @@ body { font-family: "Luciole-Regular", Helvetica, sans-serif; }
   color: #1f2429;
   font-family: "Inter", Helvetica, sans-serif;
 }
-.calendrier-titre { margin: 4px 0 10px; font-size: 16px; font-weight: 600; }
+.calendrier-titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 4px 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.calendrier-titre a { color: inherit; padding: 0 0.5rem; font-size: 20px; }
 
+.periode { color: #23f43c; font-weight: 700; }
 .grille { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
 .jours-semaine { border-bottom: 1px solid #e5e8ed; margin-bottom: 4px; }
 .jours-semaine span { padding: 4px 0; font-size: 11px; color: #9ea6b0; }
@@ -117,7 +126,6 @@ body { font-family: "Luciole-Regular", Helvetica, sans-serif; }
 .weekend { color: #e0e031; }
 .hors-mois { color: #9ea6b0; opacity: 0.55; }
 .aujourdhui { color: var(--collection-1-bleu-principale); font-weight: 700; }
-.creneau { color: #23f43c; font-weight: 700; }
 
 .bouton {
   align-self: center;
@@ -163,3 +171,5 @@ body { font-family: "Luciole-Regular", Helvetica, sans-serif; }
   .menu { display: flex; flex-wrap: wrap; flex: 1; }
   .menu-item { flex: 1 1 140px; font-size: 16px; }
 }
+.encadre .details { margin-top: 0.75rem; font-family: "Luciole-Regular", Helvetica; font-style: normal; }
+.vide { margin: 0; text-align: center; color: var(--collection-1-couleur-texte); }
