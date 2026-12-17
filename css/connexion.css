@@ -83,7 +83,7 @@ body {
   white-space: nowrap;
 }
 
-/* Photo de droite */
+
 .photo {
   background-color: var(--collection-1-bleu-principale);
   background-image: url("image/batiment-umlab.jpg");
@@ -91,7 +91,7 @@ body {
   background-position: center;
 }
 
-/* Petits écrans : on masque la photo */
+/* Pour mobile */
 @media (max-width: 800px) {
   .connexion { grid-template-columns: 1fr; }
   .photo { display: none; }
