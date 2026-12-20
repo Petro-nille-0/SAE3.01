@@ -3,162 +3,29 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/commun.php';
 
-$exp = [
-    'titre' => $projet['titre'],
-    'statut' => 'En cours',
-    'role' => 'Membre de l’équipe',
-    'porteur' => '[User]',
-    'laboratoire' => '[Laboratoire]',
-    'cree_le' => 'xx/xx/xxxx',
-    'modifie_le' => 'xx/xx/xxxx',
-];
+$projet = exiger_projet();
+$idExp  = $projet['id'];
+$exp    = $projet['donnees'];
+$urlPage = lien_projet('experimentation_membre.php', $idExp);
 
-$parametres = [
-    'pleine' => [
-        'Titre' => 'Expérience 1',
-        'Description' => '[Description de l’expérimentation]',
-    ],
-    'lignes' => [
-        ['Date de début' => '12/01/2027', 'Date de fin' => '26/02/2027'],
-        ['Durée d’une session' => '45 min', 'Nombre de sessions' => '2'],
-        ['Rétribution' => 'Oui', 'Type de rétribution' => 'Bon d’achat'],
-        ['Inscription' => 'Avec validation du responsable', 'Participants maximum' => '24'],
-    ],
-];
+// =====================================================================
+// Réception des formulaires
+// =====================================================================
+$erreursParam = [];
+$erreursRestr = [];
+$vals = null;    // valeurs saisies à réafficher en cas d'erreur
+$valsRestr = null;
+$languesCochees = null;
 
-$restrictions = [
-    ['Âge' => '18 – 35 ans', 'Genre' => 'Tous'],
-    ['Langue' => 'Français', 'Port de lunettes' => 'Non requis'],
-    ['Consentement' => 'Obligatoire avant inscription', 'Autres critères' => '[Aucun]'],
-];
-
-// Expérimentation lue en base : ses valeurs remplacent celles de l'exemple.
-if ($projet['donnees']) {
-    $d = $projet['donnees'];
-    $txt = static fn(string $col): string => trim((string) ($d[$col] ?? ''));
-
-    if ($txt('statut_exp') !== '') {
-        $exp['statut'] = $txt('statut_exp');
-    }
-    $exp['cree_le'] = date_fr($d['date_creation_exp'] ?? null) ?: $exp['cree_le'];
-
-    $parametres['pleine']['Titre'] = $txt('titre_exp');
-    $parametres['pleine']['Description'] = $txt('description_exp');
-    $parametres['lignes'] = [
-        ['Date de début' => date_fr($d['date_debut_exp'] ?? null), 'Date de fin' => date_fr($d['date_fin_exp'] ?? null)],
-        ['Durée d’une session' => duree_minutes($d['duree_session_min'] ?? null), 'Nombre de sessions' => $txt('nb_sessions')],
-        ['Rétribution' => $txt('montant_retribution_prevu') !== '' ? 'Oui' : 'Non', 'Type de rétribution' => $txt('type_retribution')],
-        ['Inscription' => $txt('inscription_avec_validation'), 'Participants maximum' => ''],
-    ];
-
-    $ageMin = $txt('age_min');
-    $ageMax = $txt('age_max');
-    $age = $ageMin !== '' && $ageMax !== '' ? $ageMin . ' – ' . $ageMax . ' ans'
-         : ($ageMin !== '' ? 'À partir de ' . $ageMin . ' ans' : ($ageMax !== '' ? 'Jusqu’à ' . $ageMax . ' ans' : ''));
-    $restrictions = [
-        ['Âge' => $age, 'Genre' => $txt('genre_requis')],
-        ['Langue' => '', 'Port de lunettes' => ''],
-        ['Consentement' => $txt('consentement_requis'), 'Autres critères' => ''],
-    ];
-}
-
-// Réception du formulaire : les valeurs saisies remplacent celles affichées.
-// TODO : enregistrer en base de données (PDO) avant d'afficher.
-$enregistre = false;
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['champs']) && is_array($_POST['champs'])) {
-    $recu = $_POST['champs'];
-    $maj = function (array $tableau, string $section) use ($recu): array {
-        foreach ($tableau as $label => $valeur) {
-            if (isset($recu[$section][$label]) && is_string($recu[$section][$label])) {
-                $tableau[$label] = trim($recu[$section][$label]);
-            }
-        }
-        return $tableau;
-    };
-    $parametres['pleine'] = $maj($parametres['pleine'], 'pleine');
-    foreach ($parametres['lignes'] as $k => $ligne) {
-        $parametres['lignes'][$k] = $maj($ligne, 'lignes');
-    }
-    foreach ($restrictions as $k => $ligne) {
-        $restrictions[$k] = $maj($ligne, 'restrictions');
-    }
-    $enregistre = true;
-}
-
-$ressources = [
-    ['nom' => 'Protocole_experimental.pdf', 'desc' => 'Protocole expérimental · ajouté le xx/xx/xxxx', 'url' => '#'],
-    ['nom' => 'Questionnaire_1', 'desc' => 'Questionnaire · lien externe (LimeSurvey)', 'url' => '#'],
-    ['nom' => 'Fiche_de_consentement.pdf', 'desc' => 'Fiche de consentement · ajoutée le xx/xx/xxxx', 'url' => '#'],
-];
-
-foreach (ressources_chargees($projet['id']) as $r) {
-    $ressources[] = ressource_vers_ligne($r);
-}
-
-$stats = [
-    'inscrits' => 18,
-    'places' => 24,
-    'taux' => 75,
-    'incidents' => 1,
-    'sessions_faites' => 12,
-    'sessions_total' => 24,
-];
-
-$pctSessions = $stats['sessions_total'] > 0 ? (int) round($stats['sessions_faites'] / $stats['sessions_total'] * 100) : 0;
-
-$creneaux = [
-    ['date' => 'lun. 12/01/2027 · 10h00 – 10h45', 'detail' => 'Salle [B12] · 4 / 6 places · Statut : confirmé'],
-    ['date' => 'mar. 13/01/2027 · 14h00 – 14h45', 'detail' => 'Salle [B12] · 2 / 6 places · Statut : confirmé'],
-    ['date' => 'mer. 14/01/2027 · 09h00 – 09h45', 'detail' => 'Aucune salle · 0 / 6 places · Statut : à valider par le gestionnaire'],
-];
-
-$retributions = ['attribuees' => 12, 'en_attente' => 5, 'type' => 'bon d’achat'];
-
-//Affiche un champ modifiable (input ou textarea) dans la boîte .valeur
-function champ(string $section, string $label, string $valeur, bool $multiligne = false): void
-{
-    static $n = 0;
-    $n++;
-    $id = 'champ-' . $n;
-    $name = 'champs[' . $section . '][' . $label . ']';
-
-    echo '<div class="div-5">',
-         '<label class="text-wrapper-5" for="', e($id), '">', e($label), '</label>',
-         '<div class="valeur">';
-    if ($multiligne) {
-        echo '<textarea class="text-wrapper-6" id="', e($id), '" name="', e($name), '" rows="3">', e($valeur), '</textarea>';
-    } else {
-        echo '<input class="text-wrapper-6" type="text" id="', e($id), '" name="', e($name), '" value="', e($valeur), '">';
-    }
-    echo '</div></div>';
-}
-
-//Affiche une ligne de deux champs
-function ligne_champs(array $champs, string $section): void
-{
-    echo '<div class="ligne-de-champs">';
-    foreach ($champs as $label => $valeur) {
-        champ($section, (string) $label, (string) $valeur);
-    }
-    echo '</div>';
-}
-
-//Affiche un bouton (classe : div-wrapper-2 = bleu, div-wrapper-3 = orange)
-function bouton(string $texte, string $classe = 'div-wrapper-2', string $url = '#', bool $nouvelOnglet = false): void
-{
-    echo '<a href="', e($url), '" class="', e($classe), '"',
-         $nouvelOnglet ? ' target="_blank" rel="noopener"' : '', '>',
-         '<div class="text-wrapper-2">', e($texte), '</div></a>';
-}
-
-//Réception d'un fichier
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Fichier plus gros que post_max_size : PHP vide $_POST et $_FILES
     if (empty($_POST) && empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
         repondre_json(['ok' => false, 'erreur' => 'Fichier trop volumineux pour la configuration du serveur.'], 413);
     }
+    $action = post_texte('action');
 
-    if (($_POST['action'] ?? '') === 'ajout_ressource') {
+    // ----- Ressources (appels AJAX) -----
+    if ($action === 'ajout_ressource') {
         $f = $_FILES['ressource'] ?? null;
         $err = is_array($f) ? ($f['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
 
@@ -181,9 +48,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!is_dir(RESSOURCES_DIR) && !mkdir(RESSOURCES_DIR, 0755, true)) {
             repondre_json(['ok' => false, 'erreur' => 'Impossible de créer le dossier de destination.'], 500);
         }
+        $typeDoc = post_texte('type');
+        if (!isset(DOCUMENT_TYPES[$typeDoc])) {
+            $typeDoc = 'administratif';
+        }
 
-        //Nom stocké : préfixe aléatoire + nom nettoyé.
-        //chemin_fichier est un varchar(50) : le nom stocké est donc limité pour que le chemin complet tienne.
+        // Nom stocké : préfixe aléatoire + nom nettoyé ; chemin_fichier est un varchar(50)
         $maxBase = DOCUMENT_MAX - strlen(RESSOURCES_WEB) - 9 - 1 - strlen($ext); // 9 = préfixe "xxxxxxxx_", 1 = le point
         $base = preg_replace('/[^A-Za-z0-9._-]+/', '_', pathinfo($nomOrigine, PATHINFO_FILENAME));
         $base = trim(substr((string) $base, 0, $maxBase), '._');
@@ -193,14 +63,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             repondre_json(['ok' => false, 'erreur' => 'Impossible d’enregistrer le fichier.'], 500);
         }
 
-        //Enregistrement en base (table DOCUMENT) ; si ça échoue, on retire le fichier pour ne pas laisser d'orphelin
+        // Enregistrement en base ; si ça échoue, on retire le fichier pour ne pas laisser d'orphelin
         try {
             $doc = ajouter_document(
                 tronquer((string) pathinfo($nomOrigine, PATHINFO_FILENAME)),
-                'ressource',
+                $typeDoc,
                 tronquer($nomOrigine, DOCUMENT_MAX, $ext),
                 RESSOURCES_WEB . $stocke,
-                $projet['id'],
+                $idExp,
                 USER_ID_COURANT
             );
         } catch (Throwable $ex) {
@@ -211,77 +81,274 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         repondre_json(['ok' => true] + ressource_vers_ligne($doc));
     }
 
-    if (($_POST['action'] ?? '') === 'suppr_ressource') {
-        $id = (string) ($_POST['id'] ?? '');
+    if ($action === 'suppr_ressource') {
+        $id = post_id('id');
         try {
-            $supprime = $id !== '' && supprimer_document($id, $projet['id']);
+            $supprime = $id !== '' && supprimer_document($id, $idExp);
         } catch (Throwable $ex) {
             repondre_json(['ok' => false, 'erreur' => DEBUG ? 'Base de données : ' . $ex->getMessage() : 'Impossible de supprimer le document.'], 500);
         }
         if (!$supprime) {
             repondre_json(['ok' => false, 'erreur' => 'Ressource introuvable.'], 404);
         }
-
         repondre_json(['ok' => true]);
     }
+
+    // ----- Paramètres généraux -----
+    if ($action === 'maj_parametres') {
+        $vals = [];
+        foreach (['titre', 'description', 'statut', 'date_debut', 'date_fin', 'duree', 'nb_sessions', 'inscription', 'type_retribution', 'montant'] as $cle) {
+            $vals[$cle] = post_texte($cle);
+        }
+        $archivee = ($exp['statut_exp'] ?? '') === 'archivee';
+
+        if ($vals['titre'] === '') {
+            $erreursParam[] = 'Le titre est obligatoire.';
+        } elseif (mb_strlen($vals['titre']) > EXP_TITRE_MAX) {
+            $erreursParam[] = 'Le titre ne doit pas dépasser ' . EXP_TITRE_MAX . ' caractères.';
+        }
+        if (mb_strlen($vals['description']) > EXP_DESC_MAX) {
+            $erreursParam[] = 'La description ne doit pas dépasser ' . EXP_DESC_MAX . ' caractères.';
+        }
+        if (!$archivee && !in_array($vals['statut'], ['planifiee', 'en_cours', 'terminee'], true)) {
+            $erreursParam[] = 'Statut invalide.';
+        }
+        $debut = $vals['date_debut'] !== '' ? date_valide($vals['date_debut']) : null;
+        $fin   = $vals['date_fin'] !== '' ? date_valide($vals['date_fin']) : null;
+        if ($vals['date_debut'] !== '' && $debut === null) {
+            $erreursParam[] = 'La date de début n’est pas valide.';
+        }
+        if ($vals['date_fin'] !== '' && $fin === null) {
+            $erreursParam[] = 'La date de fin n’est pas valide.';
+        }
+        if ($debut !== null && $fin !== null && $fin < $debut) {
+            $erreursParam[] = 'La date de fin doit être après la date de début.';
+        }
+        $duree = filter_var($vals['duree'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 600]]);
+        if ($duree === false) {
+            $erreursParam[] = 'La durée d’une session doit être comprise entre 1 et 600 minutes.';
+        }
+        $nbSessions = filter_var($vals['nb_sessions'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 99]]);
+        if ($nbSessions === false) {
+            $erreursParam[] = 'Le nombre de sessions doit être compris entre 1 et 99.';
+        }
+        if (!in_array($vals['inscription'], ['OUI', 'NON'], true)) {
+            $erreursParam[] = 'Choisissez si les inscriptions sont soumises à validation.';
+        }
+        if (!isset(EXP_TYPES_RETRIBUTION[$vals['type_retribution']])) {
+            $erreursParam[] = 'Type de rétribution invalide.';
+        }
+        $montant = '0';
+        if (isset(EXP_TYPES_RETRIBUTION[$vals['type_retribution']]) && $vals['type_retribution'] !== 'aucune') {
+            if (!preg_match('/^\d{1,6}([.,]\d{1,2})?$/', $vals['montant'])) {
+                $erreursParam[] = 'Le montant de la rétribution doit être un nombre positif (ex. : 15 ou 12,50).';
+            } else {
+                $montant = str_replace(',', '.', $vals['montant']);
+            }
+        }
+
+        if (!$erreursParam) {
+            try {
+                maj_parametres($idExp, [
+                    'titre' => $vals['titre'], 'description' => $vals['description'] !== '' ? $vals['description'] : null,
+                    'statut' => $archivee ? 'archivee' : $vals['statut'], 'debut' => $debut, 'fin' => $fin,
+                    'duree' => minutes_en_time((int) $duree), 'nb_sessions' => $nbSessions, 'inscription' => $vals['inscription'],
+                    'type_retribution' => $vals['type_retribution'], 'montant' => $montant,
+                ]);
+                flash('ok', 'Les paramètres ont été enregistrés.');
+                rediriger($urlPage);
+            } catch (Throwable $ex) {
+                $erreursParam[] = DEBUG ? 'Base de données : ' . $ex->getMessage() : 'Impossible d’enregistrer les paramètres.';
+            }
+        }
+    }
+
+    // ----- Restrictions de participation -----
+    if ($action === 'maj_restrictions') {
+        $valsRestr = [];
+        foreach (['age_min', 'age_max', 'genre', 'lunettes', 'consentement'] as $cle) {
+            $valsRestr[$cle] = post_texte($cle);
+        }
+        $langueIds = array_column(langues_charges(), 'id_langue');
+        $languesCochees = array_values(array_intersect(
+            array_map('strval', is_array($_POST['langues'] ?? null) ? $_POST['langues'] : []),
+            $langueIds
+        ));
+
+        $ages = [];
+        foreach (['age_min' => 'minimum', 'age_max' => 'maximum'] as $cle => $nom) {
+            $ages[$cle] = null;
+            if ($valsRestr[$cle] !== '') {
+                $n = filter_var($valsRestr[$cle], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 120]]);
+                if ($n === false) {
+                    $erreursRestr[] = 'L’âge ' . $nom . ' doit être un entier entre 0 et 120.';
+                } else {
+                    $ages[$cle] = $n;
+                }
+            }
+        }
+        if ($ages['age_min'] !== null && $ages['age_max'] !== null && $ages['age_max'] < $ages['age_min']) {
+            $erreursRestr[] = 'L’âge maximum doit être supérieur ou égal à l’âge minimum.';
+        }
+        if (!in_array($valsRestr['genre'], ['', 'F', 'M'], true)) {
+            $erreursRestr[] = 'Genre invalide.';
+        }
+        if (!in_array($valsRestr['lunettes'], ['', 'OUI', 'NON'], true)) {
+            $erreursRestr[] = 'Valeur invalide pour le port de lunettes.';
+        }
+        if (!in_array($valsRestr['consentement'], ['OUI', 'NON'], true)) {
+            $erreursRestr[] = 'Valeur invalide pour le consentement.';
+        }
+
+        if (!$erreursRestr) {
+            try {
+                maj_restrictions($idExp, [
+                    'age_min' => $ages['age_min'], 'age_max' => $ages['age_max'],
+                    'genre' => $valsRestr['genre'] !== '' ? $valsRestr['genre'] : null,
+                    'lunettes' => $valsRestr['lunettes'] !== '' ? $valsRestr['lunettes'] : null,
+                    'consentement' => $valsRestr['consentement'],
+                ], $languesCochees);
+                flash('ok', 'Les restrictions de participation ont été enregistrées.');
+                rediriger($urlPage . '#restrictions');
+            } catch (Throwable $ex) {
+                $erreursRestr[] = DEBUG ? 'Base de données : ' . $ex->getMessage() : 'Impossible d’enregistrer les restrictions.';
+            }
+        }
+    }
+
+    // ----- Archivage / suppression -----
+    if (in_array($action, ['archiver', 'desarchiver'], true)) {
+        archiver_experimentation($exp, $action === 'archiver');
+        flash('ok', $action === 'archiver' ? 'L’expérimentation est archivée.' : 'L’expérimentation est restaurée.');
+        rediriger($urlPage);
+    }
+    if ($action === 'supprimer') {
+        try {
+            supprimer_experimentation($idExp);
+            flash('ok', 'L’expérimentation « ' . $exp['titre_exp'] . ' » a été supprimée.');
+            rediriger('experimentations.php');
+        } catch (Throwable $ex) {
+            flash('erreur', DEBUG ? 'Base de données : ' . $ex->getMessage() : 'Suppression impossible.');
+            rediriger($urlPage);
+        }
+    }
 }
+
+// =====================================================================
+// Valeurs affichées (base de données, ou saisie en cas d'erreur)
+// =====================================================================
+$archivee = ($exp['statut_exp'] ?? '') === 'archivee';
+$statutCourant = (string) ($exp['statut_exp'] ?? '');
+if (!isset(EXP_STATUTS[$statutCourant])) {
+    $statutCourant = statut_selon_dates($exp['date_debut_exp'] ?? null, $exp['date_fin_exp'] ?? null);
+}
+$vals ??= [
+    'titre'            => (string) $exp['titre_exp'],
+    'description'      => (string) ($exp['description_exp'] ?? ''),
+    'statut'           => $statutCourant,
+    'date_debut'       => (string) ($exp['date_debut_exp'] ?? ''),
+    'date_fin'         => (string) ($exp['date_fin_exp'] ?? ''),
+    'duree'            => (string) (duree_en_minutes($exp['duree_session_min'] ?? null) ?? ''),
+    'nb_sessions'      => (string) ($exp['nb_sessions'] ?? ''),
+    'inscription'      => ($exp['inscription_avec_validation'] ?? 'OUI') === 'NON' ? 'NON' : 'OUI',
+    'type_retribution' => isset(EXP_TYPES_RETRIBUTION[$exp['type_retribution'] ?? '']) ? (string) $exp['type_retribution'] : 'aucune',
+    'montant'          => (string) ($exp['montant_retribution_prevu'] ?? '0'),
+];
+$valsRestr ??= [
+    'age_min'      => (string) ($exp['age_min'] ?? ''),
+    'age_max'      => (string) ($exp['age_max'] ?? ''),
+    'genre'        => (string) ($exp['genre_requis'] ?? ''),
+    'lunettes'     => (string) ($exp['lunettes_requis'] ?? ''),
+    'consentement' => ($exp['consentement_requis'] ?? 'OUI') === 'NON' ? 'NON' : 'OUI',
+];
+$langues = langues_charges();
+$languesCochees ??= array_map('strval', langues_experimentation($idExp));
+
+$ressources = array_map('ressource_vers_ligne', ressources_chargees($idExp));
+
+page_debut($projet['titre'] . ' – Paramètres', 'Paramètres', 'infos');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta charset="utf-8" />
-    <title><?= e($exp['titre']) ?> – Expérimentations</title>
-    <link rel="stylesheet" href="globals.css?v=<?= (int) @filemtime(__DIR__ . '/globals.css') ?>">
-    <link rel="stylesheet" href="styleguide.css?v=<?= (int) @filemtime(__DIR__ . '/styleguide.css') ?>">
-    <link rel="stylesheet" href="style_experimentation.css?v=<?= (int) @filemtime(__DIR__ . '/style_experimentation.css') ?>">
-    <link rel="stylesheet" href="navigation.css?v=<?= (int) @filemtime(__DIR__ . '/navigation.css') ?>">
-</head>
-
-<body data-collection-1-mode="<?= e($theme) ?>">
-    <div class="page-exprimentation">
-        <?php barre_laterale($img); ?>
-        <a class="bascule-theme" href="<?= e(url_theme($themeAutre)) ?>" title="Changer de thème"><img class="clair-sombre" src="<?= e($img['theme']) ?>" alt="mode clair/sombre"/></a>
-        <div class="arborescence"><a class="nav-lien" href="experimentations.php">Expérimentations</a>  ›  <?= e($exp['titre']) ?></div>
-
-        <div class="contenu">
-            <div class="en-tete">
-                <div class="titre-et-statut">
-                    <div class="titre"><?= e($exp['titre']) ?></div>
-                    <div class="div-wrapper">
-                        <div class="text-wrapper">Statut : <?= e($exp['statut']) ?></div>
-                    </div>
-                    <div class="div-wrapper">
-                        <p class="text-wrapper">Rôle : <?= e($exp['role']) ?></p>
-                    </div>
-                </div>
-                <p class="informations">Porteur de projet : <?= e($exp['porteur']) ?>   ·   Laboratoire :
-                    <?= e($exp['laboratoire']) ?>   ·   Votre rôle : <?= e($exp['role']) ?>   ·  
-                    Créée le <?= e($exp['cree_le']) ?>   ·   Modifiée le <?= e($exp['modifie_le']) ?></p>
-                <div class="div">
-                    <?php bouton('Contacter le porteur de projet'); ?>
-                </div>
-            </div>
-
             <div class="colonnes">
-                <!--Colonne gauche-->
-                <form class="div-2" method="post" action="">
-                    <div class="div-3">
+                <div class="div-2">
+                    <!--Paramètres généraux-->
+                    <form class="div-3" id="parametres" method="post" action="<?= e($urlPage) ?>">
                         <div class="text-wrapper-3">Paramètres de l’expérimentation</div>
-                        <p class="text-wrapper-4">Modifiez les champs ci-dessous puis cliquez sur « Enregistrer ».</p>
-                        <?php foreach ($parametres['pleine'] as $label => $valeur) { champ('pleine', (string) $label, (string) $valeur, $label === 'Description'); } ?>
-                        <?php foreach ($parametres['lignes'] as $ligne) { ligne_champs($ligne, 'lignes'); } ?>
-                    </div>
+                        <?php foreach ($erreursParam as $erreur): ?>
+                        <div class="text-wrapper-4 message-erreur" role="alert"><?= e($erreur) ?></div>
+                        <?php endforeach; ?>
+                        <input type="hidden" name="action" value="maj_parametres">
+                        <?php
+                        champ_formulaire('titre', 'Titre', $vals['titre'], ['requis' => true, 'max' => EXP_TITRE_MAX]);
+                        champ_formulaire('description', 'Description', $vals['description'], ['max' => EXP_DESC_MAX, 'aide' => EXP_DESC_MAX . ' caractères maximum.']);
+                        ?>
+                        <div class="ligne-de-champs">
+                            <?php
+                            champ_formulaire('date_debut', 'Date de début', $vals['date_debut'], ['type' => 'date']);
+                            champ_formulaire('date_fin', 'Date de fin', $vals['date_fin'], ['type' => 'date']);
+                            ?>
+                        </div>
+                        <?php if ($archivee): ?>
+                        <div class="text-wrapper-4">Cette expérimentation est archivée : restaurez-la pour changer son statut.</div>
+                        <?php else:
+                            champ_formulaire('statut', 'Statut', $vals['statut'], ['options' => array_diff_key(EXP_STATUTS, ['archivee' => 1])]);
+                        endif; ?>
+                        <div class="ligne-de-champs">
+                            <?php
+                            champ_formulaire('duree', 'Durée d’une session (minutes)', $vals['duree'], ['type' => 'number', 'requis' => true, 'min' => 1, 'maxval' => 600]);
+                            champ_formulaire('nb_sessions', 'Nombre de sessions', $vals['nb_sessions'], ['type' => 'number', 'requis' => true, 'min' => 1, 'maxval' => 99]);
+                            ?>
+                        </div>
+                        <div class="ligne-de-champs">
+                            <?php
+                            champ_formulaire('type_retribution', 'Rétribution', $vals['type_retribution'], ['options' => EXP_TYPES_RETRIBUTION]);
+                            champ_formulaire('montant', 'Montant prévu par participant', $vals['montant'], ['type' => 'text', 'max' => 10, 'aide' => 'Ignoré si aucune rétribution.']);
+                            ?>
+                        </div>
+                        <?php champ_formulaire('inscription', 'Inscription des participants', $vals['inscription'], ['options' => ['OUI' => 'Avec validation par le chercheur', 'NON' => 'Sans validation']]); ?>
+                        <div class="div">
+                            <button type="submit" class="div-wrapper-3 bouton-submit"><span class="text-wrapper-2">Enregistrer les paramètres</span></button>
+                        </div>
+                    </form>
 
-                    <div class="div-3">
+                    <!--Restrictions de participation-->
+                    <form class="div-3" id="restrictions" method="post" action="<?= e($urlPage) ?>#restrictions">
                         <div class="text-wrapper-3">Restrictions de participation</div>
-                        <p class="text-wrapper-4">Modifiez les champs ci-dessous puis cliquez sur « Enregistrer ».</p>
-                        <?php foreach ($restrictions as $ligne) { ligne_champs($ligne, 'restrictions'); } ?>
-                    </div>
+                        <?php foreach ($erreursRestr as $erreur): ?>
+                        <div class="text-wrapper-4 message-erreur" role="alert"><?= e($erreur) ?></div>
+                        <?php endforeach; ?>
+                        <input type="hidden" name="action" value="maj_restrictions">
+                        <div class="ligne-de-champs">
+                            <?php
+                            champ_formulaire('age_min', 'Âge minimum', $valsRestr['age_min'], ['type' => 'number', 'min' => 0, 'maxval' => 120]);
+                            champ_formulaire('age_max', 'Âge maximum', $valsRestr['age_max'], ['type' => 'number', 'min' => 0, 'maxval' => 120]);
+                            ?>
+                        </div>
+                        <div class="ligne-de-champs">
+                            <?php
+                            champ_formulaire('genre', 'Genre', $valsRestr['genre'], ['options' => ['' => 'Indifférent', 'F' => 'Femmes uniquement', 'M' => 'Hommes uniquement']]);
+                            champ_formulaire('lunettes', 'Port de lunettes', $valsRestr['lunettes'], ['options' => ['' => 'Indifférent', 'OUI' => 'Lunettes ou lentilles requises', 'NON' => 'Sans lunettes']]);
+                            ?>
+                        </div>
+                        <div class="div-5">
+                            <span class="text-wrapper-5" id="titre-langues">Langues exigées (aucune coche = indifférent)</span>
+                            <div class="cases" role="group" aria-labelledby="titre-langues">
+                                <?php foreach ($langues as $l): ?>
+                                <label><input type="checkbox" name="langues[]" value="<?= e($l['id_langue']) ?>"<?= in_array((string) $l['id_langue'], $languesCochees, true) ? ' checked' : '' ?>><?= e($l['libelle_langue']) ?></label>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                        <?php champ_formulaire('consentement', 'Consentement', $valsRestr['consentement'], ['options' => ['OUI' => 'Consentement requis', 'NON' => 'Consentement non requis']]); ?>
+                        <div class="div">
+                            <button type="submit" class="div-wrapper-3 bouton-submit"><span class="text-wrapper-2">Enregistrer les restrictions</span></button>
+                        </div>
+                    </form>
+                </div>
 
+                <div class="div-2">
+                    <!--Ressources-->
                     <div class="div-3" id="ressources">
                         <div class="text-wrapper-3">Ressources associées</div>
+                        <div class="text-wrapper-4">Protocole expérimental, questionnaires, fiches de consentement, autres documents administratifs.</div>
                         <div id="liste-ressources">
                             <?php foreach ($ressources as $r): ?>
                             <div class="div-6">
@@ -290,217 +357,156 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <p class="text-wrapper-4"><?= e($r['desc']) ?></p>
                                 </div>
                                 <div class="actions">
-                                    <?php bouton('Ouvrir', 'div-wrapper-2', $r['url'], $r['url'] !== '#'); ?>
-                                    <?php if (!empty($r['id'])): ?>
-                                    <button type="button" class="div-wrapper-3 bouton-submit btn-suppr-ressource"
-                                            data-id="<?= e($r['id']) ?>">
+                                    <a href="<?= e($r['url']) ?>" class="div-wrapper-2 petit" target="_blank" rel="noopener"><div class="text-wrapper-2">Ouvrir</div></a>
+                                    <button type="button" class="div-wrapper-3 bouton-submit btn-suppr-ressource petit" data-id="<?= e($r['id']) ?>">
                                         <span class="text-wrapper-2">Supprimer</span>
                                     </button>
-                                    <?php endif; ?>
                                 </div>
                             </div>
                             <?php endforeach; ?>
                         </div>
+                        <?php if (!$ressources): ?>
+                        <div class="text-wrapper-4" id="aucune-ressource">Aucune ressource associée pour le moment.</div>
+                        <?php endif; ?>
                         <p id="erreur-ressource" class="text-wrapper-4 message-erreur" role="alert" hidden></p>
+                        <?php champ_formulaire('type_ressource', 'Type du document à ajouter', 'protocole', ['options' => DOCUMENT_TYPES, 'id' => 'type-ressource']); ?>
                         <button type="button" id="btn-ajout-ressource" class="div-wrapper-3 bouton-submit">
                             <span class="text-wrapper-2">Ajouter une ressource</span>
                         </button>
-                        <input type="file" id="fichier-ressource" hidden
-                               accept="<?= e('.' . implode(',.', RESSOURCES_EXT)) ?>">
+                        <input type="file" id="fichier-ressource" hidden accept="<?= e('.' . implode(',.', RESSOURCES_EXT)) ?>">
                     </div>
-                    <?php if ($enregistre): ?>
-                    <p class="message-ok" role="status">Modifications reçues.</p>
-                    <?php endif; ?>
-                    <button type="submit" class="div-wrapper-3 bouton-submit">
-                        <span class="text-wrapper-2">Enregistrer</span>
-                    </button>
-                </form>
 
-                <!--Colonne droite-->
-                <div class="div-2">
-                    <div class="div-3">
-                        <div class="text-wrapper-3">Suivi et statistiques</div>
-                        <div class="indicateurs">
-                            <div class="div-7">
-                                <div class="text-wrapper-8"><?= (int) $stats['inscrits'] ?> / <?= (int) $stats['places'] ?></div>
-                                <div class="text-wrapper-4">Inscrits</div>
-                            </div>
-                            <div class="div-7">
-                                <div class="text-wrapper-8"><?= (int) $stats['taux'] ?> %</div>
-                                <div class="text-wrapper-4">Taux de participation</div>
-                            </div>
-                            <div class="div-7">
-                                <div class="text-wrapper-8"><?= (int) $stats['incidents'] ?></div>
-                                <div class="text-wrapper-4"><?= $stats['incidents'] > 1 ? 'Incidents signalés' : 'Incident signalé' ?></div>
-                            </div>
-                        </div>
-                        <p class="sessions-r-alis-es">Sessions réalisées : <?= (int) $stats['sessions_faites'] ?> / <?= (int) $stats['sessions_total'] ?> (<?= $pctSessions ?> %)</p>
-                        <div class="barre-de-progression">
-                            <div class="progression" style="width: <?= $pctSessions ?>%"></div>
-                        </div>
+                    <!--Archivage et suppression-->
+                    <div class="div-3 zone-danger" id="archivage">
+                        <div class="text-wrapper-3">Archivage et suppression</div>
+                        <div class="text-wrapper-4">Archiver masque l’expérimentation de la liste active sans rien perdre. Supprimer efface définitivement l’expérimentation, ses créneaux, ses inscriptions, ses messages et ses documents.</div>
                         <div class="div">
-                            <?php bouton('Signaler un incident'); ?>
-                            <?php bouton('Voir toutes les statistiques', 'div-wrapper-3'); ?>
-                        </div>
-                    </div>
-
-                    <div class="div-3">
-                        <div class="text-wrapper-3">Planning des créneaux</div>
-                        <?php foreach ($creneaux as $c): ?>
-                        <div class="div-6">
-                            <div class="texte">
-                                <p class="text-wrapper-7"><?= e($c['date']) ?></p>
-                                <p class="text-wrapper-4"><?= e($c['detail']) ?></p>
-                            </div>
-                        </div>
-                        <?php endforeach; ?>
-                        <div class="div">
-                            <?php bouton('Ouvrir le calendrier', 'div-wrapper-2', lien_projet('projets_membre.php', $projet['id'])); ?>
-                        </div>
-                    </div>
-
-                    <div class="div-3">
-                        <div class="text-wrapper-3">Communication et rétributions</div>
-                        <div class="div-6">
-                            <div class="texte">
-                                <div class="text-wrapper-7">Messages aux participants</div>
-                                <p class="text-wrapper-4">Messages envoyés par le porteur de projet</p>
-                            </div>
-                            <div class="actions">
-                                <?php bouton('Consulter l’historique', 'div-wrapper-3'); ?>
-                            </div>
-                        </div>
-                        <div class="div-6">
-                            <div class="texte">
-                                <p class="text-wrapper-7">Rétributions : <?= (int) $retributions['attribuees'] ?> attribuées · <?= (int) $retributions['en_attente'] ?> en attente</p>
-                                <p class="text-wrapper-4">Suivi des attributions (<?= e($retributions['type']) ?>)</p>
-                            </div>
-                            <div class="actions">
-                                <?php bouton('Voir le détail'); ?>
-                            </div>
+                            <?php
+                            bouton_action($archivee ? 'Restaurer l’expérimentation' : 'Archiver l’expérimentation', ['action' => $archivee ? 'desarchiver' : 'archiver'], 'div-wrapper-2', null, $urlPage);
+                            bouton_action('Supprimer définitivement', ['action' => 'supprimer'], 'div-wrapper-3',
+                                'Supprimer définitivement « ' . $exp['titre_exp'] . ' » avec ses créneaux, inscriptions et documents ? Cette action est irréversible.', $urlPage);
+                            ?>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+<?php
+page_fin(<<<'JS'
+        (function () {
+            var btn = document.getElementById('btn-ajout-ressource');
+            var input = document.getElementById('fichier-ressource');
+            var type = document.getElementById('type-ressource');
+            var liste = document.getElementById('liste-ressources');
+            var erreur = document.getElementById('erreur-ressource');
+            if (!btn || !input || !liste) { return; }
 
-    </div>
-    <script>
-    (function () {
-        var btn = document.getElementById('btn-ajout-ressource');
-        var input = document.getElementById('fichier-ressource');
-        var liste = document.getElementById('liste-ressources');
-        var erreur = document.getElementById('erreur-ressource');
-        if (!btn || !input || !liste) { return; }
+            function creerLigne(d) {
+                var ligne = document.createElement('div');
+                ligne.className = 'div-6';
 
-        function creerLigne(d) {
-            var ligne = document.createElement('div');
-            ligne.className = 'div-6';
+                var texte = document.createElement('div');
+                texte.className = 'texte';
+                var nom = document.createElement('div');
+                nom.className = 'text-wrapper-7';
+                nom.textContent = d.nom;
+                var desc = document.createElement('p');
+                desc.className = 'text-wrapper-4';
+                desc.textContent = d.desc;
+                texte.appendChild(nom);
+                texte.appendChild(desc);
 
-            var texte = document.createElement('div');
-            texte.className = 'texte';
-            var nom = document.createElement('div');
-            nom.className = 'text-wrapper-7';
-            nom.textContent = d.nom;
-            var desc = document.createElement('p');
-            desc.className = 'text-wrapper-4';
-            desc.textContent = d.desc;
-            texte.appendChild(nom);
-            texte.appendChild(desc);
+                var actions = document.createElement('div');
+                actions.className = 'actions';
+                var lien = document.createElement('a');
+                lien.className = 'div-wrapper-2 petit';
+                lien.href = d.url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                var lbl = document.createElement('div');
+                lbl.className = 'text-wrapper-2';
+                lbl.textContent = 'Ouvrir';
+                lien.appendChild(lbl);
+                actions.appendChild(lien);
+                if (d.id) {
+                    var sup = document.createElement('button');
+                    sup.type = 'button';
+                    sup.className = 'div-wrapper-3 bouton-submit btn-suppr-ressource petit';
+                    sup.setAttribute('data-id', d.id);
+                    var supLbl = document.createElement('span');
+                    supLbl.className = 'text-wrapper-2';
+                    supLbl.textContent = 'Supprimer';
+                    sup.appendChild(supLbl);
+                    actions.appendChild(sup);
+                }
 
-            var actions = document.createElement('div');
-            actions.className = 'actions';
-            var lien = document.createElement('a');
-            lien.className = 'div-wrapper-2';
-            lien.href = d.url;
-            lien.target = '_blank';
-            lien.rel = 'noopener';
-            var lbl = document.createElement('div');
-            lbl.className = 'text-wrapper-2';
-            lbl.textContent = 'Ouvrir';
-            lien.appendChild(lbl);
-            actions.appendChild(lien);
-            if (d.id) {
-                var sup = document.createElement('button');
-                sup.type = 'button';
-                sup.className = 'div-wrapper-3 bouton-submit btn-suppr-ressource';
-                sup.setAttribute('data-id', d.id);
-                var supLbl = document.createElement('span');
-                supLbl.className = 'text-wrapper-2';
-                supLbl.textContent = 'Supprimer';
-                sup.appendChild(supLbl);
-                actions.appendChild(sup);
+                ligne.appendChild(texte);
+                ligne.appendChild(actions);
+                return ligne;
             }
 
-            ligne.appendChild(texte);
-            ligne.appendChild(actions);
-            return ligne;
-        }
-
-        btn.addEventListener('click', function () { input.click(); });
-
-        //Suppression
-        liste.addEventListener('click', function (ev) {
-            var bouton = ev.target.closest('.btn-suppr-ressource');
-            if (!bouton) { return; }
-            var ligne = bouton.closest('.div-6');
-            var nom = ligne.querySelector('.text-wrapper-7').textContent;
-            if (!window.confirm('Supprimer définitivement « ' + nom + ' » ?')) { return; }
-
-            erreur.hidden = true;
-            bouton.disabled = true;
-            var fd = new FormData();
-            fd.append('action', 'suppr_ressource');
-            fd.append('id', bouton.getAttribute('data-id'));
-
-            fetch(window.location.href, { method: 'POST', body: fd })
-                .then(function (r) {
-                    return r.json().catch(function () {
-                        return { ok: false, erreur: 'Réponse inattendue du serveur.' };
-                    });
-                })
-                .then(function (d) {
-                    if (!d.ok) { throw new Error(d.erreur || 'Échec de la suppression.'); }
-                    ligne.remove();
-                })
-                .catch(function (e) {
-                    erreur.textContent = e.message;
-                    erreur.hidden = false;
-                    bouton.disabled = false;
+            function reponse(r) {
+                return r.json().catch(function () {
+                    return { ok: false, erreur: 'Réponse inattendue du serveur.' };
                 });
-        });
+            }
 
-        input.addEventListener('change', function () {
-            var fichier = input.files[0];
-            if (!fichier) { return; }
-            erreur.hidden = true;
-            btn.disabled = true;
+            btn.addEventListener('click', function () { input.click(); });
 
-            var fd = new FormData();
-            fd.append('action', 'ajout_ressource');
-            fd.append('ressource', fichier);
+            // Suppression
+            liste.addEventListener('click', function (ev) {
+                var bouton = ev.target.closest('.btn-suppr-ressource');
+                if (!bouton) { return; }
+                var ligne = bouton.closest('.div-6');
+                var nom = ligne.querySelector('.text-wrapper-7').textContent;
+                if (!window.confirm('Supprimer définitivement « ' + nom + ' » ?')) { return; }
 
-            fetch(window.location.href, { method: 'POST', body: fd })
-                .then(function (r) {
-                    return r.json().catch(function () {
-                        return { ok: false, erreur: 'Réponse inattendue du serveur.' };
+                erreur.hidden = true;
+                bouton.disabled = true;
+                var fd = new FormData();
+                fd.append('action', 'suppr_ressource');
+                fd.append('id', bouton.getAttribute('data-id'));
+
+                fetch(window.location.href, { method: 'POST', body: fd })
+                    .then(reponse)
+                    .then(function (d) {
+                        if (!d.ok) { throw new Error(d.erreur || 'Échec de la suppression.'); }
+                        ligne.remove();
+                    })
+                    .catch(function (e) {
+                        erreur.textContent = e.message;
+                        erreur.hidden = false;
+                        bouton.disabled = false;
                     });
-                })
-                .then(function (d) {
-                    if (!d.ok) { throw new Error(d.erreur || 'Échec de l’envoi.'); }
-                    liste.appendChild(creerLigne(d));
-                })
-                .catch(function (e) {
-                    erreur.textContent = e.message;
-                    erreur.hidden = false;
-                })
-                .then(function () {
-                    btn.disabled = false;
-                    input.value = '';
-                });
-        });
-    })();
-    </script>
-</body>
+            });
 
-</html>
+            // Ajout
+            input.addEventListener('change', function () {
+                var fichier = input.files[0];
+                if (!fichier) { return; }
+                erreur.hidden = true;
+                btn.disabled = true;
+
+                var fd = new FormData();
+                fd.append('action', 'ajout_ressource');
+                fd.append('type', type ? type.value : '');
+                fd.append('ressource', fichier);
+
+                fetch(window.location.href, { method: 'POST', body: fd })
+                    .then(reponse)
+                    .then(function (d) {
+                        if (!d.ok) { throw new Error(d.erreur || 'Échec de l’envoi.'); }
+                        liste.appendChild(creerLigne(d));
+                        var vide = document.getElementById('aucune-ressource');
+                        if (vide) { vide.remove(); }
+                    })
+                    .catch(function (e) {
+                        erreur.textContent = e.message;
+                        erreur.hidden = false;
+                    })
+                    .then(function () {
+                        btn.disabled = false;
+                        input.value = '';
+                    });
+            });
+        })();
+JS);

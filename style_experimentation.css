@@ -271,10 +271,12 @@
 
 .page-exprimentation .actions {
     display: flex;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 /* La liste n'ajoute pas de boîte : les lignes gardent l'espacement de la carte */

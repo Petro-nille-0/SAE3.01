@@ -1,0 +1,199 @@
+/* =====================================================================
+   Pages de gestion (liste des expérimentations, paramètres, planning,
+   inscriptions, suivi, rétributions, communication, statistiques).
+   S'appuie sur style_experimentation.css (cartes, champs, lignes, boutons).
+   ===================================================================== */
+
+/* La liste prend un peu plus de place que le formulaire (écrans larges seulement) */
+@media (min-width: 1201px) {
+    .page-gestion .colonnes > .colonne-large {
+        flex: 1.4 1 0;
+    }
+}
+
+/* ---------- Formulaires ---------- */
+.page-gestion form.en-ligne {
+    display: inline-flex;
+    margin: 0;
+}
+
+.page-gestion .petit {
+    padding: 8px 14px;
+}
+
+.page-gestion .petit .text-wrapper-2 {
+    font-size: 16px;
+}
+
+.page-gestion .div-wrapper-2:hover,
+.page-gestion .div-wrapper-3:hover {
+    filter: brightness(0.93);
+}
+
+.page-gestion .aide {
+    font-family: "Atkinson Hyperlegible-Italic", Helvetica;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-gestion .valeur select.text-wrapper-6 {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--collection-1-couleur-icone-bleutertiaire);
+    cursor: pointer;
+}
+
+.page-gestion .valeur select option {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.page-gestion .valeur input[type="date"],
+.page-gestion .valeur input[type="time"] {
+    min-height: 1.4em;
+    font-family: inherit;
+}
+
+.page-gestion .cases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.page-gestion .cases label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
+    font-size: 17px;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-gestion .cases input {
+    width: 18px;
+    height: 18px;
+}
+
+.page-gestion .controles {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.page-gestion .controles .div-5 {
+    flex: 1 1 160px;
+}
+
+.page-gestion .controles .div-5.large {
+    flex: 2 1 260px;
+}
+
+/* ---------- Lignes ---------- */
+.page-gestion .texte .detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+}
+
+.page-gestion .div-6.inactif .texte {
+    opacity: 0.65;
+}
+
+.page-gestion .div-6 > details.edition {
+    flex: 1 1 100%;
+}
+
+.page-gestion .edition > summary {
+    display: inline-flex;
+    cursor: pointer;
+    list-style: none;
+}
+
+.page-gestion .edition > summary::-webkit-details-marker {
+    display: none;
+}
+
+.page-gestion .edition-corps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 12px;
+}
+
+.page-gestion .message-corps {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-gestion .zone-danger {
+    border-left: 6px solid var(--collection-1-orange-principal);
+}
+
+/* ---------- Filtres ---------- */
+.page-gestion .filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.page-gestion .filtre {
+    padding: 8px 14px;
+    background-color: var(--collection-1-couleur-box-secondaire);
+    color: var(--collection-1-couleur-texte);
+    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
+    font-size: 16px;
+}
+
+.page-gestion .filtre:hover {
+    filter: brightness(0.93);
+}
+
+.page-gestion .filtre-actif {
+    background-color: var(--collection-1-bleu-principale);
+    font-family: "Atkinson Hyperlegible-Bold", Helvetica;
+    font-weight: 700;
+}
+
+/* ---------- Statistiques ---------- */
+.page-gestion .stat-ligne {
+    display: grid;
+    grid-template-columns: minmax(110px, 170px) minmax(0, 1fr) 60px;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+    font-family: "Atkinson Hyperlegible-Regular", Helvetica;
+    font-size: 17px;
+    color: var(--collection-1-couleur-texte);
+}
+
+.page-gestion .stat-ligne .valeur-stat {
+    text-align: right;
+}
+
+@media (max-width: 600px) {
+    .page-gestion .stat-ligne {
+        grid-template-columns: minmax(90px, 1fr) minmax(0, 1.4fr) 44px;
+        gap: 8px;
+        font-size: 15px;
+    }
+
+    .page-gestion .controles .div-5,
+    .page-gestion .controles .div-5.large {
+        flex: 1 1 100%;
+    }
+}

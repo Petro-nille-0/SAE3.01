@@ -10,13 +10,18 @@ if (DEBUG) {
 
 date_default_timezone_set('Europe/Paris');
 
+// Les messages « flash » (confirmation / erreur après une action) passent par la session.
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
 //Base de données
 const DB_HOST = 'localhost';
 const DB_NAME = 'test';
 const DB_USER = 'root';
 const DB_PASS = '';
 
-
+// Utilisateur connecté : à remplacer par le système de connexion (id_utilisateur du chercheur)
 const USER_ID_COURANT = 'U01';
 
 /** Connexion PDO unique (créée à la première utilisation). */
@@ -38,12 +43,19 @@ function db(): PDO
     return $pdo;
 }
 
-//Ressources (table DOCUMENT)
+//Ressources (table document)
 const RESSOURCES_DIR  = __DIR__ . '/uploads/ressources';
-const RESSOURCES_WEB  = 'uploads/ressources/'; // préfixe stocké dans DOCUMENT.chemin_fichier
+const RESSOURCES_WEB  = 'uploads/ressources/'; // préfixe stocké dans document.chemin_fichier
 const RESSOURCES_MAX  = 10 * 1024 * 1024; // 10 Mo (limité aussi par upload_max_filesize dans php.ini)
 const RESSOURCES_EXT  = ['pdf', 'doc', 'docx', 'odt', 'xls', 'xlsx', 'ods', 'ppt', 'pptx', 'odp', 'txt', 'csv', 'png', 'jpg', 'jpeg'];
-const DOCUMENT_MAX    = 50; // taille des colonnes varchar(50) de la table DOCUMENT
+const DOCUMENT_MAX    = 50; // taille des colonnes varchar(50) de la table document
+const DOCUMENT_TYPES  = [   // type_document => libellé
+    'protocole'     => 'Protocole expérimental',
+    'questionnaire' => 'Questionnaire',
+    'consentement'  => 'Fiche de consentement',
+    'notice'        => 'Notice d’information',
+    'administratif' => 'Document administratif',
+];
 
 /** Raccourcit un texte à $max caractères (en gardant l'extension s'il s'agit d'un nom de fichier). */
 function tronquer(string $texte, int $max = DOCUMENT_MAX, string $ext = ''): string
@@ -60,7 +72,7 @@ function ressources_chargees(string $idExp): array
 {
     $st = db()->prepare(
         'SELECT id_document, titre_document, type_document, nom_fichier, chemin_fichier, date_ajout_document
-         FROM DOCUMENT
+         FROM document
          WHERE id_exp = ?
          ORDER BY CAST(SUBSTRING(id_document, 2) AS UNSIGNED), id_document'
     );
@@ -68,13 +80,13 @@ function ressources_chargees(string $idExp): array
     return $st->fetchAll();
 }
 
-/** Convertit une ligne de la table DOCUMENT en ligne affichable. */
+/** Convertit une ligne de la table document en ligne affichable. */
 function ressource_vers_ligne(array $r): array
 {
     $nom  = (string) ($r['nom_fichier'] ?? '');
     $type = (string) ($r['type_document'] ?? '');
     $ext  = strtoupper(pathinfo($nom, PATHINFO_EXTENSION));
-    $libelle = $type === 'ressource' ? 'Fichier' . ($ext !== '' ? ' ' . $ext : '') : ucfirst($type);
+    $libelle = DOCUMENT_TYPES[$type] ?? ($type === 'ressource' || $type === '' ? 'Fichier' . ($ext !== '' ? ' ' . $ext : '') : ucfirst($type));
 
     $dateBrute = (string) ($r['date_ajout_document'] ?? '');
     $date = DateTimeImmutable::createFromFormat('Y-m-d', $dateBrute);
@@ -87,172 +99,75 @@ function ressource_vers_ligne(array $r): array
     ];
 }
 
-/**
- * Ajoute un document en base et renvoie la ligne insérée.
- * L'identifiant est du type D01, D02… (comme les données existantes) ; en cas de
- * collision (deux ajouts simultanés), on recalcule et on réessaie.
- */
+/** Ajoute un document en base et renvoie la ligne insérée (identifiants D01, D02…). */
 function ajouter_document(string $titre, string $type, string $nom, string $chemin, string $idExp, string $idUti): array
 {
-    $pdo = db();
-    $sqlId = 'SELECT COALESCE(MAX(CAST(SUBSTRING(id_document, 2) AS UNSIGNED)), 0) + 1 FROM DOCUMENT';
-    $ins = $pdo->prepare(
-        'INSERT INTO DOCUMENT (id_document, titre_document, type_document, nom_fichier, chemin_fichier, date_ajout_document, id_exp, id_utilisateur)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-    );
-
-    for ($essai = 0; $essai < 5; $essai++) {
-        $id = 'D' . str_pad((string) (int) $pdo->query($sqlId)->fetchColumn(), 2, '0', STR_PAD_LEFT);
-        $ligne = [
-            'id_document'         => $id,
-            'titre_document'      => $titre,
-            'type_document'       => $type,
-            'nom_fichier'         => $nom,
-            'chemin_fichier'      => $chemin,
-            'date_ajout_document' => date('Y-m-d'),
-            'id_exp'              => $idExp,
-            'id_utilisateur'      => $idUti,
-        ];
-        try {
-            $ins->execute(array_values($ligne));
-            return $ligne;
-        } catch (PDOException $e) {
-            if (($e->errorInfo[1] ?? 0) !== 1062) { // 1062 = clé primaire déjà prise
-                throw $e;
-            }
-        }
-    }
-    throw new RuntimeException('Impossible de générer un identifiant de document.');
+    $ligne = [
+        'titre_document'      => $titre,
+        'type_document'       => $type,
+        'nom_fichier'         => $nom,
+        'chemin_fichier'      => $chemin,
+        'date_ajout_document' => date('Y-m-d'),
+        'id_exp'              => $idExp,
+        'id_utilisateur'      => $idUti,
+    ];
+    $id = inserer_avec_id('document', 'id_document', 'D', $ligne);
+    return ['id_document' => $id] + $ligne;
 }
 
-/** Supprime un document (ligne en base + fichier s'il a été importé). Renvoie false s'il n'existe pas. */
-function supprimer_document(string $id, string $idExp): bool
+/** Retire du disque un fichier importé par la page (les chemins externes ne sont pas touchés). */
+function supprimer_fichier_ressource(string $chemin): void
 {
-    $pdo = db();
-    $st = $pdo->prepare('SELECT chemin_fichier FROM DOCUMENT WHERE id_document = ? AND id_exp = ?');
-    $st->execute([$id, $idExp]);
-    $chemin = $st->fetchColumn();
-    if ($chemin === false) {
-        return false;
-    }
-
-    $pdo->prepare('DELETE FROM DOCUMENT WHERE id_document = ? AND id_exp = ?')->execute([$id, $idExp]);
-
-    // On ne touche au disque que pour les fichiers importés par la page
-    $chemin = (string) $chemin;
     if (str_starts_with($chemin, RESSOURCES_WEB)) {
         $fichier = RESSOURCES_DIR . '/' . basename($chemin);
         if (is_file($fichier)) {
             @unlink($fichier);
         }
     }
+}
+
+/** Supprime un document (ligne en base + fichier s'il a été importé). Renvoie false s'il n'existe pas. */
+function supprimer_document(string $id, string $idExp): bool
+{
+    $pdo = db();
+    $st = $pdo->prepare('SELECT chemin_fichier FROM document WHERE id_document = ? AND id_exp = ?');
+    $st->execute([$id, $idExp]);
+    $chemin = $st->fetchColumn();
+    if ($chemin === false) {
+        return false;
+    }
+
+    $pdo->prepare('DELETE FROM document WHERE id_document = ? AND id_exp = ?')->execute([$id, $idExp]);
+    supprimer_fichier_ressource((string) $chemin);
     return true;
 }
 
-// Expérimentations (table EXPERIMENTATION)
-const EXP_COLONNES = 'id_exp, titre_exp, description_exp, statut_exp, date_debut_exp, date_fin_exp, date_creation_exp,
-    age_min, age_max, genre_requis, consentement_requis, duree_session_min, nb_sessions,
-    inscription_avec_validation, montant_retribution_prevu, type_retribution';
-const EXP_TITRE_MAX     = 50;   // longueur max du titre (à ajuster selon la colonne titre_exp)
-const EXP_STATUT_DEFAUT = 'En préparation';
-const EXP_MODELE_DEFAUT = 'M01'; // id_modele (obligatoire) utilisé si aucune expérimentation n'existe encore
-
-/** Convertit une date SQL (Y-m-d) en jj/mm/aaaa ; chaîne vide si absente. */
-function date_fr(?string $date): string
-{
-    if ($date === null || $date === '') {
-        return '';
-    }
-    $d = DateTimeImmutable::createFromFormat('!Y-m-d', substr($date, 0, 10));
-    return $d ? $d->format('d/m/Y') : $date;
-}
-
-/** Liste des expérimentations, de la plus récente à la plus ancienne. */
-function experimentations_chargees(): array
-{
-    return db()->query(
-        'SELECT ' . EXP_COLONNES . '
-         FROM EXPERIMENTATION
-         ORDER BY CAST(SUBSTRING(id_exp, 4) AS UNSIGNED) DESC, id_exp DESC'
-    )->fetchAll();
-}
-
-/** Une expérimentation par son identifiant (null si elle n'existe pas). */
-function experimentation_par_id(string $id): ?array
-{
-    $st = db()->prepare('SELECT ' . EXP_COLONNES . ' FROM EXPERIMENTATION WHERE id_exp = ?');
-    $st->execute([$id]);
-    $ligne = $st->fetch();
-    return $ligne === false ? null : $ligne;
-}
-
-/** Durée d'une session en minutes (la colonne duree_session_min est un TIME, ex. 00:45:00) → « 45 min ». */
-function duree_minutes(?string $time): string
-{
-    if ($time === null || !preg_match('/^(\d+):(\d{2})/', $time, $m)) {
-        return '';
-    }
-    return ((int) $m[1] * 60 + (int) $m[2]) . ' min';
-}
-
-/** id_modele à donner à une nouvelle expérimentation : celui de la plus récente, sinon la valeur par défaut. */
-function modele_par_defaut(): string
-{
-    $m = db()->query(
-        'SELECT id_modele FROM EXPERIMENTATION
-         ORDER BY CAST(SUBSTRING(id_exp, 4) AS UNSIGNED) DESC, id_exp DESC LIMIT 1'
-    )->fetchColumn();
-    return $m !== false && $m !== null && $m !== '' ? (string) $m : EXP_MODELE_DEFAUT;
-}
-
 /**
- * Crée une expérimentation et renvoie la ligne insérée.
- * L'identifiant est du type EXP01, EXP02… ; en cas de collision on recalcule et on réessaie.
+ * Insère une ligne avec un identifiant du type PREFIXE + numéro (EXP01, C13, D11…).
+ * En cas de collision (deux ajouts simultanés), on recalcule et on réessaie.
+ * Renvoie l'identifiant créé. Les noms de table et de colonne sont fournis par le code, jamais par l'utilisateur.
  */
-function ajouter_experimentation(string $titre, string $description, ?string $debut, ?string $fin): array
+function inserer_avec_id(string $table, string $colId, string $prefixe, array $donnees, int $largeur = 2): string
 {
     $pdo = db();
-    $modele = modele_par_defaut();
-    $sqlId = 'SELECT COALESCE(MAX(CAST(SUBSTRING(id_exp, 4) AS UNSIGNED)), 0) + 1 FROM EXPERIMENTATION';
-    $ins = $pdo->prepare(
-        'INSERT INTO EXPERIMENTATION (id_exp, titre_exp, description_exp, statut_exp, date_debut_exp, date_fin_exp, date_creation_exp, id_modele)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-    );
+    $debut = strlen($prefixe) + 1;
+    $sqlId = "SELECT COALESCE(MAX(CAST(SUBSTRING($colId, $debut) AS UNSIGNED)), 0) + 1 FROM $table";
+    $colonnes = implode(', ', array_merge([$colId], array_keys($donnees)));
+    $marques = implode(', ', array_fill(0, count($donnees) + 1, '?'));
+    $ins = $pdo->prepare("INSERT INTO $table ($colonnes) VALUES ($marques)");
 
     for ($essai = 0; $essai < 5; $essai++) {
-        $id = 'EXP' . str_pad((string) (int) $pdo->query($sqlId)->fetchColumn(), 2, '0', STR_PAD_LEFT);
-        $ligne = [
-            'id_exp'            => $id,
-            'titre_exp'         => $titre,
-            'description_exp'   => $description,
-            'statut_exp'        => EXP_STATUT_DEFAUT,
-            'date_debut_exp'    => $debut,
-            'date_fin_exp'      => $fin,
-            'date_creation_exp' => date('Y-m-d'),
-            'id_modele'         => $modele,
-        ];
+        $id = $prefixe . str_pad((string) (int) $pdo->query($sqlId)->fetchColumn(), $largeur, '0', STR_PAD_LEFT);
         try {
-            $ins->execute(array_values($ligne));
-            return $ligne;
+            $ins->execute([$id, ...array_values($donnees)]);
+            return $id;
         } catch (PDOException $e) {
             if (($e->errorInfo[1] ?? 0) !== 1062) { // 1062 = clé primaire déjà prise
                 throw $e;
             }
         }
     }
-    throw new RuntimeException('Impossible de générer un identifiant d’expérimentation.');
-}
-
-/** Adresse d'une page liée à une expérimentation (ex. : experimentation_membre.php?id=EXP02). */
-function lien_projet(string $page, string $idExp): string
-{
-    return $page . '?id=' . rawurlencode($idExp);
-}
-
-/** Adresse de la page courante avec le thème demandé (garde les autres paramètres, dont id). */
-function url_theme(string $theme): string
-{
-    return '?' . http_build_query(['theme' => $theme] + $_GET);
+    throw new RuntimeException('Impossible de générer un identifiant pour ' . $table . '.');
 }
 
 //Répond en JSON et arrête le script.
@@ -270,34 +185,114 @@ function e(?string $v): string
     return htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/** Affiche la barre latérale (logo + menu), commune à toutes les pages. */
-function barre_laterale(array $img): void
+/** Redirige vers une page puis arrête le script. */
+function rediriger(string $url): never
 {
-    // Sur une page d'expérimentation, « Tableau de bord » reste sur l'expérimentation courante
-    $suffixe = isset($_GET['id']) && is_string($_GET['id']) ? '?id=' . rawurlencode($_GET['id']) : '';
-    $menu = [
-        ['label' => 'Tableau de bord', 'img' => $img['dashboard'],     'url' => 'projets_membre.php' . $suffixe],
-        ['label' => 'Projets',         'img' => $img['projets'],       'url' => 'experimentations.php'],
-        ['label' => 'Mon profil',      'img' => $img['profil'],        'url' => '#'],
-        ['label' => 'Notifications',   'img' => $img['notifications'], 'url' => '#'],
-    ];
-    ?>
-    <aside class="barre-laterale">
-        <div class="marque">
-            <img class="marque-logo" src="<?= e($img['logo']) ?>" alt="Logo">
-            <div class="marque-nom">UMLAB</div>
-        </div>
-        <nav class="menu-nav" aria-label="Navigation principale">
-            <?php foreach ($menu as $item): ?>
-            <a class="menu-item" href="<?= e($item['url']) ?>">
-                <img class="menu-icone" src="<?= e($item['img']) ?>" alt="">
-                <span class="menu-libelle"><?= e($item['label']) ?></span>
-            </a>
-            <?php endforeach; ?>
-        </nav>
-    </aside>
-    <?php
+    header('Location: ' . $url);
+    exit;
 }
+
+/** Enregistre un message affiché sur la prochaine page ($type : 'ok' ou 'erreur'). */
+function flash(string $type, string $message): void
+{
+    $_SESSION['flash'][] = ['type' => $type, 'message' => $message];
+}
+
+/** Affiche (une seule fois) les messages enregistrés par flash(). */
+function flash_afficher(): void
+{
+    foreach ($_SESSION['flash'] ?? [] as $f) {
+        $erreur = $f['type'] === 'erreur';
+        echo '<div class="div-6 flash" role="', $erreur ? 'alert' : 'status', '"><div class="texte"><div class="text-wrapper-7 ',
+             $erreur ? 'message-erreur' : 'message-ok', '">', e($f['message']), '</div></div></div>';
+    }
+    unset($_SESSION['flash']);
+}
+
+/** Valeur texte d'un champ de formulaire (nettoyée des espaces), '' si absente. */
+function post_texte(string $cle): string
+{
+    return isset($_POST[$cle]) && is_string($_POST[$cle]) ? trim($_POST[$cle]) : '';
+}
+
+/** Identifiant (EXP01, C03…) reçu en POST ; '' s'il a un format invalide. */
+function post_id(string $cle): string
+{
+    $v = post_texte($cle);
+    return preg_match('/^[A-Za-z0-9_-]{1,50}$/', $v) ? $v : '';
+}
+
+/** Date SQL (Y-m-d) → jj/mm/aaaa ; chaîne vide si absente. */
+function date_fr(?string $date): string
+{
+    if ($date === null || $date === '') {
+        return '';
+    }
+    $d = DateTimeImmutable::createFromFormat('!Y-m-d', substr($date, 0, 10));
+    return $d ? $d->format('d/m/Y') : $date;
+}
+
+/** Date SQL → « lun. 12/01/2027 ». */
+function jour_fr(?string $date): string
+{
+    if ($date === null || $date === '') {
+        return '';
+    }
+    $d = DateTimeImmutable::createFromFormat('!Y-m-d', substr($date, 0, 10));
+    if (!$d) {
+        return $date;
+    }
+    $jours = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
+    return $jours[(int) $d->format('N') - 1] . ' ' . $d->format('d/m/Y');
+}
+
+/** Heure SQL (09:00:00) → 09:00. */
+function heure_fr(?string $heure): string
+{
+    return $heure === null || $heure === '' ? '' : substr($heure, 0, 5);
+}
+
+/** Durée d'une session en minutes (colonne TIME, ex. 00:45:00) → nombre de minutes, null si vide. */
+function duree_en_minutes(?string $time): ?int
+{
+    if ($time === null || !preg_match('/^(\d+):(\d{2})/', $time, $m)) {
+        return null;
+    }
+    return (int) $m[1] * 60 + (int) $m[2];
+}
+
+/** 45 → 00:45:00 (format TIME). */
+function minutes_en_time(int $minutes): string
+{
+    return sprintf('%02d:%02d:00', intdiv($minutes, 60), $minutes % 60);
+}
+
+/** Durée d'une session, lisible : « 45 min » ou « 1 h 30 ». */
+function duree_minutes(?string $time): string
+{
+    $m = duree_en_minutes($time);
+    if ($m === null) {
+        return '';
+    }
+    return $m >= 60 && $m % 60 === 0 ? intdiv($m, 60) . ' h'
+        : ($m > 60 ? intdiv($m, 60) . ' h ' . str_pad((string) ($m % 60), 2, '0', STR_PAD_LEFT) : $m . ' min');
+}
+
+/** Adresse d'une page liée à une expérimentation (ex. : planning.php?id=EXP02). */
+function lien_projet(string $page, string $idExp): string
+{
+    return $page . '?id=' . rawurlencode($idExp);
+}
+
+/** Adresse de la page courante avec le thème demandé (garde les autres paramètres, dont id). */
+function url_theme(string $theme): string
+{
+    return '?' . http_build_query(['theme' => $theme] + $_GET);
+}
+
+// Fonctions métier (expérimentations, planning, inscriptions…) et mise en page commune
+require_once __DIR__ . '/gestion.php';
+require_once __DIR__ . '/layout.php';
 
 // --- Images communes (chemins relatifs au dossier du projet) ---
 $img = [
@@ -326,28 +321,32 @@ if (!in_array($theme, $themesValides, true)) {
 }
 $themeAutre = $theme === 'mode-sombre' ? 'mode-clair' : 'mode-sombre';
 
-// --- Projet courant (partagé entre les pages) ---
-// ?id=EXPxx choisit l'expérimentation ; sans paramètre, on garde l'exemple EXP01.
-$projet = [
-    'id'      => 'EXP01', // id_exp dans la table EXPERIMENTATION
-    'titre'   => 'Expérience 1',
-    'donnees' => null,    // ligne de la table si l'expérimentation vient de la base
-];
+// --- Expérimentation courante (choisie par ?id=EXPxx) ---
+// Reste null sur les pages sans id (liste) ; les pages d'une expérimentation appellent exiger_projet().
+$projet = null;
 if (isset($_GET['id']) && is_string($_GET['id'])) {
-    $trouvee = null;
+    $ligne = null;
     try {
-        $trouvee = experimentation_par_id($_GET['id']);
+        $ligne = experimentation_accessible($_GET['id']);
     } catch (Throwable $ex) {
         if (DEBUG) {
             throw $ex;
         }
-        $trouvee = false; // base indisponible : on garde l'exemple
     }
-    if ($trouvee === null) { // identifiant inconnu : retour à la liste
-        header('Location: experimentations.php');
-        exit;
+    if ($ligne === null) {
+        flash('erreur', 'Expérimentation introuvable ou accès refusé.');
+        rediriger('experimentations.php');
     }
-    if (is_array($trouvee)) {
-        $projet = ['id' => (string) $trouvee['id_exp'], 'titre' => (string) $trouvee['titre_exp'], 'donnees' => $trouvee];
+    $projet = ['id' => (string) $ligne['id_exp'], 'titre' => (string) $ligne['titre_exp'], 'donnees' => $ligne];
+}
+
+/** Renvoie l'expérimentation courante, ou retourne à la liste si aucun id n'a été donné. */
+function exiger_projet(): array
+{
+    global $projet;
+    if ($projet === null) {
+        rediriger('experimentations.php');
     }
+    $_SESSION['derniere_exp'] = $projet['id']; // sert au lien « Tableau de bord » du menu
+    return $projet;
 }
