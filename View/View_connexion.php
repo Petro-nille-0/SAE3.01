@@ -34,9 +34,10 @@
                autocomplete="current-password" required>
 
         <button class="bouton" type="submit">Se connecter</button>
-
+        <a class="bouton bouton-secondaire" href="index.php?page=inscription">Créer un compte</a>
         <a class="oublie" href="mot_de_passe_oublie.php">Mot de passe oublié ?</a>
       </form>
+      
     </main>
 
     <div class="photo" role="img" aria-label="Bâtiment du laboratoire"></div>

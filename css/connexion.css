@@ -97,3 +97,41 @@ body {
   .photo { display: none; }
   .formulaire input, .bouton, .oublie { font-size: 20px; }
 }
+
+.bouton-secondaire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--collection-1-couleur-texte);
+  border: 2px solid #282f63;
+}
+
+.succes { margin: 0; text-align: center; font-weight: 700; color: var(--collection-1-couleur-texte); }
+
+/* Classe CSS pour la page d'inscription des participants */
+.panneau-inscription .logo h1 { margin-bottom: 0.5rem; font-size: clamp(2.5rem, 5vw, 4rem); }
+.sous-titre { margin: 0 0 1.5rem; font-weight: 400; font-size: 28px; }
+
+.formulaire-inscription { gap: 18px; }
+.formulaire-inscription input { height: 60px; font-size: 20px; }
+
+.formulaire select,
+.formulaire textarea {
+  width: min(100%, 393px);
+  margin: 0 auto;
+  padding: 0 1rem;
+  background-color: var(--collection-1-couleur-box);
+  color: var(--collection-1-couleur-texte);
+  border: 1px solid #000;
+  font-family: "Luciole-Regular", Helvetica, sans-serif;
+  font-size: 20px;
+  text-align: center;
+}
+.formulaire select { height: 60px; }
+.formulaire textarea { height: 100px; padding-top: 1rem; resize: vertical; }
+
+.etiquette { margin-bottom: -10px; text-align: center; font-size: 16px; }
+
+.consentement { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; }
+.formulaire .consentement input { width: 24px; height: 24px; margin: 0; flex-shrink: 0; }

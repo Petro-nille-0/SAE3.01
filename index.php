@@ -3,6 +3,7 @@ session_start();
 
 $routes = [
     'connexion'   => 'Controller/Controller_connexion.php',
+    'inscription' => 'Controller/Controller_inscription.php',
     'experiences' => 'Controller/Controller_experience_liste.php',
     'projet'      => 'Controller/Controller_projet.php',
 ];
@@ -18,8 +19,7 @@ if (!isset($routes[$page])) {
     http_response_code(404);
     exit('Page introuvable');
 }
-// Toutes les pages sauf la connexion demandent d'être connecté
-if ($page !== 'connexion' && empty($_SESSION['email'])) {
+if (!in_array($page, ['connexion', 'inscription'], true) && empty($_SESSION['email'])) {
     header('Location: index.php?page=connexion');
     exit;
 }

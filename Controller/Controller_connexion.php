@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($identifiant === '' || $motDePasse === '') {
         $erreur = 'Veuillez renseigner votre identifiant et votre mot de passe.';
-    } elseif (checkUser($conn, $identifiant, $motDePasse)) {
+    } elseif (checkUserPassword($conn, $identifiant, $motDePasse)) {
         session_regenerate_id(true);
         $_SESSION['email']  = $identifiant;
         $_SESSION['prenom'] = checkName($conn, $identifiant);
@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     } else {
         $erreur = 'Identifiant ou mot de passe incorrect.';
+        
     }
 }
 
