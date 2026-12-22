@@ -9,7 +9,7 @@ define('PUBLIC_DIR', ROOT_DIR . '/public');
 
 require_once APP_DIR . '/config/config.php';
 
-// Les messages de confirmation / erreur passent par la session.
+//Les messages de confirmation / erreur passent par la session.
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
