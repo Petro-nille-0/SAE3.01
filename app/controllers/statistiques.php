@@ -6,7 +6,6 @@ $idExp  = $projet['id'];
 $exp    = $projet['donnees'];
 $s = statistiques_experimentation($idExp);
 
-/** Affiche une série de barres : libellé => effectif. */
 function barres_repartition(array $serie, int $total): void
 {
     foreach ($serie as $libelle => $n) {

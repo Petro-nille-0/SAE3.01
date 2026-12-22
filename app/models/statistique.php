@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Statistiques » : chiffres clés d'une expérimentation.
-
-/** Chiffres clés d'une expérimentation : inscriptions, participation, rétributions, profils. */
 function statistiques_experimentation(string $idExp): array
 {
     $inscriptions = inscriptions_charges($idExp);
@@ -59,7 +56,7 @@ function statistiques_experimentation(string $idExp): array
         if (($i['date_envoi'] ?? '') !== '' && $i['date_envoi'] !== null) {
             $s['envoyees']++;
         }
-        $participants[$i['id_utilisateur']] = $i; // un participant n'est compté qu'une fois dans les profils
+        $participants[$i['id_utilisateur']] = $i;
     }
 
     foreach ($participants as $p) {

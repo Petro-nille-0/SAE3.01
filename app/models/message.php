@@ -1,14 +1,8 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Message » : messages envoyés aux participants (tables message_exp + destinataire_message).
+const OBJET_MAX     = 100;
 
-const OBJET_MAX     = 100; // message_exp.objet
-
-/**
- * Enregistre un message pour des participants (table message_exp + destinataire_message).
- * Renvoie le nombre de destinataires.
- */
 function envoyer_message(string $idExp, string $idAuteur, string $objet, string $contenu, array $destinataires): int
 {
     $destinataires = array_values(array_unique($destinataires));
@@ -43,7 +37,6 @@ const AUDIENCES = [
     'en_attente' => 'Inscriptions en attente uniquement',
 ];
 
-/** Participants à joindre selon l'audience choisie (voir AUDIENCES). */
 function participants_experimentation(string $idExp, string $audience = 'tous'): array
 {
     $statuts = match ($audience) {

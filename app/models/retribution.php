@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Rétribution » : attribution et envoi des rétributions aux participants.
-
 const EXP_TYPES_RETRIBUTION = [
     'aucune'    => 'Aucune rétribution',
     'bon_achat' => 'Bon d’achat',
@@ -10,7 +8,6 @@ const EXP_TYPES_RETRIBUTION = [
     'credits'   => 'Crédits',
 ];
 
-/** Attribue la rétribution prévue à un participant présent. Renvoie un message d'erreur ou null. */
 function attribuer_retribution(string $id, array $exp): ?string
 {
     $type = (string) ($exp['type_retribution'] ?? 'aucune');
@@ -30,7 +27,6 @@ function attribuer_retribution(string $id, array $exp): ?string
     return null;
 }
 
-/** Déclenche l'envoi d'une rétribution attribuée (le participant est notifié). */
 function envoyer_retribution(string $id, array $exp): ?string
 {
     $ins = inscription_par_id($id, (string) $exp['id_exp']);

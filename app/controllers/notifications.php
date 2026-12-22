@@ -11,7 +11,7 @@ try {
 $aTraiter = array_filter($notifications, static fn(array $n): bool => $n['action']);
 $infos = array_filter($notifications, static fn(array $n): bool => !$n['action']);
 
-/** Affiche une liste de notifications sous forme de lignes cliquables. */
+//Affiche une liste de notifications
 function afficher_notifications(array $liste, string $boutonLibelle): void
 {
     foreach ($liste as $n) {

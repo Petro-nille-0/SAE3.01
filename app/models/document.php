@@ -1,11 +1,9 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Document » : ressources d'une expérimentation (table document + fichiers importés).
+const DOCUMENT_MAX    = 50;
 
-const DOCUMENT_MAX    = 50; // taille des colonnes varchar(50) de la table document
-
-const DOCUMENT_TYPES  = [   // type_document => libellé
+const DOCUMENT_TYPES  = [
     'protocole'     => 'Protocole expérimental',
     'questionnaire' => 'Questionnaire',
     'consentement'  => 'Fiche de consentement',
@@ -13,7 +11,6 @@ const DOCUMENT_TYPES  = [   // type_document => libellé
     'administratif' => 'Document administratif',
 ];
 
-/** Lit les documents d'une expérimentation (du plus ancien au plus récent). */
 function ressources_chargees(string $idExp): array
 {
     $st = db()->prepare(
@@ -26,7 +23,6 @@ function ressources_chargees(string $idExp): array
     return $st->fetchAll();
 }
 
-/** Convertit une ligne de la table document en ligne affichable. */
 function ressource_vers_ligne(array $r): array
 {
     $nom  = (string) ($r['nom_fichier'] ?? '');
@@ -41,11 +37,10 @@ function ressource_vers_ligne(array $r): array
         'nom'  => $nom !== '' ? $nom : (string) ($r['titre_document'] ?? ''),
         'desc' => $libelle . ' · ajouté le ' . ($date ? $date->format('d/m/Y') : $dateBrute),
         'url'  => (string) ($r['chemin_fichier'] ?? ''),
-        'id'   => (string) ($r['id_document'] ?? ''), // id_document : sert à la suppression
+        'id'   => (string) ($r['id_document'] ?? ''),
     ];
 }
 
-/** Ajoute un document en base et renvoie la ligne insérée (identifiants D01, D02…). */
 function ajouter_document(string $titre, string $type, string $nom, string $chemin, string $idExp, string $idUti): array
 {
     $ligne = [
@@ -61,7 +56,6 @@ function ajouter_document(string $titre, string $type, string $nom, string $chem
     return ['id_document' => $id] + $ligne;
 }
 
-/** Retire du disque un fichier importé par la page (les chemins externes ne sont pas touchés). */
 function supprimer_fichier_ressource(string $chemin): void
 {
     if (str_starts_with($chemin, RESSOURCES_WEB)) {
@@ -72,7 +66,6 @@ function supprimer_fichier_ressource(string $chemin): void
     }
 }
 
-/** Supprime un document (ligne en base + fichier s'il a été importé). Renvoie false s'il n'existe pas. */
 function supprimer_document(string $id, string $idExp): bool
 {
     $pdo = db();

@@ -10,7 +10,7 @@ $afficheArchives = isset($_GET['archives']) && $_GET['archives'] === '1';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = post_texte('action');
 
-    // ----- Création à partir d'un modèle -----
+    //Création à partir d'un modèle
     if ($action === 'creer_exp') {
         foreach ($saisie as $cle => $_) {
             $saisie[$cle] = post_texte($cle);
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // ----- Archivage / restauration / suppression -----
+    //Archivage / restauration / suppression
     if (in_array($action, ['archiver', 'desarchiver', 'supprimer'], true)) {
         $exp = experimentation_accessible(post_id('id'));
         if ($exp === null) {
@@ -79,7 +79,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// ----- Liste -----
 $actives = [];
 $archivees = [];
 $erreurListe = null;
@@ -102,7 +101,7 @@ try {
     $compteurs = [];
 }
 
-// Aperçu des valeurs du modèle choisi
+//Aperçu
 $infosModeles = [];
 foreach ($modeles as $m) {
     $infosModeles[$m['id_modele']] = ($m['description_modele'] ? $m['description_modele'] . ' — ' : '')

@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Équipe » : équipes dont un chercheur est membre.
-
-/** Équipes dont l'utilisateur est membre (table composer_). */
 function equipes_utilisateur(string $idUti): array
 {
     $st = db()->prepare(

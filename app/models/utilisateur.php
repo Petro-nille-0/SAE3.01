@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Utilisateur » : utilisateur connecté.
-
-/** Utilisateur connecté (le mot de passe n'est jamais lu). */
 function utilisateur_courant(): ?array
 {
     $st = db()->prepare(

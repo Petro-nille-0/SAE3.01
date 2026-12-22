@@ -1,13 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Notification » : actions en attente pour le chercheur.
-
-/**
- * Ce qui demande l'attention du chercheur sur ses expérimentations non archivées :
- * inscriptions à traiter, présences à renseigner, rétributions à attribuer, créneaux proches, expérimentations terminées.
- * Chaque élément : titre, message, url, action (true si une action est attendue).
- */
 function notifications_chercheur(string $idUti): array
 {
     $exps = array_values(array_filter(experimentations_chargees($idUti), static fn(array $x): bool => $x['statut_exp'] !== 'archivee'));
@@ -71,7 +64,6 @@ function notifications_chercheur(string $idUti): array
     return array_merge(...array_values($notifs));
 }
 
-/** Nombre de notifications qui demandent une action (pastille du menu). 0 si la base est indisponible. */
 function compter_notifications(): int
 {
     static $n = null;

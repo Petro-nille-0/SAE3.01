@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Créneau » : planning d'une expérimentation.
-
-/** Créneaux d'une expérimentation, avec le nombre d'inscriptions validées / en attente. */
 function creneaux_charges(string $idExp): array
 {
     $st = db()->prepare(
@@ -28,10 +25,6 @@ function creneau_par_id(string $id, string $idExp): ?array
     return null;
 }
 
-/**
- * Vérifie les champs d'un créneau (date, heure_debut, heure_fin, places).
- * Renvoie [erreurs, données nettoyées].
- */
 function valider_creneau(array $exp): array
 {
     $erreurs = [];
@@ -74,7 +67,6 @@ function ajouter_creneau(string $idExp, array $d, string $idUti): string
     ]);
 }
 
-/** Modifie un créneau ; renvoie un message d'erreur ou null. */
 function modifier_creneau(array $creneau, array $d): ?string
 {
     if ($d['places'] < (int) $creneau['nb_validees']) {
@@ -85,7 +77,6 @@ function modifier_creneau(array $creneau, array $d): ?string
     return null;
 }
 
-/** Supprime un créneau sans inscription ; renvoie un message d'erreur ou null. */
 function supprimer_creneau(array $creneau): ?string
 {
     $pdo = db();
@@ -99,10 +90,6 @@ function supprimer_creneau(array $creneau): ?string
     return null;
 }
 
-/**
- * Annule un créneau : les inscriptions en attente ou validées passent à « annulée »
- * et les participants concernés sont prévenus. Renvoie le nombre de participants prévenus.
- */
 function annuler_creneau(array $creneau, string $idUti): int
 {
     $pdo = db();

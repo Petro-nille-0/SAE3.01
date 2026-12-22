@@ -1,9 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Inscription » : inscriptions des participants, validation, suivi de présence et incidents.
-
-const INCIDENT_MAX  = 50;  // inscription.commentaire_incident : varchar(50)
+const INCIDENT_MAX  = 50;
 
 const INSCRIPTION_STATUTS = [
     'en_attente' => 'En attente',
@@ -20,7 +18,6 @@ const INSCRIPTION_SELECT = 'SELECT i.*, c.date_creneau, c.heure_debut, c.heure_f
     JOIN utilisateur u ON u.id_utilisateur = i.id_utilisateur
     LEFT JOIN retribution r ON r.id_retribution = i.id_retribution';
 
-/** Inscriptions d'une expérimentation : en attente d'abord, puis par date de créneau. */
 function inscriptions_charges(string $idExp): array
 {
     $st = db()->prepare(
@@ -65,7 +62,6 @@ function age_depuis(?string $naissance): ?int
     return $d ? $d->diff(new DateTimeImmutable('today'))->y : null;
 }
 
-/** Points sur lesquels un participant ne respecte pas les restrictions de l'expérimentation. */
 function ecarts_restrictions(array $exp, array $ins): array
 {
     $ecarts = [];
@@ -88,10 +84,6 @@ function ecarts_restrictions(array $exp, array $ins): array
     return $ecarts;
 }
 
-/**
- * Valide, refuse, annule ou remet en attente une inscription.
- * Valider vérifie que le créneau n'est pas annulé ni complet. Renvoie un message d'erreur ou null.
- */
 function changer_statut_inscription(string $id, string $idExp, string $nouveau): ?string
 {
     if (!isset(INSCRIPTION_STATUTS[$nouveau])) {
@@ -130,7 +122,6 @@ function changer_statut_inscription(string $id, string $idExp, string $nouveau):
     return null;
 }
 
-/** Enregistre la présence ('OUI', 'NON' ou '') et l'éventuel incident d'une inscription validée. */
 function enregistrer_suivi(string $id, string $idExp, string $present, string $incident): ?string
 {
     if (!in_array($present, ['', 'OUI', 'NON'], true)) {

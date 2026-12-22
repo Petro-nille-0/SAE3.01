@@ -1,12 +1,9 @@
 <?php
 declare(strict_types=1);
 
-// Modèle « Expérimentation » : lecture, création, paramètres, restrictions, statut,
-// archivage, suppression, droits d'accès et compteurs de la liste.
+const EXP_TITRE_MAX = 50; 
 
-const EXP_TITRE_MAX = 50;  // titre_exp : varchar(50)
-
-const EXP_DESC_MAX  = 50;  // description_exp : varchar(50) (voir migration.sql pour l'agrandir)
+const EXP_DESC_MAX  = 50;
 
 const EXP_STATUTS = [
     'planifiee' => 'Planifiée',
@@ -15,7 +12,6 @@ const EXP_STATUTS = [
     'archivee'  => 'Archivée',
 ];
 
-/** Statut « naturel » d'une expérimentation d'après ses dates. */
 function statut_selon_dates(?string $debut, ?string $fin): string
 {
     $auj = date('Y-m-d');
@@ -28,7 +24,6 @@ function statut_selon_dates(?string $debut, ?string $fin): string
     return 'planifiee';
 }
 
-/** Un chercheur gère les expérimentations de ses équipes (et celles qui n'ont pas encore d'équipe). */
 function acces_experimentation(array $exp, string $idUti): bool
 {
     $equipe = $exp['id_equipe'] ?? null;
@@ -49,7 +44,6 @@ const EXP_SELECT = 'SELECT x.*, eq.nom_equipe, lab.nom_labo, m.nom_modele
     LEFT JOIN laboratoire_ lab ON lab.id_labo = eq.id_labo
     LEFT JOIN modele_experimentation m ON m.id_modele = x.id_modele';
 
-/** Expérimentations du chercheur, de la plus récente à la plus ancienne. */
 function experimentations_chargees(string $idUti): array
 {
     $st = db()->prepare(
@@ -61,7 +55,6 @@ function experimentations_chargees(string $idUti): array
     return $st->fetchAll();
 }
 
-/** Une expérimentation par son identifiant (null si elle n'existe pas). */
 function experimentation_par_id(string $id): ?array
 {
     $st = db()->prepare(EXP_SELECT . ' WHERE x.id_exp = ?');
@@ -70,7 +63,6 @@ function experimentation_par_id(string $id): ?array
     return $ligne === false ? null : $ligne;
 }
 
-/** Expérimentation si elle existe ET si le chercheur courant y a accès, sinon null. */
 function experimentation_accessible(string $id): ?array
 {
     $exp = experimentation_par_id($id);
@@ -82,10 +74,6 @@ function modeles_charges(): array
     return db()->query('SELECT * FROM modele_experimentation ORDER BY id_modele')->fetchAll();
 }
 
-/**
- * Crée une expérimentation à partir d'un modèle (durée et nombre de sessions par défaut du modèle).
- * Renvoie l'identifiant créé (EXP11, EXP12…).
- */
 function ajouter_experimentation(string $titre, string $description, string $idModele, ?string $idEquipe, ?string $debut, ?string $fin): string
 {
     $st = db()->prepare('SELECT duree_session_defaut, nb_session_defaut FROM modele_experimentation WHERE id_modele = ?');
@@ -113,7 +101,6 @@ function ajouter_experimentation(string $titre, string $description, string $idM
     ]);
 }
 
-/** Paramètres généraux : titre, description, dates, durée, sessions, rétribution, inscription. */
 function maj_parametres(string $idExp, array $d): void
 {
     db()->prepare(
@@ -134,7 +121,6 @@ function langues_charges(): array
     return db()->query('SELECT id_langue, libelle_langue FROM langue ORDER BY libelle_langue')->fetchAll();
 }
 
-/** Identifiants des langues exigées par l'expérimentation (table employer). */
 function langues_experimentation(string $idExp): array
 {
     $st = db()->prepare('SELECT id_langue FROM employer WHERE id_exp = ?');
@@ -142,7 +128,6 @@ function langues_experimentation(string $idExp): array
     return $st->fetchAll(PDO::FETCH_COLUMN);
 }
 
-/** Restrictions de participation : âge, genre, lunettes, consentement et langues. */
 function maj_restrictions(string $idExp, array $d, array $langues): void
 {
     $pdo = db();
@@ -171,14 +156,12 @@ function changer_statut_experimentation(string $idExp, string $statut): void
     db()->prepare('UPDATE experimentation SET statut_exp = ? WHERE id_exp = ?')->execute([$statut, $idExp]);
 }
 
-/** Archive une expérimentation, ou la restaure avec le statut déduit de ses dates. */
 function archiver_experimentation(array $exp, bool $archiver): void
 {
     $statut = $archiver ? 'archivee' : statut_selon_dates($exp['date_debut_exp'] ?? null, $exp['date_fin_exp'] ?? null);
     changer_statut_experimentation((string) $exp['id_exp'], $statut);
 }
 
-/** Supprime définitivement une expérimentation et tout ce qui en dépend (créneaux, inscriptions, documents…). */
 function supprimer_experimentation(string $idExp): void
 {
     $pdo = db();
@@ -216,7 +199,6 @@ function supprimer_experimentation(string $idExp): void
     }
 }
 
-/** Pour chaque expérimentation : nombre de créneaux et d'inscriptions en attente (id_exp => [...]). */
 function compteurs_experimentations(array $ids): array
 {
     $compteurs = [];

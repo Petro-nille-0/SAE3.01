@@ -6,23 +6,19 @@ $idExp  = $projet['id'];
 $exp    = $projet['donnees'];
 $urlPage = lien_projet('experimentation_membre.php', $idExp);
 
-// =====================================================================
-// Réception des formulaires
-// =====================================================================
 $erreursParam = [];
 $erreursRestr = [];
-$vals = null;    // valeurs saisies à réafficher en cas d'erreur
+$vals = null;
 $valsRestr = null;
 $languesCochees = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Fichier plus gros que post_max_size : PHP vide $_POST et $_FILES
     if (empty($_POST) && empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
         repondre_json(['ok' => false, 'erreur' => 'Fichier trop volumineux pour la configuration du serveur.'], 413);
     }
     $action = post_texte('action');
 
-    // ----- Ressources (appels AJAX) -----
+    //Ressources
     if ($action === 'ajout_ressource') {
         $f = $_FILES['ressource'] ?? null;
         $err = is_array($f) ? ($f['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
@@ -51,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $typeDoc = 'administratif';
         }
 
-        // Nom stocké : préfixe aléatoire + nom nettoyé ; chemin_fichier est un varchar(50)
+        //Nom stocké : préfixe aléatoire + nom nettoyé
         $maxBase = DOCUMENT_MAX - strlen(RESSOURCES_WEB) - 9 - 1 - strlen($ext); // 9 = préfixe "xxxxxxxx_", 1 = le point
         $base = preg_replace('/[^A-Za-z0-9._-]+/', '_', pathinfo($nomOrigine, PATHINFO_FILENAME));
         $base = trim(substr((string) $base, 0, $maxBase), '._');
@@ -61,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             repondre_json(['ok' => false, 'erreur' => 'Impossible d’enregistrer le fichier.'], 500);
         }
 
-        // Enregistrement en base ; si ça échoue, on retire le fichier pour ne pas laisser d'orphelin
+        //Enregistrement dans la base de données
         try {
             $doc = ajouter_document(
                 tronquer((string) pathinfo($nomOrigine, PATHINFO_FILENAME)),
@@ -92,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         repondre_json(['ok' => true]);
     }
 
-    // ----- Paramètres généraux -----
+    //Paramètres
     if ($action === 'maj_parametres') {
         $vals = [];
         foreach (['titre', 'description', 'statut', 'date_debut', 'date_fin', 'duree', 'nb_sessions', 'inscription', 'type_retribution', 'montant'] as $cle) {
@@ -161,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // ----- Restrictions de participation -----
+    //Restrictions
     if ($action === 'maj_restrictions') {
         $valsRestr = [];
         foreach (['age_min', 'age_max', 'genre', 'lunettes', 'consentement'] as $cle) {
@@ -214,7 +210,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // ----- Archivage / suppression -----
+    //Archivage / suppression
     if (in_array($action, ['archiver', 'desarchiver'], true)) {
         archiver_experimentation($exp, $action === 'archiver');
         flash('ok', $action === 'archiver' ? 'L’expérimentation est archivée.' : 'L’expérimentation est restaurée.');
@@ -232,9 +228,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// =====================================================================
-// Valeurs affichées (base de données, ou saisie en cas d'erreur)
-// =====================================================================
 $archivee = ($exp['statut_exp'] ?? '') === 'archivee';
 $statutCourant = (string) ($exp['statut_exp'] ?? '');
 if (!isset(EXP_STATUTS[$statutCourant])) {
