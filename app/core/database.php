@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Accès à la base de données : connexion PDO unique et insertion avec identifiant auto-incrémenté.
-
-/** Connexion PDO unique (créée à la première utilisation). */
 function db(): PDO
 {
     static $pdo = null;
@@ -22,11 +19,6 @@ function db(): PDO
     return $pdo;
 }
 
-/**
- * Insère une ligne avec un identifiant du type PREFIXE + numéro (EXP01, C13, D11…).
- * En cas de collision (deux ajouts simultanés), on recalcule et on réessaie.
- * Renvoie l'identifiant créé. Les noms de table et de colonne sont fournis par le code, jamais par l'utilisateur.
- */
 function inserer_avec_id(string $table, string $colId, string $prefixe, array $donnees, int $largeur = 2): string
 {
     $pdo = db();
@@ -42,7 +34,7 @@ function inserer_avec_id(string $table, string $colId, string $prefixe, array $d
             $ins->execute([$id, ...array_values($donnees)]);
             return $id;
         } catch (PDOException $e) {
-            if (($e->errorInfo[1] ?? 0) !== 1062) { // 1062 = clé primaire déjà prise
+            if (($e->errorInfo[1] ?? 0) !== 1062) {
                 throw $e;
             }
         }
