@@ -84,7 +84,7 @@ for ($i = 0; $i < 42; $i++) {
         <div class="nom-logo">UMLAB</div>
       </div>
       <nav class="menu">
-        <a class="menu-item" href="../accueil/accueil.php">
+        <a class="menu-item" href="../index.php?page=accueileileil">
           <img src="../image/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
         </a>
         <a class="menu-item" href="../profil/profil.php">
@@ -99,7 +99,7 @@ for ($i = 0; $i < 42; $i++) {
     <main class="contenu">
       <div class="entete-haut">
         <div class="fil-dariane">
-          <a class="section" href="../accueil/accueil.php">Tableau de bord</a>
+          <a class="section" href="../index.php?page=accueileileileil">Tableau de bord</a>
           <img class="chevron" src="../image/vector.svg" alt="">
           <a class="section" href="../Experience_full/experience_liste.php">Listes des projets</a>
           <img class="chevron" src="../image/vector.svg" alt="">

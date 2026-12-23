@@ -13,12 +13,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur = 'Veuillez renseigner votre identifiant et votre mot de passe.';
     } else {
         // À faire : chercher l'utilisateur en base, vérifier avec password_verify(),
-        // puis session_start() et header('Location: accueil/Accueil.php'); exit;
+        // puis session_start() et header('Location:exit;
         if (checkUser($conn, $identifiant, $motDePasse)) {
           session_name(checkName($conn, $identifiant));
           session_start();
           $_SESSION['email'] = $identifiant;
-          header('Location: accueil/accueil.php');
+          header('Location: index.php?page=accueil');
           exit;
         }else {
         $erreur = 'Identifiant ou mot de passe incorrect.';

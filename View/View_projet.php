@@ -20,7 +20,7 @@
     <main class="contenu">
       <div class="entete-haut">
         <div class="fil-dariane">
-          <a class="section" href="accueil/accueil.php">Tableau de bord</a>
+          <a class="section" href="index.php?page=accueileileileil">Tableau de bord</a>
           <img class="chevron" src="image/vector.svg" alt="">
           <a class="section" href="index.php?page=experiences">Listes des projets</a>
           <img class="chevron" src="image/vector.svg" alt="">

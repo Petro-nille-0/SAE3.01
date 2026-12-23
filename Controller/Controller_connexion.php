@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         session_regenerate_id(true);
         $_SESSION['email']  = $identifiant;
         $_SESSION['prenom'] = checkName($conn, $identifiant);
-        header('Location: accueil/accueil.php');
+        header('Location: index.php?page=accueil');
         exit;
     } else {
         $erreur = 'Identifiant ou mot de passe incorrect.';

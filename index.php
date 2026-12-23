@@ -6,6 +6,7 @@ $routes = [
     'inscription' => 'Controller/Controller_inscription.php',
     'experiences' => 'Controller/Controller_experience_liste.php',
     'projet'      => 'Controller/Controller_projet.php',
+    'accueil'     => 'Controller/Controller_accueil.php',
 ];
 
 $page = $_GET['page'] ?? 'experiences';

@@ -4,7 +4,7 @@
     <div class="nom-logo">UMLAB</div>
   </div>
   <nav class="menu">
-    <a class="menu-item" href="accueil/accueil.php">
+    <a class="menu-item" href="index.php?page=accueil">
       <img src="image/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
     </a>
     <a class="menu-item" href="profil/profil.php">

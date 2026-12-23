@@ -40,7 +40,7 @@ function coche($actif)
           <div class="nom-logo">UMLAB</div>
       </div>
       <nav class="menu">
-        <a class="menu-item" href="../accueil/accueil.php">
+        <a class="menu-item" href="../index.php?page=accueil">
           <img src="../image/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
         </a>
         <a class="menu-item" href="../profil/profil.php">
@@ -55,7 +55,7 @@ function coche($actif)
     <main class="contenu">
       <div class="entete-haut">
         <div class="fil-dariane">
-          <a class="section" href="../accueil/accueil.php">Tableau de bord</a>
+          <a class="section" href="../index.php?page=accueil">Tableau de bord</a>
           <img class="chevron" src="../image/vector.svg" alt="">
           <span class="projet-courant">Listes des projets</span>
         </div>
