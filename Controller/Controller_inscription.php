@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../Model/Model_Notifications.php';
 require_once __DIR__ . '/../Model/Model_Utilisateur.php';
 
 $erreur = '';
@@ -36,6 +37,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erreur = 'Un compte existe déjà avec cette adresse e-mail.';
         } else {
             try {
+                creerNotification(
+                    $conn,
+                    getIdUtilisateur($conn, $v['email']),
+                    'systeme',
+                    'Bienvenue sur UMLAB',
+                    'Votre compte a bien été créé. Vous pouvez consulter les expériences et vous inscrire à un créneau.',
+                    false,
+                    'index.php?page=experiences'
+                );
                 creerUtilisateur($conn, $v + ['mot_de_passe' => $mdp]);
                 header('Location: index.php?page=connexion&inscrit=1');
                 exit;

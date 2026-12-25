@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (checkUserPassword($conn, $identifiant, $motDePasse)) {
         session_regenerate_id(true);
         $_SESSION['email']  = $identifiant;
+        $_SESSION['id'] = getIdUtilisateur($conn, $identifiant);
         $_SESSION['prenom'] = checkName($conn, $identifiant);
         header('Location: index.php?page=accueil');
         exit;

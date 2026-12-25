@@ -10,8 +10,11 @@
     <a class="menu-item" href="profil/profil.php">
       <img src="image/icon-park-outline-avatar.svg" alt=""><span>Mon profil</span>
     </a>
-    <a class="menu-item" href="notification/notification.php">
+    <a class="menu-item" href="index.php?page=notifications">
       <img src="image/f7-doc.svg" alt=""><span>Notifications</span>
+      <?php if (!empty($nbNonLues)): ?>
+        <span class="badge"><?= (int) $nbNonLues ?></span>
+      <?php endif; ?>
     </a>
   </nav>
 </aside>

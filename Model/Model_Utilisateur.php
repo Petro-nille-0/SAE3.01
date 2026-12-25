@@ -51,3 +51,9 @@ function creerUtilisateur(PDO $conn, array $u): void {
         'OUI',           // consentement_rgpd
     ]);
 }
+
+function getIdUtilisateur(PDO $conn, string $email): string {
+    $stmt = $conn->prepare('SELECT id_utilisateur FROM utilisateur WHERE email_utilisateur = ?');
+    $stmt->execute([$email]);
+    return (string) $stmt->fetchColumn();
+}
