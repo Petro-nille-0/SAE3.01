@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
     <title>Notifications</title>
-    <link rel="stylesheet" href="global.css">
+     <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="styleguide.css">
     <link rel="stylesheet" href="css/notification.css">
 </head>
