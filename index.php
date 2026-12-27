@@ -1,4 +1,5 @@
 <?php
+$theme = ($_COOKIE['theme'] ?? '') === 'mode-sombre' ? 'mode-sombre' : 'mode-clair';
 session_start();
 require_once __DIR__ . '/Model/Model_Notifications.php';
 
@@ -10,9 +11,10 @@ $routes = [
     'projet'        => 'Controller/Controller_projet.php',
     'notifications' => 'Controller/Controller_notifications.php',
     'profil' => 'Controller/Controller_profil.php',
+    'telechargement' => 'Controller/Controller_telechargement.php',
+    'theme' => 'Controller/Controller_theme.php',
 ];
-$pagesPubliques = ['connexion', 'inscription'];
-
+$pagesPubliques = ['connexion', 'inscription', 'theme'];
 $page = $_GET['page'] ?? 'accueil';
 
 if ($page === 'deconnexion') {

@@ -108,3 +108,6 @@ body { margin: 0; font-family: "Luciole-Regular", Helvetica, sans-serif; }
   .menu { display: flex; flex-wrap: wrap; flex: 1; }
   .menu-item { flex: 1 1 140px; font-size: 16px; }
 }
+a.item { display: block; }
+a.item:hover { outline: 2px solid var(--collection-1-orange-principal); }
+.vide { margin: 0; text-align: center; color: var(--collection-1-couleur-texte); }

@@ -10,8 +10,7 @@
     <link rel="stylesheet" href="css/profil.css">
 </head>
 
-<body>
-  <script src="theme.js"></script>
+<body data-collection-1-mode="<?= $theme ?>">
 
   <div class="profil">
 
@@ -26,9 +25,7 @@
 
       <header class="entete">
         <h1 class="text-wrapper">Profil :</h1>
-        <button class="Theme" type="button" aria-label="Changer de thème">
-          <img class="tabler-sun-moon" src="image/tabler-sun-moon.svg" alt="">
-        </button>
+        <?php include __DIR__ . '/partials/theme_button.php'; ?>
       </header>
 
       <?php if ($succes !== ''): ?>

@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="css/connexion.css">
 </head>
 
-<body>
+<<body data-collection-1-mode="<?= $theme ?>">>
 
   <div class="connexion">
 

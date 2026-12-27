@@ -12,9 +12,6 @@
     </a>
     <a class="menu-item" href="index.php?page=notifications">
       <img src="image/akar-icons--bell.svg" alt=""><span>Notifications</span>
-      <?php if (!empty($nbNonLues)): ?>
-        <span class="badge"><?= (int) $nbNonLues ?></span>
-      <?php endif; ?>
     </a>
   </nav>
 </aside>

@@ -117,7 +117,43 @@ body { font-family: "Luciole-Regular", Helvetica, sans-serif; }
 }
 .calendrier-titre a { color: inherit; padding: 0 0.5rem; font-size: 20px; }
 
-.periode { color: #23f43c; font-weight: 700; }
+.creneau { color: #23f43c; font-weight: 700; }
+
+.ligne-creneau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: #d9d9d9;
+  color: #000;
+}
+.infos-creneau { flex: 1 1 140px; }
+.etat { font-weight: 700; font-size: 14px; }
+
+.btn-creneau {
+  padding: 0.6rem 1.2rem;
+  background-color: var(--collection-1-orange-principal);
+  color: var(--collection-1-couleur-texte);
+  border: none;
+  cursor: pointer;
+  font-family: "Luciole-Regular", Helvetica, sans-serif;
+  font-size: 15px;
+}
+.btn-creneau.secondaire { background-color: transparent; border: 2px solid #000; color: #000; }
+.telecharger { display: inline-block; margin-top: 0.6rem; font-weight: 700; text-decoration: underline; }
+.erreur { margin: 0 0 1rem; text-align: center; color: var(--collection-1-orange-secondaire); font-weight: 700; }
+.succes {
+  margin: 0 0 1rem;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-weight: 700;
+  background-color: var(--collection-1-couleur-box-secondaire);
+  color: #000;
+  border-left: 6px solid var(--collection-1-orange-principal);
+}
 .grille { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
 .jours-semaine { border-bottom: 1px solid #e5e8ed; margin-bottom: 4px; }
 .jours-semaine span { padding: 4px 0; font-size: 11px; color: #9ea6b0; }

@@ -42,3 +42,13 @@ function getExperimentation(PDO $conn, string $id): ?array {
     $row = $stmt->fetch();
     return $row === false ? null : $row;
 }
+function getExperimentationsRecentes(PDO $conn, int $limite = 3): array {
+    $stmt = $conn->query(
+        "SELECT id_exp, titre_exp, statut_exp, date_creation_exp
+         FROM experimentation
+         WHERE COALESCE(statut_exp, '') <> 'terminee'
+         ORDER BY date_creation_exp DESC
+         LIMIT " . max(1, $limite)
+    );
+    return $stmt->fetchAll();
+}

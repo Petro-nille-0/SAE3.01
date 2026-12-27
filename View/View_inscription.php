@@ -10,8 +10,7 @@
     <link rel="stylesheet" href="css/connexion.css">
 </head>
 
-<body>
-  <script src="theme.js"></script>
+<body data-collection-1-mode="<?= $theme ?>">
 
   <div class="connexion">
 

@@ -11,8 +11,7 @@
     <link rel="stylesheet" href="css/notification.css">
 </head>
 
-<body>
-  <script src="theme.js"></script>
+<body data-collection-1-mode="<?= $theme ?>">
 
   <div class="notifications-page">
 
@@ -25,9 +24,7 @@
           <img class="chevron" src="image/vector.svg" alt="">
           <span class="page-courante">Notifications</span>
         </div>
-        <button class="Theme" type="button" aria-label="Changer de thème">
-          <img class="tabler-sun-moon" src="image/tabler-sun-moon.svg" alt="">
-        </button>
+       <?php include __DIR__ . '/partials/theme_button.php'; ?>
       </div>
 
       <form id="filtres" method="get" action="index.php">

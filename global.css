@@ -30,3 +30,6 @@ a {
   font-family: "Luciole-Bold";
   src: local("Luciole-Bold");
 }
+.theme-form { margin: 0; }
+.Theme { background: none; border: none; padding: 0; cursor: pointer; }
+[data-collection-1-mode="mode-sombre"] .tabler-sun-moon { filter: invert(1); }
