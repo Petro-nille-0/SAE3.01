@@ -9,6 +9,7 @@ $routes = [
     'experiences'   => 'Controller/Controller_experience_liste.php',
     'projet'        => 'Controller/Controller_projet.php',
     'notifications' => 'Controller/Controller_notifications.php',
+    'profil' => 'Controller/Controller_profil.php',
 ];
 $pagesPubliques = ['connexion', 'inscription'];
 

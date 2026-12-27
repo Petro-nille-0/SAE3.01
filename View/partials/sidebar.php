@@ -7,11 +7,11 @@
     <a class="menu-item" href="index.php?page=accueil">
       <img src="image/heroicons-rectangle-group.svg" alt=""><span>Tableau de bord</span>
     </a>
-    <a class="menu-item" href="profil/profil.php">
-      <img src="image/icon-park-outline-avatar.svg" alt=""><span>Mon profil</span>
+    <a class="menu-item" href="index.php?page=profil">
+        <img src="image/icon-park-outline--avatar.svg" alt=""><span>Mon profil</span>
     </a>
     <a class="menu-item" href="index.php?page=notifications">
-      <img src="image/f7-doc.svg" alt=""><span>Notifications</span>
+      <img src="image/akar-icons--bell.svg" alt=""><span>Notifications</span>
       <?php if (!empty($nbNonLues)): ?>
         <span class="badge"><?= (int) $nbNonLues ?></span>
       <?php endif; ?>

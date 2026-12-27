@@ -57,3 +57,33 @@ function getIdUtilisateur(PDO $conn, string $email): string {
     $stmt->execute([$email]);
     return (string) $stmt->fetchColumn();
 }
+
+function getProfil(PDO $conn, string $id): ?array {
+    $stmt = $conn->prepare(
+        'SELECT nom_utilisateur, prenom_utilisateur, email_utilisateur, role_utilisateur,
+                date_naissance, genre, contraintes_specifiques, email_contact
+         FROM utilisateur WHERE id_utilisateur = ?'
+    );
+    $stmt->execute([$id]);
+    $row = $stmt->fetch();
+    return $row === false ? null : $row;
+}
+
+function modifierProfil(PDO $conn, string $id, array $p): void {
+    $stmt = $conn->prepare(
+        'UPDATE utilisateur
+         SET nom_utilisateur = ?, prenom_utilisateur = ?, date_naissance = ?, genre = ?,
+             contraintes_specifiques = ?, email_contact = ?
+         WHERE id_utilisateur = ?'
+    );
+    $stmt->execute([
+        $p['nom'], $p['prenom'], $p['date_naissance'], $p['genre'], $p['contraintes'],
+        $p['email_contact'] === '' ? null : $p['email_contact'],
+        $id,
+    ]);
+}
+
+function modifierMotDePasse(PDO $conn, string $id, string $nouveau): void {
+    $stmt = $conn->prepare('UPDATE utilisateur SET mot_de_passe_hash = ? WHERE id_utilisateur = ?');
+    $stmt->execute([password_hash($nouveau, PASSWORD_DEFAULT), $id]);
+}
