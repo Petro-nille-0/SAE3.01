@@ -17,6 +17,12 @@ $routes = [
 $pagesPubliques = ['connexion', 'inscription', 'theme'];
 $page = $_GET['page'] ?? 'accueil';
 
+// Accès à la partie administrateur
+if ($page === 'admin') {
+    header('Location: public/index.php');
+    exit;
+}
+
 if ($page === 'deconnexion') {
     session_destroy();
     header('Location: index.php?page=connexion');
