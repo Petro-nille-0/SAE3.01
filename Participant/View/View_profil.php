@@ -7,7 +7,7 @@
     <title>Mon profil – UMLAB</title>
     <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="styleguide.css">
-    <link rel="stylesheet" href="css/profil.css">
+    <link rel="stylesheet" href="Participant/css/profil.css">
 </head>
 
 <body data-collection-1-mode="<?= $theme ?>">

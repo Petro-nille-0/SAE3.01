@@ -1,18 +1,18 @@
 <?php
 $theme = ($_COOKIE['theme'] ?? '') === 'mode-sombre' ? 'mode-sombre' : 'mode-clair';
 session_start();
-require_once __DIR__ . '/Model/Model_Notifications.php';
+require_once __DIR__ . '/Participant/Model/Model_Notifications.php';
 
 $routes = [
-    'connexion'     => 'Controller/Controller_connexion.php',
-    'inscription'   => 'Controller/Controller_inscription.php',
-    'accueil'       => 'Controller/Controller_accueil.php',
-    'experiences'   => 'Controller/Controller_experience_liste.php',
-    'projet'        => 'Controller/Controller_projet.php',
-    'notifications' => 'Controller/Controller_notifications.php',
-    'profil' => 'Controller/Controller_profil.php',
-    'telechargement' => 'Controller/Controller_telechargement.php',
-    'theme' => 'Controller/Controller_theme.php',
+    'connexion'     => '/Participant/Controller/Controller_connexion.php',
+    'inscription'   => '/Participant/Controller/Controller_inscription.php',
+    'accueil'       => '/Participant/Controller/Controller_accueil.php',
+    'experiences'   => '/Participant/Controller/Controller_experience_liste.php',
+    'projet'        => '/Participant/Controller/Controller_projet.php',
+    'notifications' => '/Participant/Controller/Controller_notifications.php',
+    'profil' => '/Participant/Controller/Controller_profil.php',
+    'telechargement' => '/Participant/Controller/Controller_telechargement.php',
+    'theme' => '/Participant/Controller/Controller_theme.php',
 ];
 $pagesPubliques = ['connexion', 'inscription', 'theme'];
 $page = $_GET['page'] ?? 'accueil';

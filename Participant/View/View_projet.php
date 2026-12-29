@@ -7,7 +7,7 @@
   <title><?= htmlspecialchars($projet['titre']) ?></title>
   <link rel="stylesheet" href="global.css">
   <link rel="stylesheet" href="styleguide.css">
-  <link rel="stylesheet" href="css/projet.css">
+  <link rel="stylesheet" href="Participant/css/projet.css">
 </head>
 
 <body data-collection-1-mode="<?= $theme ?>">

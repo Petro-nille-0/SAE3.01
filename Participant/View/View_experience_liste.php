@@ -8,7 +8,7 @@
     <title>Liste des projets</title>
     <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="styleguide.css">
-    <link rel="stylesheet" href="css/experience_liste.css">
+    <link rel="stylesheet" href="Participant/css/experience_liste.css">
 </head>
 
 <body data-collection-1-mode="<?= $theme ?>">
@@ -20,7 +20,7 @@
     <main class="contenu">
       <div class="entete-haut">
         <div class="fil-dariane">
-          <a class="section" href="index.php?page=accueileil">Tableau de bord</a>
+          <a class="section" href="index.php?page=accueil">Tableau de bord</a>
           <img class="chevron" src="image/vector.svg" alt="">
           <span class="projet-courant">Listes des projets</span>
         </div>
