@@ -1,0 +1,137 @@
+body {
+  font-family: "Luciole-Regular", Helvetica, sans-serif;
+  background-color: var(--collection-1-fond);
+  color: var(--collection-1-couleur-texte);
+}
+
+.connexion {
+  display: grid;
+  grid-template-columns: minmax(360px, 41%) 1fr;
+  min-height: 100vh;
+}
+
+/* Panneau de gauche */
+.panneau {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.logo { text-align: center; }
+.logo img { width: 217px; max-width: 60%; height: auto; }
+.logo h1 {
+  margin: 0.5rem 0 2.5rem;
+  font-weight: 400;
+  font-size: clamp(3rem, 6vw, 6rem);
+}
+
+.formulaire {
+  width: 100%;
+  max-width: 559px;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+.formulaire input {
+  width: min(100%, 393px);
+  height: 71px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  background-color: var(--collection-1-couleur-box);
+  color: var(--collection-1-couleur-texte);
+  border: 1px solid #000;
+  font-family: "Luciole-Regular", Helvetica, sans-serif;
+  font-size: 24px;
+  text-align: center;
+}
+.formulaire input::placeholder { color: #7b7575; }
+.formulaire input:focus-visible { outline: 2px solid #4a90e2; }
+
+.bouton {
+  height: 68px;
+  background-color: #282f63;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: "Luciole-Regular", Helvetica, sans-serif;
+  font-size: 24px;
+  cursor: pointer;
+}
+.bouton:hover { filter: brightness(1.25); }
+
+.oublie {
+  font-family: "Luciole-Bold", Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--collection-1-couleur-texte);
+}
+
+.erreur {
+  margin: 0;
+  text-align: center;
+  color: var(--collection-1-orange-secondaire);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+.photo {
+  background-color: var(--collection-1-bleu-principale);
+  background-image: url("../image/batiment-umlab.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Pour mobile */
+@media (max-width: 800px) {
+  .connexion { grid-template-columns: 1fr; }
+  .photo { display: none; }
+  .formulaire input, .bouton, .oublie { font-size: 20px; }
+}
+
+.bouton-secondaire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--collection-1-couleur-texte);
+  border: 2px solid #282f63;
+}
+
+.succes { margin: 0; text-align: center; font-weight: 700; color: var(--collection-1-couleur-texte); }
+
+/* Classe CSS pour la page d'inscription des participants */
+.panneau-inscription .logo h1 { margin-bottom: 0.5rem; font-size: clamp(2.5rem, 5vw, 4rem); }
+.sous-titre { margin: 0 0 1.5rem; font-weight: 400; font-size: 28px; }
+
+.formulaire-inscription { gap: 18px; }
+.formulaire-inscription input { height: 60px; font-size: 20px; }
+
+.formulaire select,
+.formulaire textarea {
+  width: min(100%, 393px);
+  margin: 0 auto;
+  padding: 0 1rem;
+  background-color: var(--collection-1-couleur-box);
+  color: var(--collection-1-couleur-texte);
+  border: 1px solid #000;
+  font-family: "Luciole-Regular", Helvetica, sans-serif;
+  font-size: 20px;
+  text-align: center;
+}
+.formulaire select { height: 60px; }
+.formulaire textarea { height: 100px; padding-top: 1rem; resize: vertical; }
+
+.etiquette { margin-bottom: -10px; text-align: center; font-size: 16px; }
+
+.consentement { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; }
+.formulaire .consentement input { width: 24px; height: 24px; margin: 0; flex-shrink: 0; }

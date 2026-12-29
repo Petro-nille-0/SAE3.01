@@ -1,0 +1,53 @@
+/* Compléments communs aux pages admin dynamiques (à charger APRÈS style.css / utilisateurs.css) */
+
+/* le formulaire du bouton de thème ne doit pas occuper une case de grille */
+.contenu > form { display: contents; }
+
+/* liens qui ressemblent à des boutons */
+a.bouton { display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--couleur-texte, var(--texte, #000)); }
+a.bouton-mini, a.bouton-page { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+.bouton-mini:disabled, .bouton:disabled { opacity: .45; cursor: not-allowed; }
+
+/* messages */
+.message { grid-column: 1 / -1; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; border: 2px solid; font-size: 15px; }
+.message.ok { border-color: #2e7d32; }
+.message.erreur { border-color: #d4451b; }
+
+/* fenêtres modales */
+dialog { margin: auto; padding: 24px; border: 2px solid var(--checkbox, #969696); border-radius: 8px; width: min(560px, 92vw);
+  background: var(--fond, #fff); color: var(--couleur-texte, var(--texte, #000)); }
+dialog::backdrop { background: rgba(0, 0, 0, .5); }
+dialog h2 { font-size: 26px; margin-bottom: 16px; }
+.dlg-form { display: flex; flex-direction: column; gap: 14px; }
+.dlg-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+.dlg-form .champ { width: 100%; }
+.dlg-boutons { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+.dlg-boutons .bouton { width: auto; padding: 0 20px; }
+
+/* Page Rôles et permissions : cases à cocher à la place des symboles ✓ / — */
+#matrice td::before { content: none !important; }
+#matrice td { text-align: center; }
+#matrice input[type="checkbox"] { width: 22px; height: 22px; cursor: pointer; accent-color: var(--orange-principal, #f28c28); }
+#matrice input[type="checkbox"]:disabled { cursor: not-allowed; opacity: .7; }
+#matrice thead .btn-contour { height: 24px; width: 24px; padding: 0; font-size: 12px; margin-left: 6px; border-width: 1px; }
+a.btn-contour, a.btn-plein { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* Boutons-formulaires placés dans une cellule d'actions ou un groupe */
+.actions form, .groupe form { display: inline; }
+.liste .groupe { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Boutons compacts dans le contenu des pages admin (le .bouton global de style.css fait 60 px de haut) */
+.bloc .bouton, .barre .bouton, .tableau .bouton, .formulaire .bouton, .liste .bouton, .pagination .bouton, .entete .bouton {
+  height: 38px; width: auto; padding: 0 14px; font-size: 15px; border-radius: 6px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap;
+}
+.tableau .actions { white-space: normal; }
+.tableau .actions .bouton, .tableau .actions form { display: inline-flex; margin: 2px 4px 2px 0; vertical-align: middle; }
+.formulaire .bouton.primaire { align-self: flex-start; }
+
+/* Création / modification d'un compte : langues parlées et fenêtre défilante */
+.langues { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.langues legend { font-weight: 600; margin-bottom: 4px; }
+.langue-ligne { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; }
+.langue-ligne .champ { height: 34px; padding: 0 8px; font-size: 14px; }
+dialog .dlg-form { max-height: 80vh; overflow-y: auto; padding-right: 6px; }
