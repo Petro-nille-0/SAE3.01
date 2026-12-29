@@ -19,7 +19,7 @@ $page = $_GET['page'] ?? 'accueil';
 
 // Accès à la partie administrateur
 if ($page === 'admin') {
-    header('Location: public/index.php');
+    header('Location: Admin/public/index.php');
     exit;
 }
 
