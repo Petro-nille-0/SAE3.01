@@ -21,7 +21,7 @@ const USER_ID_COURANT = 'U01';
 //Ressources
 define('RESSOURCES_DIR', PUBLIC_DIR . '/uploads/ressources');
 const RESSOURCES_WEB  = 'uploads/ressources/';
-const RESSOURCES_MAX  = 10 * 1024 * 1024;s
+const RESSOURCES_MAX  = 10 * 1024 * 1024;
 const RESSOURCES_EXT  = ['pdf', 'doc', 'docx', 'odt', 'xls', 'xlsx', 'ods', 'ppt', 'pptx', 'odp', 'txt', 'csv', 'png', 'jpg', 'jpeg'];
 
 //Images communes
