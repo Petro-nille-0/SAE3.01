@@ -1,0 +1,7 @@
+# Les pages de l'espace Participant, servies par index.php, cherchent ces fichiers à la racine du site :
+# on les redirige en interne vers le dossier Participant (aucun fichier à copier ni à modifier).
+RewriteEngine On
+RewriteRule ^(global|styleguide)\.css$ Participant/$1.css [L]
+RewriteRule ^image/(.+)$ Participant/image/$1 [L]
+# Image de fond (adresse relative au fichier CSS) des pages de connexion et d'inscription
+RewriteRule ^Participant/css/image/(.+)$ Participant/image/$1 [L]

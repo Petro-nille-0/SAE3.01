@@ -3,10 +3,14 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : mar. 29 déc. 2026 à 14:44
+-- Généré le : mer. 30 déc. 2026 à 22:36
 -- Version du serveur : 10.11.19-MariaDB
 -- Version de PHP : 8.5.13
-
+-- Identifiant de tests : 
+--  Rôle                  Courriel                  Mot de passe
+--  Administrateur        test.admin@univ.fr        Admin2026!
+--  Enseignant-chercheur  test.chercheur@univ.fr    Chercheur2026!
+-- Participant				Test@gmail.com			MdpTest0
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -38,8 +42,10 @@ CREATE TABLE `composer_` (
 
 INSERT INTO `composer_` (`id_equipe`, `id_utilisateur`) VALUES
 ('EQ01', 'U01'),
+('EQ01', 'U24'),
 ('EQ02', 'U01'),
 ('EQ02', 'U02'),
+('EQ02', 'U24'),
 ('EQ03', 'U02'),
 ('EQ03', 'U04'),
 ('EQ04', 'U03'),
@@ -90,6 +96,21 @@ INSERT INTO `creneau` (`id_creneau`, `date_creneau`, `heure_debut`, `heure_fin`,
 ('C15', '2027-01-03', '10:30:00', '11:15:00', 2, 'NON', '2026-12-27', 'U01', 'EXP01'),
 ('C16', '2027-01-02', '11:00:00', '12:00:00', 2, 'NON', '2026-12-27', 'U02', 'EXP02'),
 ('C17', '2027-01-05', '15:00:00', '16:00:00', 2, 'NON', '2026-12-27', 'U02', 'EXP02');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `demande_rgpd`
+--
+
+CREATE TABLE `demande_rgpd` (
+  `id_demande` int(11) NOT NULL,
+  `id_utilisateur` varchar(50) NOT NULL,
+  `type_demande` varchar(12) NOT NULL,
+  `date_demande` date NOT NULL,
+  `statut_demande` varchar(12) NOT NULL DEFAULT 'en_attente',
+  `date_traitement` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -283,6 +304,36 @@ INSERT INTO `inscription` (`id_inscription`, `date_inscription`, `statut_inscrip
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `journal`
+--
+
+CREATE TABLE `journal` (
+  `id_journal` bigint(20) NOT NULL,
+  `id_utilisateur` varchar(50) DEFAULT NULL,
+  `type_evenement` varchar(30) NOT NULL,
+  `action_journal` varchar(255) NOT NULL,
+  `adresse_ip` varchar(45) DEFAULT NULL,
+  `resultat` varchar(10) NOT NULL DEFAULT 'succes',
+  `date_debut` datetime NOT NULL DEFAULT current_timestamp(),
+  `date_fin` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `journal`
+--
+
+INSERT INTO `journal` (`id_journal`, `id_utilisateur`, `type_evenement`, `action_journal`, `adresse_ip`, `resultat`, `date_debut`, `date_fin`) VALUES
+(1, 'U22', 'connexion', 'Déconnexion', '::1', 'succes', '2026-12-30 22:21:01', NULL),
+(2, 'U23', 'connexion', 'Session ouverte', '::1', 'succes', '2026-12-30 22:21:18', '2026-12-30 22:21:26'),
+(3, 'U23', 'connexion', 'Déconnexion', '::1', 'succes', '2026-12-30 22:21:26', NULL),
+(4, 'U24', 'connexion', 'Connexion refusée (espace indisponible pour le rôle « chercheur »)', '::1', 'echec', '2026-12-30 22:21:46', NULL),
+(5, NULL, 'connexion', 'Tentative de connexion échouée', '::1', 'echec', '2026-12-30 22:28:20', NULL),
+(6, 'U24', 'connexion', 'Connexion refusée (espace indisponible pour le rôle « chercheur »)', '::1', 'echec', '2026-12-30 22:28:50', NULL),
+(7, 'U24', 'connexion', 'Connexion refusée (espace indisponible pour le rôle « chercheur »)', '::1', 'echec', '2026-12-30 22:30:54', NULL);
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `laboratoire_`
 --
 
@@ -339,6 +390,26 @@ INSERT INTO `langue` (`id_langue`, `libelle_langue`, `code_langue`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `libelle`
+--
+
+CREATE TABLE `libelle` (
+  `cle` varchar(100) NOT NULL,
+  `defaut` varchar(255) NOT NULL,
+  `personnalise` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `libelle`
+--
+
+INSERT INTO `libelle` (`cle`, `defaut`, `personnalise`) VALUES
+('experience.creer', 'Créer une expérimentation', 'Nouvelle expérience'),
+('login.bouton', 'Se connecter', 'Connexion');
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `modele_experimentation`
 --
 
@@ -347,24 +418,25 @@ CREATE TABLE `modele_experimentation` (
   `nom_modele` varchar(50) DEFAULT NULL,
   `description_modele` varchar(50) DEFAULT NULL,
   `duree_session_defaut` time DEFAULT NULL,
-  `nb_session_defaut` int(11) DEFAULT NULL
+  `nb_session_defaut` int(11) DEFAULT NULL,
+  `statut_modele` varchar(12) NOT NULL DEFAULT 'publie'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 --
 -- Déchargement des données de la table `modele_experimentation`
 --
 
-INSERT INTO `modele_experimentation` (`id_modele`, `nom_modele`, `description_modele`, `duree_session_defaut`, `nb_session_defaut`) VALUES
-('MOD01', 'Test comportemental', 'Tâche sur ordinateur', '00:45:00', 1),
-('MOD02', 'Entretien individuel', 'Entretien semi-directif', '01:00:00', 2),
-('MOD03', 'Étude longitudinale', 'Suivi sur plusieurs séances', '00:30:00', 5),
-('MOD04', 'Focus group', 'Discussion en groupe', '01:30:00', 1),
-('MOD05', 'Questionnaire en ligne', 'Questionnaire à remplir', '00:20:00', 1),
-('MOD06', 'Test utilisateur', 'Test d\'une interface', '00:40:00', 2),
-('MOD07', 'Enregistrement EEG', 'Mesure de l\'activité cérébrale', '01:30:00', 1),
-('MOD08', 'Eye-tracking', 'Suivi du regard', '00:50:00', 1),
-('MOD09', 'Observation', 'Observation en situation', '02:00:00', 1),
-('MOD10', 'Test de mémoire', 'Tâches de rappel', '00:35:00', 3);
+INSERT INTO `modele_experimentation` (`id_modele`, `nom_modele`, `description_modele`, `duree_session_defaut`, `nb_session_defaut`, `statut_modele`) VALUES
+('MOD01', 'Test comportemental', 'Tâche sur ordinateur', '00:45:00', 1, 'publie'),
+('MOD02', 'Entretien individuel', 'Entretien semi-directif', '01:00:00', 2, 'publie'),
+('MOD03', 'Étude longitudinale', 'Suivi sur plusieurs séances', '00:30:00', 5, 'publie'),
+('MOD04', 'Focus group', 'Discussion en groupe', '01:30:00', 1, 'publie'),
+('MOD05', 'Questionnaire en ligne', 'Questionnaire à remplir', '00:20:00', 1, 'publie'),
+('MOD06', 'Test utilisateur', 'Test d\'une interface', '00:40:00', 2, 'publie'),
+('MOD07', 'Enregistrement EEG', 'Mesure de l\'activité cérébrale', '01:30:00', 1, 'publie'),
+('MOD08', 'Eye-tracking', 'Suivi du regard', '00:50:00', 1, 'publie'),
+('MOD09', 'Observation', 'Observation en situation', '02:00:00', 1, 'publie'),
+('MOD10', 'Test de mémoire', 'Tâches de rappel', '00:35:00', 3, 'publie');
 
 -- --------------------------------------------------------
 
@@ -392,7 +464,18 @@ INSERT INTO `notification` (`id_notification`, `id_utilisateur`, `emetteur`, `es
 (1, 'U22', 'systeme', 0, 'Livrable en attente', 'Un de vos livrables est en cours d’évaluation par votre responsable d’équipe', NULL, 1, '2026-12-23 20:28:39'),
 (2, 'U22', 'systeme', 1, 'La tâche “Tâche 1” (Expérience 1) est en retard', 'Une de vos tâches liées à l’Expérience 1 est en retard de 3 jours', 'index.php?page=projet&id=EXP01', 1, '2026-12-23 20:28:39'),
 (3, 'U22', 'directeur', 0, 'Votre projet “ExpérienceTest” a été approuvé !', 'Le Directeur de Laboratoire a approuvé la création de votre projet.', NULL, 1, '2026-12-23 20:28:39'),
-(4, 'U22', 'systeme', 0, 'Demande d’inscription envoyée : Acquisition d\'une langue seconde', 'Votre demande pour le créneau du 02/01/2027 de 11:00 à 12:00 est en attente de validation.', 'index.php?page=projet&id=EXP02', 0, '2026-12-27 18:21:14');
+(4, 'U22', 'systeme', 0, 'Demande d’inscription envoyée : Acquisition d\'une langue seconde', 'Votre demande pour le créneau du 02/01/2027 de 11:00 à 12:00 est en attente de validation.', 'index.php?page=projet&id=EXP02', 1, '2026-12-27 18:21:14');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `parametre`
+--
+
+CREATE TABLE `parametre` (
+  `cle` varchar(100) NOT NULL,
+  `valeur` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -464,6 +547,38 @@ INSERT INTO `participer` (`id_utilisateur`, `id_exp`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `permission`
+--
+
+CREATE TABLE `permission` (
+  `code_permission` varchar(50) NOT NULL,
+  `libelle` varchar(120) NOT NULL,
+  `categorie` varchar(40) NOT NULL,
+  `ordre` int(11) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `permission`
+--
+
+INSERT INTO `permission` (`code_permission`, `libelle`, `categorie`, `ordre`) VALUES
+('admin_comptes', 'Gérer les comptes, rôles et permissions', 'Administration', 100),
+('admin_journaux', 'Accéder aux journaux d’activité', 'Administration', 110),
+('admin_parametres', 'Paramétrer l’application et les modèles globaux', 'Administration', 120),
+('admin_rgpd', 'Assurer la conformité RGPD', 'Administration', 130),
+('exp_consulter_inscrire', 'Consulter et s’inscrire aux expérimentations', 'Expérimentations', 10),
+('exp_equipe', 'Consulter les expérimentations de l’équipe', 'Laboratoire', 60),
+('exp_gerer', 'Créer et gérer ses expérimentations', 'Expérimentations', 20),
+('exp_labo', 'Consulter les expérimentations du laboratoire', 'Laboratoire', 70),
+('exp_valider_inscriptions', 'Valider les inscriptions et les créneaux', 'Expérimentations', 30),
+('rapports', 'Accéder aux rapports d’activité', 'Suivi', 90),
+('ressources_labo', 'Gérer les ressources du laboratoire', 'Laboratoire', 50),
+('retrib_gerer', 'Gérer les rétributions des participants', 'Expérimentations', 40),
+('stats', 'Accéder aux statistiques', 'Suivi', 80);
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `ressource_labo`
 --
 
@@ -528,6 +643,95 @@ INSERT INTO `retribution` (`id_retribution`, `montant_verse`, `code_coupon`, `da
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `role_app`
+--
+
+CREATE TABLE `role_app` (
+  `cle_role` varchar(30) NOT NULL,
+  `libelle` varchar(60) NOT NULL,
+  `systeme` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `role_app`
+--
+
+INSERT INTO `role_app` (`cle_role`, `libelle`, `systeme`) VALUES
+('admin', 'Administrateur', 1),
+('chercheur', 'Enseignant-chercheur', 1),
+('directeur', 'Directeur de laboratoire', 1),
+('ingenieur', 'Gestionnaire / Ingénieur', 1),
+('participant', 'Participant', 1),
+('responsable', 'Responsable d’équipe', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `role_permission`
+--
+
+CREATE TABLE `role_permission` (
+  `cle_role` varchar(30) NOT NULL,
+  `code_permission` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `role_permission`
+--
+
+INSERT INTO `role_permission` (`cle_role`, `code_permission`) VALUES
+('admin', 'admin_comptes'),
+('admin', 'admin_journaux'),
+('admin', 'admin_parametres'),
+('admin', 'admin_rgpd'),
+('admin', 'rapports'),
+('admin', 'stats'),
+('chercheur', 'exp_gerer'),
+('chercheur', 'exp_valider_inscriptions'),
+('chercheur', 'retrib_gerer'),
+('chercheur', 'stats'),
+('directeur', 'exp_equipe'),
+('directeur', 'exp_labo'),
+('directeur', 'rapports'),
+('directeur', 'stats'),
+('ingenieur', 'exp_labo'),
+('ingenieur', 'exp_valider_inscriptions'),
+('ingenieur', 'ressources_labo'),
+('participant', 'exp_consulter_inscrire'),
+('responsable', 'exp_equipe'),
+('responsable', 'rapports'),
+('responsable', 'stats');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `service_externe`
+--
+
+CREATE TABLE `service_externe` (
+  `code_service` varchar(30) NOT NULL,
+  `nom_service` varchar(80) NOT NULL,
+  `description` varchar(160) DEFAULT NULL,
+  `config` text DEFAULT NULL,
+  `secret_chiffre` text DEFAULT NULL,
+  `derniere_synchro` datetime DEFAULT NULL,
+  `dernier_test` datetime DEFAULT NULL,
+  `test_ok` tinyint(1) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `service_externe`
+--
+
+INSERT INTO `service_externe` (`code_service`, `nom_service`, `description`, `config`, `secret_chiffre`, `derniere_synchro`, `dernier_test`, `test_ok`) VALUES
+('limesurvey', 'LimeSurvey', 'Questionnaires et résultats liés aux expérimentations', NULL, NULL, NULL, NULL, NULL),
+('restitutions', 'Envoi des restitutions', 'Courriers et rapports', NULL, NULL, NULL, NULL, NULL),
+('smtp', 'Serveur de courriel (SMTP)', 'Notifications et messages aux participants', NULL, NULL, NULL, NULL, NULL),
+('sso', 'Authentification unique', 'Identifiants de l’université (SSO)', NULL, NULL, NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `utilisateur`
 --
 
@@ -536,7 +740,7 @@ CREATE TABLE `utilisateur` (
   `nom_utilisateur` varchar(50) DEFAULT NULL,
   `prenom_utilisateur` varchar(50) DEFAULT NULL,
   `email_utilisateur` varchar(50) DEFAULT NULL,
-  `mot_de_passe_hash` varchar(255) NOT NULL,
+  `mot_de_passe_hash` varchar(255) DEFAULT NULL,
   `role_utilisateur` varchar(50) DEFAULT NULL,
   `date_creation_compte` date DEFAULT NULL,
   `compte_actif` varchar(50) DEFAULT NULL,
@@ -553,28 +757,10 @@ CREATE TABLE `utilisateur` (
 --
 
 INSERT INTO `utilisateur` (`id_utilisateur`, `nom_utilisateur`, `prenom_utilisateur`, `email_utilisateur`, `mot_de_passe_hash`, `role_utilisateur`, `date_creation_compte`, `compte_actif`, `date_naissance`, `genre`, `contraintes_specifiques`, `consentement_rgpd`, `date_consentement_rgpd`, `email_contact`) VALUES
-('U01', 'Martin', 'Claire', 'claire.martin@univ.fr', 'hash_bcrypt_u01_a1b2c3d4e5', 'chercheur', '2025-09-01', 'OUI', '1985-03-12', 'F', NULL, 'OUI', '2025-09-01', NULL),
-('U02', 'Dubois', 'Marc', 'marc.dubois@univ.fr', 'hash_bcrypt_u02_f6g7h8i9j0', 'chercheur', '2025-09-03', 'OUI', '1979-11-25', 'M', NULL, 'OUI', '2025-09-03', NULL),
-('U03', 'Garcia', 'Inès', 'ines.garcia@univ.fr', 'hash_bcrypt_u03_k1l2m3n4o5', 'chercheur', '2025-09-05', 'OUI', '1988-01-09', 'F', NULL, 'OUI', '2025-09-05', NULL),
-('U04', 'Roux', 'Thomas', 'thomas.roux@univ.fr', 'hash_bcrypt_u04_p6q7r8s9t0', 'chercheur', '2025-09-07', 'OUI', '1982-08-21', 'M', NULL, 'OUI', '2025-09-07', NULL),
-('U05', 'Lefevre', 'Sophie', 'sophie.lefevre@univ.fr', 'hash_bcrypt_u05_u1v2w3x4y5', 'admin', '2025-08-15', 'OUI', '1990-06-30', 'F', NULL, 'OUI', '2025-08-15', NULL),
-('U06', 'Bernard', 'Lucas', 'lucas.bernard@mail.fr', 'hash_bcrypt_u06_z6a7b8c9d0', 'participant', '2025-10-05', 'OUI', '2001-02-14', 'M', NULL, 'OUI', '2025-10-05', NULL),
-('U07', 'Petit', 'Emma', 'emma.petit@mail.fr', 'hash_bcrypt_u07_e1f2g3h4i5', 'participant', '2025-10-06', 'OUI', '2002-07-08', 'F', 'Daltonisme', 'OUI', '2025-10-06', NULL),
-('U08', 'Robert', 'Hugo', 'hugo.robert@mail.fr', 'hash_bcrypt_u08_j6k7l8m9n0', 'participant', '2025-10-10', 'OUI', '1998-12-01', 'M', NULL, 'OUI', '2025-10-10', NULL),
-('U09', 'Richard', 'Léa', 'lea.richard@mail.fr', 'hash_bcrypt_u09_o1p2q3r4s5', 'participant', '2025-10-12', 'OUI', '2000-04-19', 'F', NULL, 'OUI', '2025-10-12', NULL),
-('U10', 'Durand', 'Nathan', 'nathan.durand@mail.fr', 'hash_bcrypt_u10_t6u7v8w9x0', 'participant', '2025-11-02', 'OUI', '1995-09-23', 'M', 'Mobilité réduite', 'OUI', '2025-11-02', NULL),
-('U11', 'Moreau', 'Chloé', 'chloe.moreau@mail.fr', 'hash_bcrypt_u11_y1z2a3b4c5', 'participant', '2025-11-15', 'OUI', '2003-01-30', 'F', NULL, 'OUI', '2025-11-15', NULL),
-('U12', 'Simon', 'Antoine', 'antoine.simon@mail.fr', 'hash_bcrypt_u12_d6e7f8g9h0', 'participant', '2025-12-01', 'NON', '1988-05-17', 'M', NULL, 'NON', NULL, NULL),
-('U13', 'Laurent', 'Manon', 'manon.laurent@mail.fr', 'hash_bcrypt_u13_i1j2k3l4m5', 'participant', '2025-12-04', 'OUI', '1999-10-11', 'F', NULL, 'OUI', '2025-12-04', NULL),
-('U14', 'Lefebvre', 'Julien', 'julien.lefebvre@mail.fr', 'hash_bcrypt_u14_n6o7p8q9r0', 'participant', '2025-12-10', 'OUI', '1993-03-27', 'M', NULL, 'OUI', '2025-12-10', NULL),
-('U15', 'Michel', 'Camille', 'camille.michel@mail.fr', 'hash_bcrypt_u15_s1t2u3v4w5', 'participant', '2026-01-08', 'OUI', '2004-06-02', 'F', 'Malvoyance', 'OUI', '2026-01-08', NULL),
-('U16', 'Fournier', 'Maxime', 'maxime.fournier@mail.fr', 'hash_bcrypt_u16_x6y7z8a9b0', 'participant', '2026-01-12', 'OUI', '1997-11-15', 'M', NULL, 'OUI', '2026-01-12', NULL),
-('U17', 'Girard', 'Sarah', 'sarah.girard@mail.fr', 'hash_bcrypt_u17_c1d2e3f4g5', 'participant', '2026-01-20', 'OUI', '2001-09-05', 'F', NULL, 'OUI', '2026-01-20', NULL),
-('U18', 'Bonnet', 'Paul', 'paul.bonnet@mail.fr', 'hash_bcrypt_u18_h6i7j8k9l0', 'participant', '2026-02-02', 'OUI', '1996-12-24', 'M', NULL, 'OUI', '2026-02-02', NULL),
-('U19', 'Dupont', 'Alice', 'alice.dupont@mail.fr', 'hash_bcrypt_u19_m1n2o3p4q5', 'participant', '2026-02-14', 'OUI', '2002-02-18', 'F', NULL, 'OUI', '2026-02-14', NULL),
-('U20', 'Lambert', 'Yanis', 'yanis.lambert@mail.fr', 'hash_bcrypt_u20_r6s7t8u9v0', 'participant', '2026-02-20', 'OUI', '1994-07-29', 'M', NULL, 'OUI', '2026-02-20', NULL),
 ('U21', 'Corderoch', 'Elouan', 'Test@univ.fr', '$2y$12$gR5sCUejGchFrONzYgvPr.lezCZ9XigjRS/4POrSiMn', 'participant', '2026-12-21', 'OUI', '2007-06-04', 'M', '', 'OUI', '2026-12-21', NULL),
-('U22', 'Corderoch', 'Elouan', 'Test@gmail.com', '$2y$12$LSHi16CZnbfgBTB2NKMZyeBw6fVG53.xye/NrWi41vRGAboZ41bY6', 'participant', '2026-12-21', 'OUI', '2006-05-08', 'M', '', 'OUI', '2026-12-21', NULL);
+('U22', 'Corderoch', 'Elouan', 'Test@gmail.com', '$2y$12$LSHi16CZnbfgBTB2NKMZyeBw6fVG53.xye/NrWi41vRGAboZ41bY6', 'participant', '2026-12-21', 'OUI', '2006-05-08', 'M', '', 'OUI', '2026-12-21', NULL),
+('U23', 'Test', 'Admin', 'test.admin@univ.fr', '$2y$10$0N32FQQYy5qy6gGs5yM4N.E2aHd49oP0aScdb53J31TyQu//rQoU6', 'admin', '2026-12-30', 'OUI', '1990-01-01', 'A', NULL, 'OUI', '2026-12-30', NULL),
+('U24', 'Test', 'Chercheur', 'test.chercheur@univ.fr', '$2y$10$kUdQf9bKWWUagpczkQIXcuyek/FmB5XVKEz7IG2JYfkhe.0Y74B4y', 'chercheur', '2026-12-30', 'OUI', '1985-01-01', 'A', NULL, 'OUI', '2026-12-30', NULL);
 
 -- --------------------------------------------------------
 
@@ -627,6 +813,12 @@ ALTER TABLE `creneau`
   ADD KEY `fk_creneau_experimentation` (`id_exp`);
 
 --
+-- Index pour la table `demande_rgpd`
+--
+ALTER TABLE `demande_rgpd`
+  ADD PRIMARY KEY (`id_demande`);
+
+--
 -- Index pour la table `document`
 --
 ALTER TABLE `document`
@@ -667,6 +859,15 @@ ALTER TABLE `inscription`
   ADD KEY `id_utilisateur` (`id_utilisateur`);
 
 --
+-- Index pour la table `journal`
+--
+ALTER TABLE `journal`
+  ADD PRIMARY KEY (`id_journal`),
+  ADD KEY `idx_journal_date` (`date_debut`),
+  ADD KEY `idx_journal_user` (`id_utilisateur`),
+  ADD KEY `idx_journal_type` (`type_evenement`,`resultat`,`date_debut`);
+
+--
 -- Index pour la table `laboratoire_`
 --
 ALTER TABLE `laboratoire_`
@@ -677,6 +878,12 @@ ALTER TABLE `laboratoire_`
 --
 ALTER TABLE `langue`
   ADD PRIMARY KEY (`id_langue`);
+
+--
+-- Index pour la table `libelle`
+--
+ALTER TABLE `libelle`
+  ADD PRIMARY KEY (`cle`);
 
 --
 -- Index pour la table `modele_experimentation`
@@ -690,6 +897,12 @@ ALTER TABLE `modele_experimentation`
 ALTER TABLE `notification`
   ADD PRIMARY KEY (`id_notification`),
   ADD KEY `id_utilisateur` (`id_utilisateur`,`lue`);
+
+--
+-- Index pour la table `parametre`
+--
+ALTER TABLE `parametre`
+  ADD PRIMARY KEY (`cle`);
 
 --
 -- Index pour la table `parler`
@@ -706,6 +919,12 @@ ALTER TABLE `participer`
   ADD KEY `id_exp` (`id_exp`);
 
 --
+-- Index pour la table `permission`
+--
+ALTER TABLE `permission`
+  ADD PRIMARY KEY (`code_permission`);
+
+--
 -- Index pour la table `ressource_labo`
 --
 ALTER TABLE `ressource_labo`
@@ -717,6 +936,25 @@ ALTER TABLE `ressource_labo`
 --
 ALTER TABLE `retribution`
   ADD PRIMARY KEY (`id_retribution`);
+
+--
+-- Index pour la table `role_app`
+--
+ALTER TABLE `role_app`
+  ADD PRIMARY KEY (`cle_role`);
+
+--
+-- Index pour la table `role_permission`
+--
+ALTER TABLE `role_permission`
+  ADD PRIMARY KEY (`cle_role`,`code_permission`),
+  ADD KEY `code_permission` (`code_permission`);
+
+--
+-- Index pour la table `service_externe`
+--
+ALTER TABLE `service_externe`
+  ADD PRIMARY KEY (`code_service`);
 
 --
 -- Index pour la table `utilisateur`
@@ -734,6 +972,18 @@ ALTER TABLE `utiliser`
 --
 -- AUTO_INCREMENT pour les tables déchargées
 --
+
+--
+-- AUTO_INCREMENT pour la table `demande_rgpd`
+--
+ALTER TABLE `demande_rgpd`
+  MODIFY `id_demande` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `journal`
+--
+ALTER TABLE `journal`
+  MODIFY `id_journal` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT pour la table `notification`
@@ -828,6 +1078,13 @@ ALTER TABLE `participer`
 --
 ALTER TABLE `ressource_labo`
   ADD CONSTRAINT `RESSOURCE_LABO_ibfk_1` FOREIGN KEY (`id_labo`) REFERENCES `laboratoire_` (`id_labo`);
+
+--
+-- Contraintes pour la table `role_permission`
+--
+ALTER TABLE `role_permission`
+  ADD CONSTRAINT `role_permission_ibfk_1` FOREIGN KEY (`cle_role`) REFERENCES `role_app` (`cle_role`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `role_permission_ibfk_2` FOREIGN KEY (`code_permission`) REFERENCES `permission` (`code_permission`) ON DELETE CASCADE;
 
 --
 -- Contraintes pour la table `utiliser`
