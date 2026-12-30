@@ -2,12 +2,12 @@
 <html lang="fr">
 
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta charset="utf-8" />
-    <title>Tableau de bord – UMLAB</title>
-    <link rel="stylesheet" href="global.css">
-    <link rel="stylesheet" href="styleguide.css">
-    <link rel="stylesheet" href="Participant/css/accueil.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <title>Tableau de bord – UMLAB</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="styleguide.css">
+  <link rel="stylesheet" href="Participant/css/accueil.css">
 </head>
 
 <body data-collection-1-mode="<?= $theme ?>">
@@ -23,7 +23,12 @@
 
       <header class="entete">
         <h1 class="text-wrapper">Bienvenue <?= htmlspecialchars($prenom) ?> !</h1>
-        <?php include __DIR__ . '/partials/theme_button.php'; ?>
+        <div class="entete-actions">
+          <form class="deconnexion-form" method="post" action="index.php?page=deconnexion">
+            <button class="bouton-deconnexion" type="submit">Se déconnecter</button>
+          </form>
+          <?php include __DIR__ . '/partials/theme_button.php'; ?>
+        </div>
       </header>
 
       <div class="colonnes">

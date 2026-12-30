@@ -11,7 +11,7 @@
         <img src="image/icon-park-outline--avatar.svg" alt=""><span>Mon profil</span>
     </a>
     <a class="menu-item" href="index.php?page=notifications">
-      <img src="../image/akar-icons--bell.svg" alt=""><span>Notifications</span>
+      <img src="image/akar-icons--bell.svg" alt=""><span>Notifications</span>
     </a>
   </nav>
 </aside>

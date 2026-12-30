@@ -41,8 +41,7 @@ body { margin: 0; font-family: "Luciole-Regular", Helvetica, sans-serif; }
 
 .fil-dariane .section { font-family: "Luciole-Bold", Helvetica; font-weight: 700; color: #58636e; font-size: 15px; }
 
-.entete { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.text-wrapper {
+.entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }.text-wrapper {
   font-weight: 400;
   color: var(--collection-1-couleur-texte);
   font-size: clamp(2rem, 4vw, 4rem);
@@ -111,3 +110,17 @@ body { margin: 0; font-family: "Luciole-Regular", Helvetica, sans-serif; }
 a.item { display: block; }
 a.item:hover { outline: 2px solid var(--collection-1-orange-principal); }
 .vide { margin: 0; text-align: center; color: var(--collection-1-couleur-texte); }
+/* Bouton de déconnexion */
+.entete-actions { display: flex; align-items: center; gap: 1rem; }
+.deconnexion-form { margin: 0; }
+.bouton-deconnexion {
+  padding: 0.75rem 1.25rem;
+  background-color: var(--collection-1-orange-principal);
+  color: var(--collection-1-couleur-texte);
+  border: none;
+  cursor: pointer;
+  font-family: "Luciole-Regular", Helvetica, sans-serif;
+  font-size: 16px;
+}
+.bouton-deconnexion:hover { filter: brightness(1.1); }
+.bouton-deconnexion:focus-visible { outline: 2px solid #4a90e2; }
