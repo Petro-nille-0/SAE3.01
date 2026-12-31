@@ -11,7 +11,7 @@ date_default_timezone_set('Europe/Paris');
 
 //Base de données
 const DB_HOST = 'localhost';
-const DB_NAME = 'test';
+const DB_NAME = 'sae';
 const DB_USER = 'root';
 const DB_PASS = '';
 
