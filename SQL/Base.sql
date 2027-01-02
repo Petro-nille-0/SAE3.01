@@ -1,16 +1,13 @@
+
 -- phpMyAdmin SQL Dump
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : mer. 30 déc. 2026 à 22:36
+-- Généré le : sam. 02 jan. 2027 à 12:08
 -- Version du serveur : 10.11.19-MariaDB
 -- Version de PHP : 8.5.13
--- Identifiant de tests : 
---  Rôle                  Courriel                  Mot de passe
---  Administrateur        test.admin@univ.fr        Admin2026!
---  Enseignant-chercheur  test.chercheur@univ.fr    Chercheur2026!
--- Participant				Test@gmail.com			MdpTest0
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -299,7 +296,8 @@ INSERT INTO `inscription` (`id_inscription`, `date_inscription`, `statut_inscrip
 ('I10', '2026-01-25', 'validee', 'OUI', 'OUI', NULL, 'C09', 'R10', 'U16'),
 ('I11', '2026-01-28', 'refusee', 'OUI', NULL, NULL, 'C10', 'R11', 'U17'),
 ('I12', '2026-02-25', 'en_attente', 'OUI', NULL, NULL, 'C12', 'R12', 'U18'),
-('I13', '2026-12-27', 'en_attente', 'OUI', NULL, NULL, 'C16', NULL, 'U22');
+('I13', '2026-12-27', 'validee', 'OUI', NULL, NULL, 'C16', NULL, 'U22'),
+('I14', '2027-01-02', 'validee', 'OUI', NULL, NULL, 'C17', NULL, 'U22');
 
 -- --------------------------------------------------------
 
@@ -329,7 +327,23 @@ INSERT INTO `journal` (`id_journal`, `id_utilisateur`, `type_evenement`, `action
 (4, 'U24', 'connexion', 'Connexion refusée (espace indisponible pour le rôle « chercheur »)', '::1', 'echec', '2026-12-30 22:21:46', NULL),
 (5, NULL, 'connexion', 'Tentative de connexion échouée', '::1', 'echec', '2026-12-30 22:28:20', NULL),
 (6, 'U24', 'connexion', 'Connexion refusée (espace indisponible pour le rôle « chercheur »)', '::1', 'echec', '2026-12-30 22:28:50', NULL),
-(7, 'U24', 'connexion', 'Connexion refusée (espace indisponible pour le rôle « chercheur »)', '::1', 'echec', '2026-12-30 22:30:54', NULL);
+(7, 'U24', 'connexion', 'Connexion refusée (espace indisponible pour le rôle « chercheur »)', '::1', 'echec', '2026-12-30 22:30:54', NULL),
+(8, NULL, 'connexion', 'Tentative de connexion échouée', '::1', 'echec', '2026-12-31 13:07:28', NULL),
+(9, NULL, 'connexion', 'Tentative de connexion échouée', '::1', 'echec', '2026-12-31 13:07:39', NULL),
+(10, 'U24', 'connexion', 'Session ouverte', '::1', 'succes', '2026-12-31 13:07:57', NULL),
+(11, 'U24', 'connexion', 'Session ouverte', '::1', 'succes', '2027-01-02 11:52:11', '2027-01-02 11:55:13'),
+(12, 'U24', 'connexion', 'Déconnexion', '::1', 'succes', '2027-01-02 11:55:13', NULL),
+(13, 'U22', 'connexion', 'Session ouverte', '::1', 'succes', '2027-01-02 11:55:20', '2027-01-02 11:55:49'),
+(14, 'U22', 'connexion', 'Déconnexion', '::1', 'succes', '2027-01-02 11:55:49', NULL),
+(15, 'U24', 'connexion', 'Session ouverte', '::1', 'succes', '2027-01-02 11:56:05', '2027-01-02 12:05:06'),
+(16, 'U24', 'connexion', 'Déconnexion', '::1', 'succes', '2027-01-02 12:05:06', NULL),
+(17, 'U22', 'connexion', 'Session ouverte', '::1', 'succes', '2027-01-02 12:05:09', '2027-01-02 12:05:27'),
+(18, 'U22', 'connexion', 'Déconnexion', '::1', 'succes', '2027-01-02 12:05:27', NULL),
+(19, 'U24', 'connexion', 'Tentative de connexion échouée', '::1', 'echec', '2027-01-02 12:05:44', NULL),
+(20, 'U24', 'connexion', 'Tentative de connexion échouée', '::1', 'echec', '2027-01-02 12:05:51', NULL),
+(21, 'U24', 'connexion', 'Session ouverte', '::1', 'succes', '2027-01-02 12:05:58', '2027-01-02 12:07:15'),
+(22, 'U24', 'connexion', 'Déconnexion', '::1', 'succes', '2027-01-02 12:07:15', NULL),
+(23, 'U22', 'connexion', 'Session ouverte', '::1', 'succes', '2027-01-02 12:07:17', NULL);
 
 -- --------------------------------------------------------
 
@@ -447,6 +461,7 @@ INSERT INTO `modele_experimentation` (`id_modele`, `nom_modele`, `description_mo
 CREATE TABLE `notification` (
   `id_notification` int(11) NOT NULL,
   `id_utilisateur` varchar(50) NOT NULL,
+  `id_expediteur` varchar(50) DEFAULT NULL,
   `emetteur` varchar(30) NOT NULL,
   `est_retard` tinyint(1) NOT NULL DEFAULT 0,
   `titre` varchar(150) NOT NULL,
@@ -460,11 +475,23 @@ CREATE TABLE `notification` (
 -- Déchargement des données de la table `notification`
 --
 
-INSERT INTO `notification` (`id_notification`, `id_utilisateur`, `emetteur`, `est_retard`, `titre`, `message`, `lien`, `lue`, `date_creation`) VALUES
-(1, 'U22', 'systeme', 0, 'Livrable en attente', 'Un de vos livrables est en cours d’évaluation par votre responsable d’équipe', NULL, 1, '2026-12-23 20:28:39'),
-(2, 'U22', 'systeme', 1, 'La tâche “Tâche 1” (Expérience 1) est en retard', 'Une de vos tâches liées à l’Expérience 1 est en retard de 3 jours', 'index.php?page=projet&id=EXP01', 1, '2026-12-23 20:28:39'),
-(3, 'U22', 'directeur', 0, 'Votre projet “ExpérienceTest” a été approuvé !', 'Le Directeur de Laboratoire a approuvé la création de votre projet.', NULL, 1, '2026-12-23 20:28:39'),
-(4, 'U22', 'systeme', 0, 'Demande d’inscription envoyée : Acquisition d\'une langue seconde', 'Votre demande pour le créneau du 02/01/2027 de 11:00 à 12:00 est en attente de validation.', 'index.php?page=projet&id=EXP02', 1, '2026-12-27 18:21:14');
+INSERT INTO `notification` (`id_notification`, `id_utilisateur`, `id_expediteur`, `emetteur`, `est_retard`, `titre`, `message`, `lien`, `lue`, `date_creation`) VALUES
+(1, 'U22', NULL, 'systeme', 0, 'Livrable en attente', 'Un de vos livrables est en cours d’évaluation par votre responsable d’équipe', NULL, 1, '2026-12-23 20:28:39'),
+(2, 'U22', NULL, 'systeme', 1, 'La tâche “Tâche 1” (Expérience 1) est en retard', 'Une de vos tâches liées à l’Expérience 1 est en retard de 3 jours', 'index.php?page=projet&id=EXP01', 1, '2026-12-23 20:28:39'),
+(3, 'U22', NULL, 'directeur', 0, 'Votre projet “ExpérienceTest” a été approuvé !', 'Le Directeur de Laboratoire a approuvé la création de votre projet.', NULL, 1, '2026-12-23 20:28:39'),
+(4, 'U22', NULL, 'systeme', 0, 'Demande d’inscription envoyée : Acquisition d\'une langue seconde', 'Votre demande pour le créneau du 02/01/2027 de 11:00 à 12:00 est en attente de validation.', 'index.php?page=projet&id=EXP02', 1, '2026-12-27 18:21:14'),
+(5, 'U22', NULL, 'systeme', 0, 'Demande d’inscription envoyée : Acquisition d\'une langue seconde', 'Votre demande pour le créneau du 05/01/2027 de 15:00 à 16:00 est en attente de validation.', 'index.php?page=projet&id=EXP02', 0, '2027-01-02 11:55:41'),
+(6, 'U01', 'U22', 'systeme', 0, 'Nouvelle demande d’inscription : Acquisition d\'une langue seconde', 'Elouan Corderoch demande à participer au créneau du 05/01/2027 de 15:00 à 16:00.', 'inscriptions.php?id=EXP02', 0, '2027-01-02 11:55:41'),
+(7, 'U02', 'U22', 'systeme', 0, 'Nouvelle demande d’inscription : Acquisition d\'une langue seconde', 'Elouan Corderoch demande à participer au créneau du 05/01/2027 de 15:00 à 16:00.', 'inscriptions.php?id=EXP02', 0, '2027-01-02 11:55:41'),
+(8, 'U24', 'U22', 'systeme', 0, 'Nouvelle demande d’inscription : Acquisition d\'une langue seconde', 'Elouan Corderoch demande à participer au créneau du 05/01/2027 de 15:00 à 16:00.', 'inscriptions.php?id=EXP02', 0, '2027-01-02 11:55:41'),
+(9, 'U01', 'U22', 'systeme', 0, 'Inscription annulée : Acquisition d\'une langue seconde', 'Elouan Corderoch a annulé son inscription au créneau du 05/01/2027 de 15:00 à 16:00.', 'inscriptions.php?id=EXP02', 0, '2027-01-02 12:05:20'),
+(10, 'U02', 'U22', 'systeme', 0, 'Inscription annulée : Acquisition d\'une langue seconde', 'Elouan Corderoch a annulé son inscription au créneau du 05/01/2027 de 15:00 à 16:00.', 'inscriptions.php?id=EXP02', 0, '2027-01-02 12:05:20'),
+(11, 'U24', 'U22', 'systeme', 0, 'Inscription annulée : Acquisition d\'une langue seconde', 'Elouan Corderoch a annulé son inscription au créneau du 05/01/2027 de 15:00 à 16:00.', 'inscriptions.php?id=EXP02', 0, '2027-01-02 12:05:20'),
+(12, 'U22', NULL, 'systeme', 0, 'Demande d’inscription envoyée : Acquisition d\'une langue seconde', 'Votre demande pour le créneau du 05/01/2027 de 15:00 à 16:00 est en attente de validation.', 'index.php?page=projet&id=EXP02', 0, '2027-01-02 12:05:22'),
+(13, 'U01', 'U22', 'systeme', 0, 'Nouvelle demande d’inscription : Acquisition d\'une langue seconde', 'Elouan Corderoch demande à participer au créneau du 05/01/2027 de 15:00 à 16:00.', 'inscriptions.php?id=EXP02', 0, '2027-01-02 12:05:22'),
+(14, 'U02', 'U22', 'systeme', 0, 'Nouvelle demande d’inscription : Acquisition d\'une langue seconde', 'Elouan Corderoch demande à participer au créneau du 05/01/2027 de 15:00 à 16:00.', 'inscriptions.php?id=EXP02', 0, '2027-01-02 12:05:22'),
+(15, 'U24', 'U22', 'systeme', 0, 'Nouvelle demande d’inscription : Acquisition d\'une langue seconde', 'Elouan Corderoch demande à participer au créneau du 05/01/2027 de 15:00 à 16:00.', 'inscriptions.php?id=EXP02', 0, '2027-01-02 12:05:22'),
+(16, 'U22', 'U24', 'chercheur', 0, 'Inscription validée', 'Votre inscription au créneau du mar. 05/01/2027 de 15:00 à 16:00 est validée.', 'index.php?page=projet&id=EXP02', 0, '2027-01-02 12:07:00');
 
 -- --------------------------------------------------------
 
@@ -542,7 +569,8 @@ INSERT INTO `participer` (`id_utilisateur`, `id_exp`) VALUES
 ('U15', 'EXP06'),
 ('U16', 'EXP10'),
 ('U17', 'EXP10'),
-('U18', 'EXP07');
+('U18', 'EXP07'),
+('U22', 'EXP02');
 
 -- --------------------------------------------------------
 
@@ -757,6 +785,26 @@ CREATE TABLE `utilisateur` (
 --
 
 INSERT INTO `utilisateur` (`id_utilisateur`, `nom_utilisateur`, `prenom_utilisateur`, `email_utilisateur`, `mot_de_passe_hash`, `role_utilisateur`, `date_creation_compte`, `compte_actif`, `date_naissance`, `genre`, `contraintes_specifiques`, `consentement_rgpd`, `date_consentement_rgpd`, `email_contact`) VALUES
+('U01', 'Martin', 'Claire', 'claire.martin@univ.fr', 'hash_bcrypt_u01_a1b2c3d4e5', 'chercheur', '2025-09-01', 'OUI', '1985-03-12', 'F', NULL, 'OUI', '2025-09-01', NULL),
+('U02', 'Dubois', 'Marc', 'marc.dubois@univ.fr', 'hash_bcrypt_u02_f6g7h8i9j0', 'chercheur', '2025-09-03', 'OUI', '1979-11-25', 'M', NULL, 'OUI', '2025-09-03', NULL),
+('U03', 'Garcia', 'Inès', 'ines.garcia@univ.fr', 'hash_bcrypt_u03_k1l2m3n4o5', 'chercheur', '2025-09-05', 'OUI', '1988-01-09', 'F', NULL, 'OUI', '2025-09-05', NULL),
+('U04', 'Roux', 'Thomas', 'thomas.roux@univ.fr', 'hash_bcrypt_u04_p6q7r8s9t0', 'chercheur', '2025-09-07', 'OUI', '1982-08-21', 'M', NULL, 'OUI', '2025-09-07', NULL),
+('U05', 'Lefevre', 'Sophie', 'sophie.lefevre@univ.fr', 'hash_bcrypt_u05_u1v2w3x4y5', 'admin', '2025-08-15', 'OUI', '1990-06-30', 'F', NULL, 'OUI', '2025-08-15', NULL),
+('U06', 'Bernard', 'Lucas', 'lucas.bernard@mail.fr', 'hash_bcrypt_u06_z6a7b8c9d0', 'participant', '2025-10-05', 'OUI', '2001-02-14', 'M', NULL, 'OUI', '2025-10-05', NULL),
+('U07', 'Petit', 'Emma', 'emma.petit@mail.fr', 'hash_bcrypt_u07_e1f2g3h4i5', 'participant', '2025-10-06', 'OUI', '2002-07-08', 'F', 'Daltonisme', 'OUI', '2025-10-06', NULL),
+('U08', 'Robert', 'Hugo', 'hugo.robert@mail.fr', 'hash_bcrypt_u08_j6k7l8m9n0', 'participant', '2025-10-10', 'OUI', '1998-12-01', 'M', NULL, 'OUI', '2025-10-10', NULL),
+('U09', 'Richard', 'Léa', 'lea.richard@mail.fr', 'hash_bcrypt_u09_o1p2q3r4s5', 'participant', '2025-10-12', 'OUI', '2000-04-19', 'F', NULL, 'OUI', '2025-10-12', NULL),
+('U10', 'Durand', 'Nathan', 'nathan.durand@mail.fr', 'hash_bcrypt_u10_t6u7v8w9x0', 'participant', '2025-11-02', 'OUI', '1995-09-23', 'M', 'Mobilité réduite', 'OUI', '2025-11-02', NULL),
+('U11', 'Moreau', 'Chloé', 'chloe.moreau@mail.fr', 'hash_bcrypt_u11_y1z2a3b4c5', 'participant', '2025-11-15', 'OUI', '2003-01-30', 'F', NULL, 'OUI', '2025-11-15', NULL),
+('U12', 'Simon', 'Antoine', 'antoine.simon@mail.fr', 'hash_bcrypt_u12_d6e7f8g9h0', 'participant', '2025-12-01', 'NON', '1988-05-17', 'M', NULL, 'NON', NULL, NULL),
+('U13', 'Laurent', 'Manon', 'manon.laurent@mail.fr', 'hash_bcrypt_u13_i1j2k3l4m5', 'participant', '2025-12-04', 'OUI', '1999-10-11', 'F', NULL, 'OUI', '2025-12-04', NULL),
+('U14', 'Lefebvre', 'Julien', 'julien.lefebvre@mail.fr', 'hash_bcrypt_u14_n6o7p8q9r0', 'participant', '2025-12-10', 'OUI', '1993-03-27', 'M', NULL, 'OUI', '2025-12-10', NULL),
+('U15', 'Michel', 'Camille', 'camille.michel@mail.fr', 'hash_bcrypt_u15_s1t2u3v4w5', 'participant', '2026-01-08', 'OUI', '2004-06-02', 'F', 'Malvoyance', 'OUI', '2026-01-08', NULL),
+('U16', 'Fournier', 'Maxime', 'maxime.fournier@mail.fr', 'hash_bcrypt_u16_x6y7z8a9b0', 'participant', '2026-01-12', 'OUI', '1997-11-15', 'M', NULL, 'OUI', '2026-01-12', NULL),
+('U17', 'Girard', 'Sarah', 'sarah.girard@mail.fr', 'hash_bcrypt_u17_c1d2e3f4g5', 'participant', '2026-01-20', 'OUI', '2001-09-05', 'F', NULL, 'OUI', '2026-01-20', NULL),
+('U18', 'Bonnet', 'Paul', 'paul.bonnet@mail.fr', 'hash_bcrypt_u18_h6i7j8k9l0', 'participant', '2026-02-02', 'OUI', '1996-12-24', 'M', NULL, 'OUI', '2026-02-02', NULL),
+('U19', 'Dupont', 'Alice', 'alice.dupont@mail.fr', 'hash_bcrypt_u19_m1n2o3p4q5', 'participant', '2026-02-14', 'OUI', '2002-02-18', 'F', NULL, 'OUI', '2026-02-14', NULL),
+('U20', 'Lambert', 'Yanis', 'yanis.lambert@mail.fr', 'hash_bcrypt_u20_r6s7t8u9v0', 'participant', '2026-02-20', 'OUI', '1994-07-29', 'M', NULL, 'OUI', '2026-02-20', NULL),
 ('U21', 'Corderoch', 'Elouan', 'Test@univ.fr', '$2y$12$gR5sCUejGchFrONzYgvPr.lezCZ9XigjRS/4POrSiMn', 'participant', '2026-12-21', 'OUI', '2007-06-04', 'M', '', 'OUI', '2026-12-21', NULL),
 ('U22', 'Corderoch', 'Elouan', 'Test@gmail.com', '$2y$12$LSHi16CZnbfgBTB2NKMZyeBw6fVG53.xye/NrWi41vRGAboZ41bY6', 'participant', '2026-12-21', 'OUI', '2006-05-08', 'M', '', 'OUI', '2026-12-21', NULL),
 ('U23', 'Test', 'Admin', 'test.admin@univ.fr', '$2y$10$0N32FQQYy5qy6gGs5yM4N.E2aHd49oP0aScdb53J31TyQu//rQoU6', 'admin', '2026-12-30', 'OUI', '1990-01-01', 'A', NULL, 'OUI', '2026-12-30', NULL),
@@ -896,7 +944,8 @@ ALTER TABLE `modele_experimentation`
 --
 ALTER TABLE `notification`
   ADD PRIMARY KEY (`id_notification`),
-  ADD KEY `id_utilisateur` (`id_utilisateur`,`lue`);
+  ADD KEY `id_utilisateur` (`id_utilisateur`,`lue`),
+  ADD KEY `idx_notification_expediteur` (`id_expediteur`);
 
 --
 -- Index pour la table `parametre`
@@ -983,13 +1032,13 @@ ALTER TABLE `demande_rgpd`
 -- AUTO_INCREMENT pour la table `journal`
 --
 ALTER TABLE `journal`
-  MODIFY `id_journal` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id_journal` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT pour la table `notification`
 --
 ALTER TABLE `notification`
-  MODIFY `id_notification` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_notification` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 -- --------------------------------------------------------
 
@@ -1057,6 +1106,7 @@ ALTER TABLE `inscription`
 -- Contraintes pour la table `notification`
 --
 ALTER TABLE `notification`
+  ADD CONSTRAINT `fk_notification_expediteur` FOREIGN KEY (`id_expediteur`) REFERENCES `utilisateur` (`id_utilisateur`) ON DELETE SET NULL,
   ADD CONSTRAINT `notification_ibfk_1` FOREIGN KEY (`id_utilisateur`) REFERENCES `utilisateur` (`id_utilisateur`) ON DELETE CASCADE;
 
 --
