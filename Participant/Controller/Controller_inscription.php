@@ -37,16 +37,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erreur = 'Un compte existe déjà avec cette adresse e-mail.';
         } else {
             try {
+                // Le compte doit exister avant les notifications qui s'y rattachent
+                creerUtilisateur($conn, $v + ['mot_de_passe' => $mdp]);
+                $idNouveau = getIdUtilisateur($conn, $v['email']);
                 creerNotification(
                     $conn,
-                    getIdUtilisateur($conn, $v['email']),
+                    $idNouveau,
                     'systeme',
                     'Bienvenue sur UMLAB',
                     'Votre compte a bien été créé. Vous pouvez consulter les expériences et vous inscrire à un créneau.',
                     false,
                     'index.php?page=experiences'
                 );
-                creerUtilisateur($conn, $v + ['mot_de_passe' => $mdp]);
+                // Les administrateurs sont prévenus (lien relatif à l'espace admin)
+                notifierPlusieurs($conn, idsUtilisateursRole($conn, 'admin'), 'systeme',
+                    'Nouveau compte participant',
+                    trim($v['prenom'] . ' ' . $v['nom']) . ' (' . $v['email'] . ') vient de créer un compte.',
+                    'index.php?page=utilisateurs', $idNouveau);
                 header('Location: index.php?page=connexion&inscrit=1');
                 exit;
             } catch (PDOException $e) {

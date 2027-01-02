@@ -35,6 +35,11 @@ $duree = $minutes === 0 ? '' : (($minutes >= 60 && $minutes % 60 === 0) ? ($minu
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $flash = ['type' => 'erreur', 'texte' => 'Session expirée, veuillez réessayer.'];
 
+    // Pour prévenir l'équipe de l'expérimentation (lien relatif à l'espace chercheur)
+    $profilCourant = getProfil($conn, $idUser);
+    $nomComplet    = trim(($profilCourant['prenom_utilisateur'] ?? '') . ' ' . ($profilCourant['nom_utilisateur'] ?? ''));
+    $lienEquipe    = 'inscriptions.php?id=' . rawurlencode($exp['id_exp']);
+
     if (hash_equals($csrf, $_POST['csrf'] ?? '')) {
         $flash     = ['type' => 'erreur', 'texte' => 'Action non reconnue.'];
         $idCreneau = trim((string) ($_POST['creneau'] ?? ''));
@@ -68,19 +73,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'Votre demande pour le créneau du ' . $quand . ' est en attente de validation.',
                         false, $urlProjet);
                     $flash = ['type' => 'succes', 'texte' => 'Votre demande est enregistrée, elle doit être validée.'];
+                    notifierPlusieurs($conn, idsChercheursExperience($conn, $exp['id_exp']), 'systeme',
+                        'Nouvelle demande d’inscription : ' . $exp['titre_exp'],
+                        $nomComplet . ' demande à participer au créneau du ' . $quand . '.',
+                        $lienEquipe, $idUser);
                 } else {
                     creerNotification($conn, $idUser, 'systeme',
                         'Inscription confirmée : ' . $exp['titre_exp'],
                         'Vous êtes inscrit au créneau du ' . $quand . '.',
                         false, $urlProjet);
                     $flash = ['type' => 'succes', 'texte' => 'Inscription confirmée.'];
+                    notifierPlusieurs($conn, idsChercheursExperience($conn, $exp['id_exp']), 'systeme',
+                        'Nouvelle inscription : ' . $exp['titre_exp'],
+                        $nomComplet . ' s’est inscrit(e) au créneau du ' . $quand . '.',
+                        $lienEquipe, $idUser);
                 }
             }
 
         } elseif ($action === 'desinscrire') {
-            $flash = annulerInscription($conn, $idCreneau, $idUser)
-                ? ['type' => 'succes', 'texte' => 'Votre inscription a été annulée.']
-                : ['type' => 'erreur', 'texte' => 'Impossible d’annuler cette inscription.'];
+            $creneau = getCreneau($conn, $idCreneau, $exp['id_exp']);
+            if ($creneau !== null && annulerInscription($conn, $idCreneau, $idUser)) {
+                $flash = ['type' => 'succes', 'texte' => 'Votre inscription a été annulée.'];
+                $quand = date('d/m/Y', strtotime($creneau['date_creneau']))
+                       . ' de ' . substr($creneau['heure_debut'], 0, 5) . ' à ' . substr($creneau['heure_fin'], 0, 5);
+                notifierPlusieurs($conn, idsChercheursExperience($conn, $exp['id_exp']), 'systeme',
+                    'Inscription annulée : ' . $exp['titre_exp'],
+                    $nomComplet . ' a annulé son inscription au créneau du ' . $quand . '.',
+                    $lienEquipe, $idUser);
+            } else {
+                $flash = ['type' => 'erreur', 'texte' => 'Impossible d’annuler cette inscription.'];
+            }
         }
     }
 

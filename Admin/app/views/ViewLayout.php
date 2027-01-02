@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="<?= h(asset('css/haut-droite.css')) ?>?v=<?= time() ?>">
 <?php endif; ?>
 </head>
+<?php
+try { $nbNotifs = Notification::nonLues((string) Auth::idCourant()); } catch (Throwable $e) { $nbNotifs = 0; }
+?>
 <body class="<?= h($theme) ?>">
   <div class="page">
 
@@ -28,9 +31,9 @@
           <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20.5" cy="13" r="6.5"/><path d="M7 36c0-8 6-13 13.500-13S34 28 34 36z"/></svg></span>
           <span class="txt">Mon profil</span>
         </a>
-        <a class="menu-item" href="#">
+        <a class="menu-item" href="<?= h(url('notifications')) ?>"<?= $actif === 'notifications' ? ' aria-current="page"' : '' ?>>
           <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4h16l8 8v25H9z"/><path d="M25 4v8h8"/></svg></span>
-          <span class="txt">Notifications</span>
+          <span class="txt">Notifications<?php if ($nbNotifs > 0): ?> <span title="Messages non lus" style="margin-left:6px;padding:0 7px;border-radius:10px;background:#cf4a1e;color:#fff;font-size:.8em"><?= (int) $nbNotifs ?></span><?php endif; ?></span>
         </a>
         <a class="menu-item" href="<?= h(url('deconnexion')) ?>">
           <span class="ico"><svg viewBox="0 0 41 41" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 6H7v29h9"/><path d="M15 20.500h19M27 13l7 7.500-7 7.500"/></svg></span>

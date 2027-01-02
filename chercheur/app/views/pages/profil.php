@@ -9,6 +9,9 @@ page_debut('Mon profil', 'Mon profil');
                     <?php if ($utilisateur): ?>
                     <div class="div-wrapper"><div class="text-wrapper"><?= e(ucfirst((string) $utilisateur['role_utilisateur'])) ?></div></div>
                     <?php endif; ?>
+                    <form class="deconnexion-form" method="post" action="index.php?page=deconnexion">
+                    <button class="bouton-deconnexion" type="submit">Se déconnecter</button>
+                     </form>
                 </div>
                 <p class="informations">La modification du profil et du mot de passe est gérée par le système de connexion.</p>
             </div>

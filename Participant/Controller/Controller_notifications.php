@@ -20,9 +20,12 @@ $filtres = [
     'retard'    => isset($_GET['retard']),
     'directeur' => isset($_GET['directeur']),
     'systeme'   => isset($_GET['systeme']),
+    'chercheur' => isset($_GET['chercheur']),
+    'admin'     => isset($_GET['admin']),
 ];
 
-$emetteurs = ['systeme' => 'Système', 'directeur' => 'Directeur de laboratoire'];
+$emetteurs = ['systeme' => 'Système', 'directeur' => 'Directeur de laboratoire',
+              'chercheur' => 'Enseignant-chercheur', 'admin' => 'Administrateur'];
 
 $notifications = [];
 foreach (getNotifications($conn, $id, $filtres + ['recherche' => $recherche]) as $n) {

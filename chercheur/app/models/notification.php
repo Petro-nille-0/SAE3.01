@@ -64,14 +64,75 @@ function notifications_chercheur(string $idUti): array
     return array_merge(...array_values($notifs));
 }
 
+/**
+ * Messages stockés dans la table « notification » (commune aux trois espaces) :
+ * envoyés par un administrateur ou par le système (ex. inscription d'un participant).
+ */
+const EMETTEURS_NOTIFICATION = [
+    'systeme'   => 'Système',
+    'directeur' => 'Directeur de laboratoire',
+    'chercheur' => 'Enseignant-chercheur',
+    'admin'     => 'Administrateur',
+];
+
+/** Enregistre une notification pour un utilisateur. $lien est relatif à l'espace du destinataire. */
+function creer_notification(string $idDest, string $emetteur, string $titre, string $message, ?string $lien = null, ?string $idExpediteur = null, ?string $date = null): void
+{
+    $couper = static fn(string $t, int $max): string => mb_strlen($t) > $max ? mb_substr($t, 0, $max - 1) . '…' : $t;
+    $st = db()->prepare(
+        'INSERT INTO notification (id_utilisateur, id_expediteur, emetteur, est_retard, titre, message, lien, date_creation)
+         VALUES (?, ?, ?, 0, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))'
+    );
+    $st->execute([$idDest, $idExpediteur, $emetteur, $couper($titre, 150), $couper($message, 500), $lien, $date]);
+}
+
+/** Messages reçus par l'utilisateur : non lus d'abord, puis du plus récent au plus ancien. */
+function notifications_recues(string $idUti, int $limite = 50): array
+{
+    $st = db()->prepare(
+        'SELECT n.*, s.prenom_utilisateur AS exp_prenom, s.nom_utilisateur AS exp_nom
+         FROM notification n
+         LEFT JOIN utilisateur s ON s.id_utilisateur = n.id_expediteur
+         WHERE n.id_utilisateur = ?
+         ORDER BY n.lue ASC, n.date_creation DESC, n.id_notification DESC
+         LIMIT ' . max(1, $limite)
+    );
+    $st->execute([$idUti]);
+    return $st->fetchAll();
+}
+
+function compter_messages_non_lus(string $idUti): int
+{
+    $st = db()->prepare('SELECT COUNT(*) FROM notification WHERE id_utilisateur = ? AND lue = 0');
+    $st->execute([$idUti]);
+    return (int) $st->fetchColumn();
+}
+
+function marquer_notification_lue(int $id, string $idUti): void
+{
+    // « AND id_utilisateur » : on ne peut marquer que ses propres messages
+    $st = db()->prepare('UPDATE notification SET lue = 1 WHERE id_notification = ? AND id_utilisateur = ?');
+    $st->execute([$id, $idUti]);
+}
+
+function marquer_notifications_lues(string $idUti): void
+{
+    $st = db()->prepare('UPDATE notification SET lue = 1 WHERE id_utilisateur = ? AND lue = 0');
+    $st->execute([$idUti]);
+}
+
 function compter_notifications(): int
 {
     static $n = null;
     if ($n === null) {
+        $n = 0;
         try {
-            $n = count(array_filter(notifications_chercheur(USER_ID_COURANT), static fn(array $x): bool => $x['action']));
+            $n += count(array_filter(notifications_chercheur(USER_ID_COURANT), static fn(array $x): bool => $x['action']));
         } catch (Throwable $t) {
-            $n = 0;
+        }
+        try {
+            $n += compter_messages_non_lus(USER_ID_COURANT);
+        } catch (Throwable $t) {
         }
     }
     return $n;

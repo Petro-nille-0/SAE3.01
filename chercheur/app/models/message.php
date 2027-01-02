@@ -3,6 +3,13 @@ declare(strict_types=1);
 
 const OBJET_MAX     = 100;
 
+/** Lien commun aux notifications d'une expérimentation, relatif à l'espace des participants (index.php à la racine). */
+function lien_message_experimentation(string $idExp): string
+{
+    return 'index.php?page=projet&id=' . rawurlencode($idExp);
+}
+
+/** Envoie un message : une ligne dans « notification » par destinataire. */
 function envoyer_message(string $idExp, string $idAuteur, string $objet, string $contenu, array $destinataires): int
 {
     $destinataires = array_values(array_unique($destinataires));
@@ -12,16 +19,12 @@ function envoyer_message(string $idExp, string $idAuteur, string $objet, string 
     $pdo = db();
     $pdo->beginTransaction();
     try {
-        $idMessage = inserer_avec_id('message_exp', 'id_message', 'MSG', [
-            'id_exp'         => $idExp,
-            'id_utilisateur' => $idAuteur,
-            'objet'          => mb_substr($objet, 0, OBJET_MAX),
-            'contenu'        => $contenu,
-            'date_envoi'     => date('Y-m-d H:i:s'),
-        ]);
-        $ins = $pdo->prepare("INSERT INTO destinataire_message (id_message, id_utilisateur, lu) VALUES (?, ?, 'NON')");
+        // Même date pour toutes les lignes : c'est ce qui permet de les regrouper dans l'historique
+        $date = (string) $pdo->query('SELECT CURRENT_TIMESTAMP')->fetchColumn();
+        $objet = mb_substr($objet, 0, OBJET_MAX);
+        $lien = lien_message_experimentation($idExp);
         foreach ($destinataires as $idUti) {
-            $ins->execute([$idMessage, $idUti]);
+            creer_notification((string) $idUti, 'chercheur', $objet, $contenu, $lien, $idAuteur, $date);
         }
         $pdo->commit();
     } catch (Throwable $t) {
@@ -62,14 +65,17 @@ function participants_experimentation(string $idExp, string $audience = 'tous'):
 
 function messages_charges(string $idExp): array
 {
+    // Les lignes d'un même envoi (une par destinataire) sont regroupées en un seul message
     $st = db()->prepare(
-        'SELECT m.*, u.nom_utilisateur, u.prenom_utilisateur,
-                (SELECT COUNT(*) FROM destinataire_message d WHERE d.id_message = m.id_message) AS nb_destinataires
-         FROM message_exp m
-         LEFT JOIN utilisateur u ON u.id_utilisateur = m.id_utilisateur
-         WHERE m.id_exp = ?
-         ORDER BY m.date_envoi DESC, m.id_message DESC'
+        "SELECT MIN(n.id_notification) AS id_message, n.id_expediteur AS id_utilisateur,
+                n.titre AS objet, n.message AS contenu, n.date_creation AS date_envoi,
+                u.nom_utilisateur, u.prenom_utilisateur, COUNT(*) AS nb_destinataires
+         FROM notification n
+         LEFT JOIN utilisateur u ON u.id_utilisateur = n.id_expediteur
+         WHERE n.emetteur = 'chercheur' AND n.lien = ?
+         GROUP BY n.id_expediteur, n.titre, n.message, n.date_creation, u.nom_utilisateur, u.prenom_utilisateur
+         ORDER BY date_envoi DESC, id_message DESC"
     );
-    $st->execute([$idExp]);
-    return $st->fetchAll();
+    $st->execute([lien_message_experimentation($idExp)]);
+    return array_map(static fn(array $m): array => $m + ['id_exp' => $idExp], $st->fetchAll());
 }

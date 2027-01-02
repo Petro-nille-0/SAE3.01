@@ -7,6 +7,7 @@ return [
     'mot-de-passe-oublie'    => ['AuthController', 'motDePasseOublie'],
 
     'tableau-de-bord'        => ['TableauDeBordController', 'index'],
+    'notifications'          => ['NotificationController', 'index'],
 
     'utilisateurs'           => ['UtilisateurController', 'index'],
     'roles'                  => ['RoleController', 'index'],

@@ -89,6 +89,14 @@
             <input type="checkbox" name="systeme" form="filtres" onchange="this.form.submit()" <?= coche($filtres['systeme']) ?>>
             <span>Système</span>
           </label>
+          <label class="option">
+            <input type="checkbox" name="chercheur" form="filtres" onchange="this.form.submit()" <?= coche($filtres['chercheur']) ?>>
+            <span>Enseignant-chercheur</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" name="admin" form="filtres" onchange="this.form.submit()" <?= coche($filtres['admin']) ?>>
+            <span>Administrateur</span>
+          </label>
         </aside>
       </div>
     </main>

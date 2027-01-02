@@ -12,6 +12,7 @@ final class Journal
         'parametre'       => 'Paramètre',
         'rgpd'            => 'RGPD',
         'acces'           => 'Accès',
+        'notification'    => 'Notification',
     ];
     public const PERIODES = ['24h' => '1 DAY', '7j' => '7 DAY', '30j' => '30 DAY', 'tout' => null];
     public const PAR_PAGE = 20;
