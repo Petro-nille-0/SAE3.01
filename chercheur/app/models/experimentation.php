@@ -182,8 +182,7 @@ function supprimer_experimentation(string $idExp): void
         }
         $pdo->prepare('DELETE FROM utiliser WHERE id_creneau IN (' . $creneaux . ')')->execute([$idExp]);
         $pdo->prepare('DELETE FROM creneau WHERE id_exp = ?')->execute([$idExp]);
-        $pdo->prepare('DELETE FROM destinataire_message WHERE id_message IN (SELECT id_message FROM message_exp WHERE id_exp = ?)')->execute([$idExp]);
-        $pdo->prepare('DELETE FROM message_exp WHERE id_exp = ?')->execute([$idExp]);
+        $pdo->prepare("DELETE FROM notification WHERE emetteur = 'chercheur' AND lien = ?")->execute([lien_message_experimentation($idExp)]);
         $pdo->prepare('DELETE FROM document WHERE id_exp = ?')->execute([$idExp]);
         $pdo->prepare('DELETE FROM employer WHERE id_exp = ?')->execute([$idExp]);
         $pdo->prepare('DELETE FROM participer WHERE id_exp = ?')->execute([$idExp]);

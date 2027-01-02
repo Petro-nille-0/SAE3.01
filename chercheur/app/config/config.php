@@ -11,12 +11,20 @@ date_default_timezone_set('Europe/Paris');
 
 //Base de données
 const DB_HOST = 'localhost';
-const DB_NAME = 'test';
+const DB_NAME = 'sae';
 const DB_USER = 'root';
 const DB_PASS = '';
 
-//Utilisateur connecté
-const USER_ID_COURANT = 'U01';
+//Utilisateur connecté : connexion commune à tous les rôles (index.php à la racine du projet).
+//Accès réservé au rôle « chercheur » ; les autres sont renvoyés vers leur propre espace (ou vers la connexion).
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+if (($_SESSION['role'] ?? '') !== 'chercheur' || empty($_SESSION['id_utilisateur'])) {
+    header('Location: ../../index.php?page=espace');
+    exit;
+}
+define('USER_ID_COURANT', (string) $_SESSION['id_utilisateur']);
 
 //Ressources
 define('RESSOURCES_DIR', PUBLIC_DIR . '/uploads/ressources');

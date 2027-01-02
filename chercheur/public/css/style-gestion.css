@@ -197,3 +197,17 @@
         flex: 1 1 100%;
     }
 }
+
+/* ---------- Messages reçus (notifications) ---------- */
+.page-gestion .div-6.message-non-lu {
+    border-left: 6px solid #d97755;
+}
+
+.page-gestion .div-6:not(.message-non-lu) .texte {
+    opacity: 0.8;
+}
+
+.page-gestion .meta-message {
+    font-size: 14px;
+    opacity: 0.85;
+}

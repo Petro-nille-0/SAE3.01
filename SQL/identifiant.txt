@@ -1,0 +1,5 @@
+-- Identifiant de tests : 
+--  Rôle                  Courriel                  Mot de passe
+--  Administrateur        test.admin@univ.fr        Admin2026!
+--  Enseignant-chercheur  test.chercheur@univ.fr    Chercheur2026!
+-- Participant				Test@gmail.com			MdpTest0
